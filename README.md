@@ -31,7 +31,7 @@ Sistema web de gestión de pedidos y control de stock para **Sabores Andinos S.R
 - Login con protección contra fuerza bruta (django-axes)
 - Gestión de usuarios (crear, editar) solo para Gerencia
 
-### Dashboard (`inicio/`)
+### Dashboard (`dashboard/`)
 - Panel con métricas: total productos, pedidos del mes, stock bajo, clientes activos
 - Últimas actualizaciones de productos
 - Alertas de stock bajo
@@ -66,19 +66,23 @@ cd Sabores-Andinos
 
 # Crear entorno virtual
 python -m venv venv
-venv\Scripts\activate        # Windows
-# source venv/bin/activate   # Linux/Mac
+venv\Scripts\activate            # Windows (cmd o PowerShell)
+# source venv/Scripts/activate  # Windows con Git Bash
+# source venv/bin/activate      # Linux/Mac
 
 # Instalar dependencias
 pip install -r requirements.txt
 
-# Crear settings locales (SQLite, sin Docker)
-# Copiar config/settings_local.py.example a config/settings_local.py
-# o crear uno con:
-#   DATABASES = {"default": {"ENGINE": "django.db.backends.sqlite3", "NAME": BASE_DIR / "db.sqlite3"}}
+# Usar SQLite en la computadora local (sin PostgreSQL).
+# Elegí la línea según la terminal que uses:
+# Windows (cmd):
+set DJANGO_DB_ENGINE=django.db.backends.sqlite3
+# Windows (PowerShell):
+# $env:DJANGO_DB_ENGINE="django.db.backends.sqlite3"
+# Git Bash, Linux o Mac:
+# export DJANGO_DB_ENGINE=django.db.backends.sqlite3
 
 # Migrar base de datos
-set DJANGO_SETTINGS_MODULE=config.settings_local
 python manage.py migrate
 
 # Crear superusuario
@@ -95,8 +99,7 @@ python manage.py runserver
 
 ```bash
 # Copiar y configurar variables de entorno
-cp .env.example .env
-python scripts/configurar.py   # Genera claves seguras
+python scripts/configurar.py   # Crea el .env con claves seguras
 
 # Levantar servicios
 docker compose up -d
@@ -110,7 +113,7 @@ docker compose exec web python manage.py seed_data
 ## Estructura del Proyecto
 
 ```
-Sabores-Andinos-Sistema/
+Sabores-Andinos/
 ├── config/              # Settings y URLs principales de Django
 ├── catalogo/            # App: productos y categorías
 ├── pedidos/             # App: clientes, pedidos, stock
