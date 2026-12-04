@@ -61,8 +61,8 @@ Sistema web de gestión de pedidos y control de stock para **Sabores Andinos S.R
 
 ```bash
 # Clonar el repositorio
-git clone https://github.com/tasgrupopp2-source/Sistema-de-Gestion-S.A---Docker.git
-cd Sistema-de-Gestion-S.A---Docker
+git clone https://github.com/tasgrupopp2-source/Sabores-Andinos.git
+cd Sabores-Andinos
 
 # Crear entorno virtual
 python -m venv venv
