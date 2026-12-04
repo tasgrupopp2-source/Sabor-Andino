@@ -1,0 +1,88 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Pedidos{% endblock %}
+{% block breadcrumb %}Pedidos{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/list_view.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="list-view">
+    <!-- Encabezado y acceso a nuevo pedido -->
+    <div class="list-head">
+        <div>
+            <p class="eyebrow">Ventas</p>
+            <h1>Pedidos</h1>
+            <p>Gestiona los pedidos de clientes.</p>
+        </div>
+        <a class="btn-primary" href="{% url 'orders:create' %}">+ Nuevo Pedido</a>
+    </div>
+
+    <!-- Búsqueda y filtros -->
+    <div class="toolbar">
+        <form method="get">
+            <input class="search" type="search" name="q" value="{{ request.GET.q }}" placeholder="Buscar por número o cliente">
+            <select class="select" name="estado">
+                <option value="">Todos los estados</option>
+                {% for value,label in estados %}
+                <option value="{{ value }}" {% if request.GET.estado == value %}selected{% endif %}>{{ label }}</option>
+                {% endfor %}
+            </select>
+            <button class="btn-primary btn-sm" type="submit">Filtrar</button>
+        </form>
+    </div>
+
+    <!-- Tabla de pedidos -->
+    <div class="table-card">
+        <div class="table-wrap">
+            <table class="list-table">
+                <thead>
+                    <tr><th>Número</th><th>Cliente</th><th>Viajante</th><th>Estado</th><th>Fecha</th><th>Total</th><th>Acciones</th></tr>
+                </thead>
+                <tbody>
+                    {% for pedido in page_obj %}
+                    <tr>
+                        <td><a href="{% url 'orders:detail' pedido.pk %}">#{{ pedido.pk }}</a></td>
+                        <td>{{ pedido.cliente }}</td>
+                        <td>{{ pedido.viajante|default:pedido.creado_por|default:'—' }}</td>
+                        <td>
+                            <span class="status-pill {% if pedido.estado == 'entregado' %}done{% elif pedido.estado == 'cancelado' %}out{% else %}active{% endif %}">
+                                {{ pedido.get_estado_display }}
+                            </span>
+                        </td>
+                        <td>{{ pedido.creado|date:'d/m/Y' }}</td>
+                        <td>$ {{ pedido.total }}</td>
+                        <td><a href="{% url 'orders:detail' pedido.pk %}">Ver detalle</a></td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="7">
+                            <div class="empty">
+                                <h2>No hay pedidos</h2>
+                                <p>Comienza creando un nuevo pedido.</p>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Navegación entre páginas -->
+    {% if is_paginated %}
+    <nav class="pagination" aria-label="Paginación">
+        {% if page_obj.has_previous %}
+        <a class="page-btn" href="?page={{ page_obj.previous_page_number }}">Anterior</a>
+        {% endif %}
+        <span>Página {{ page_obj.number }} de {{ paginator.num_pages }}</span>
+        {% if page_obj.has_next %}
+        <a class="page-btn" href="?page={{ page_obj.next_page_number }}">Siguiente</a>
+        {% endif %}
+    </nav>
+    {% endif %}
+</section>
+{% endblock %}

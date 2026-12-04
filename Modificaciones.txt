@@ -1,0 +1,575 @@
+static/andino/css/panel.css
+
+/* ==========================================
+   CORRECCIÓN DE LA TABLA DE PRODUCTOS
+   ========================================== */
+
+/* Permite desplazamiento horizontal sin deformar */
+.page-productos .list-panel .table-scroll {
+    width: 100%;
+    overflow-x: auto;
+}
+
+/* Distribuye correctamente las siete columnas */
+.page-productos .list-panel .table-scroll table {
+    width: 100%;
+    min-width: 1080px;
+    table-layout: fixed;
+}
+
+/* Ancho de cada columna */
+.page-productos .list-panel th:nth-child(1),
+.page-productos .list-panel td:nth-child(1) { width: 10%; }
+
+.page-productos .list-panel th:nth-child(2),
+.page-productos .list-panel td:nth-child(2) { width: 22%; }
+
+.page-productos .list-panel th:nth-child(3),
+.page-productos .list-panel td:nth-child(3) { width: 18%; }
+
+.page-productos .list-panel th:nth-child(4),
+.page-productos .list-panel td:nth-child(4) { width: 12%; }
+
+.page-productos .list-panel th:nth-child(5),
+.page-productos .list-panel td:nth-child(5) { width: 9%; }
+
+.page-productos .list-panel th:nth-child(6),
+.page-productos .list-panel td:nth-child(6) { width: 13%; }
+
+.page-productos .list-panel th:nth-child(7),
+.page-productos .list-panel td:nth-child(7) { width: 16%; }
+
+/* Evita que los encabezados se corten */
+.page-productos .list-panel th {
+    white-space: nowrap;
+    overflow-wrap: normal;
+}
+
+/* Mantiene legible el contenido */
+.page-productos .list-panel td {
+    word-break: normal;
+    overflow-wrap: normal;
+}
+
+/* Ordena los botones de acciones */
+.page-productos .list-panel .row-actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    min-width: 100px;
+    white-space: nowrap;
+}
+
+/* Mantiene los botones del mismo tamaño */
+.page-productos .list-panel .row-actions .icon-btn {
+    width: 32px;
+    height: 32px;
+    flex: 0 0 32px;
+    display: inline-grid;
+    place-items: center;
+}
+
+
+Correccion Tabla Cliente en el css
+static/andino/css/panel.css
+
+/* ==========================================
+   TABLA DE CLIENTES
+   ========================================== */
+
+/* Contenedor de la tabla */
+.page-clientes .list-panel .table-scroll {
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+}
+
+/* Distribución general */
+.page-clientes .list-panel .table-scroll table {
+    width: 100%;
+    min-width: 0;
+    table-layout: fixed;
+}
+
+/* Anchos de las siete columnas */
+.page-clientes .list-panel th:nth-child(1),
+.page-clientes .list-panel td:nth-child(1) {
+    width: 12%;
+}
+
+.page-clientes .list-panel th:nth-child(2),
+.page-clientes .list-panel td:nth-child(2) {
+    width: 12%;
+}
+
+.page-clientes .list-panel th:nth-child(3),
+.page-clientes .list-panel td:nth-child(3) {
+    width: 16%;
+}
+
+.page-clientes .list-panel th:nth-child(4),
+.page-clientes .list-panel td:nth-child(4) {
+    width: 24%;
+}
+
+.page-clientes .list-panel th:nth-child(5),
+.page-clientes .list-panel td:nth-child(5) {
+    width: 12%;
+}
+
+.page-clientes .list-panel th:nth-child(6),
+.page-clientes .list-panel td:nth-child(6) {
+    width: 12%;
+}
+
+.page-clientes .list-panel th:nth-child(7),
+.page-clientes .list-panel td:nth-child(7) {
+    width: 12%;
+}
+
+/* Encabezados */
+.page-clientes .list-panel th {
+    white-space: nowrap;
+    overflow-wrap: normal;
+    font-size: .88rem;
+    padding: .55rem .65rem;
+}
+
+/* Datos */
+.page-clientes .list-panel td {
+    padding: .55rem .65rem;
+    overflow-wrap: anywhere;
+    word-break: normal;
+}
+
+/* Estado y acciones */
+.page-clientes .list-panel td:nth-child(6),
+.page-clientes .list-panel td:nth-child(7) {
+    white-space: nowrap;
+    text-align: center;
+}
+
+/* Botones de acciones */
+.page-clientes .list-panel .row-actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    white-space: nowrap;
+}
+
+/* Tamaño uniforme de los botones */
+.page-clientes .list-panel .row-actions .icon-btn {
+    width: 30px;
+    height: 30px;
+    flex: 0 0 30px;
+    display: inline-grid;
+    place-items: center;
+}
+
+
+Ordenes de compra en
+templates/suppliers/purchase_order_list.html
+
+{% extends 'andino/base.html' %}
+{% load static %}
+
+{% block title %}Órdenes de compra | Sabores Andinos{% endblock %}
+{% block panel %}compras{% endblock %}
+
+{% block shell %}
+{% include 'andino/shell_start.html' with panel='compras' title='Órdenes de compra' eyebrow='COMPRAS' subtitle='Administrá tus compras y proveedores.' %}
+
+<!-- Resumen de órdenes -->
+<section class="stats">
+    <div class="stat">
+        <div class="stat-icon">
+            <svg aria-hidden="true"><use href="#i-cart" /></svg>
+        </div>
+        <div class="stat-copy">
+            <div>Total</div>
+            <strong>{{ total_ordenes|stringformat:"02d" }}</strong>
+            <small>Órdenes registradas</small>
+        </div>
+    </div>
+
+    <div class="stat amber">
+        <div class="stat-icon">
+            <svg aria-hidden="true"><use href="#i-clock" /></svg>
+        </div>
+        <div class="stat-copy">
+            <div>Pendientes</div>
+            <strong>{{ ordenes_pendientes|stringformat:"02d" }}</strong>
+            <small>Por recibir</small>
+        </div>
+    </div>
+
+    <div class="stat green">
+        <div class="stat-icon">
+            <svg aria-hidden="true"><use href="#i-check" /></svg>
+        </div>
+        <div class="stat-copy">
+            <div>Completadas</div>
+            <strong>{{ ordenes_completas|stringformat:"02d" }}</strong>
+            <small>Recibidas</small>
+        </div>
+    </div>
+
+    <!-- Acceso para registrar una nueva orden -->
+    <a class="btn primary purchase-new" href="{% url 'suppliers:purchase_create' %}">
+        <svg aria-hidden="true"><use href="#i-plus" /></svg>
+        Nueva orden
+    </a>
+</section>
+
+<!-- Buscador y filtros -->
+<form method="get" class="toolbar">
+    <label class="search-box">
+        <svg aria-hidden="true"><use href="#i-search" /></svg>
+        <input
+            name="q"
+            value="{{ request.GET.q }}"
+            placeholder="Buscar por proveedor o número..."
+            aria-label="Buscar por proveedor o número..."
+        />
+    </label>
+
+    <!-- Filtro por estado de la orden -->
+    <details class="filter-control">
+        <summary class="btn filter-btn">
+            <svg aria-hidden="true"><use href="#i-filter" /></svg>
+            Filtrar
+            <svg aria-hidden="true"><use href="#i-chevron-down" /></svg>
+        </summary>
+
+        <div class="filter-pop">
+            <label>
+                Estado
+                <select name="estado">
+                    <option value="">Todos</option>
+                    <option value="pendiente" {% if request.GET.estado == "pendiente" %}selected{% endif %}>
+                        Pendiente
+                    </option>
+                    <option value="recibida" {% if request.GET.estado == "recibida" %}selected{% endif %}>
+                        Recibida
+                    </option>
+                    <option value="cancelada" {% if request.GET.estado == "cancelada" %}selected{% endif %}>
+                        Cancelada
+                    </option>
+                </select>
+            </label>
+
+            <button class="btn primary" type="submit">Aplicar</button>
+        </div>
+    </details>
+
+    <!-- Filtro por fechas -->
+    <details class="filter-control">
+        <summary class="btn filter-btn">
+            <svg aria-hidden="true"><use href="#i-calendar" /></svg>
+            Rango de fechas
+            <svg aria-hidden="true"><use href="#i-chevron-down" /></svg>
+        </summary>
+
+        <div class="filter-pop">
+            <label>
+                Desde
+                <input type="date" name="desde" value="{{ request.GET.desde }}" />
+            </label>
+
+            <label>
+                Hasta
+                <input type="date" name="hasta" value="{{ request.GET.hasta }}" />
+            </label>
+
+            <button class="btn primary" type="submit">Aplicar</button>
+        </div>
+    </details>
+</form>
+
+<!-- Listado de órdenes de compra -->
+<section class="panel list-panel">
+    <div class="table-scroll">
+        <table>
+            <thead>
+                <tr>
+                    <th>NÚMERO</th>
+                    <th>PROVEEDOR</th>
+                    <th>FECHA</th>
+                    <th>ESTADO</th>
+                    <th class="actions-head">ACCIONES</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for p in object_list %}
+                <tr>
+                    <td class="record-id">#{{ p.pk|stringformat:"03d" }}</td>
+                    <td>{{ p.supplier }}</td>
+                    <td>{{ p.creado|date:"d/m/Y H:i" }}</td>
+
+                    <!-- Muestra el estado con su icono correspondiente -->
+                    <td>
+                        <span class="status {% if p.estado == 'pendiente' %}orange{% elif p.estado == 'cancelada' %}gray{% endif %}">
+                            {% if p.estado == 'pendiente' %}
+                                <svg aria-hidden="true"><use href="#i-clock" /></svg>
+                            {% elif p.estado == 'recibida' %}
+                                <svg aria-hidden="true"><use href="#i-check" /></svg>
+                            {% else %}
+                                <svg aria-hidden="true"><use href="#i-x" /></svg>
+                            {% endif %}
+                            {{ p.get_estado_display }}
+                        </span>
+                    </td>
+
+                    <!-- Acceso al detalle de cada orden -->
+                    <td>
+                        <div class="row-actions">
+                            <a
+                                class="icon-btn"
+                                href="{% url 'suppliers:purchase_detail' p.pk %}"
+                                aria-label="Ver orden"
+                                title="Ver orden"
+                            >
+                                <svg aria-hidden="true"><use href="#i-eye" /></svg>
+                            </a>
+                        </div>
+                    </td>
+                </tr>
+
+                {% empty %}
+                <!-- Mensaje cuando no existen órdenes -->
+                <tr>
+                    <td colspan="5" class="no-results">
+                        No se encontraron órdenes.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Navegación entre páginas -->
+    {% include 'andino/pagination.html' %}
+</section>
+
+{% include 'andino/shell_end.html' %}
+{% endblock %}
+
+Codigo arreglado en Stock
+templates/stock/inventory.html
+
+
+
+{% extends 'andino/base.html' %}
+{% load static %}
+
+{% block title %}Stock | Sabores Andinos{% endblock %}
+{% block panel %}stock{% endblock %}
+
+{% block shell %}
+{% include 'andino/shell_start.html' with panel='stock' title='Stock' eyebrow='INVENTARIO' subtitle='Gestiona el stock de tus productos y monitorea los niveles.' %}
+
+<section class="panel stock-panel">
+
+    <!-- Buscador y filtro de inventario -->
+    <form method="get" class="toolbar">
+        <label class="search-box">
+            <svg aria-hidden="true"><use href="#i-search" /></svg>
+            <input
+                name="q"
+                value="{{ request.GET.q }}"
+                placeholder="Buscar producto..."
+                aria-label="Buscar producto..."
+            />
+        </label>
+
+        <!-- Filtro según disponibilidad -->
+        <details class="filter-control">
+            <summary class="btn filter-btn">
+                <svg aria-hidden="true"><use href="#i-filter" /></svg>
+                Filtrar
+                <svg aria-hidden="true"><use href="#i-chevron-down" /></svg>
+            </summary>
+
+            <div class="filter-pop">
+                <label>
+                    Estado
+                    <select name="estado">
+                        <option value="">Todos</option>
+
+                        <option value="ok" {% if request.GET.estado == "ok" %}selected{% endif %}>
+                            Disponible
+                        </option>
+
+                        <option value="low" {% if request.GET.estado == "low" %}selected{% endif %}>
+                            Stock bajo
+                        </option>
+
+                        <option value="out" {% if request.GET.estado == "out" %}selected{% endif %}>
+                            Sin stock
+                        </option>
+                    </select>
+                </label>
+
+                <button class="btn primary" type="submit">Aplicar</button>
+            </div>
+        </details>
+    </form>
+
+    <!-- Comprueba si existen productos para mostrar -->
+    {% if object_list %}
+    <div class="table-scroll inventory-table">
+        <table>
+            <thead>
+                <tr>
+                    <th>CÓDIGO</th>
+                    <th>PRODUCTO</th>
+                    <th>CATEGORÍA</th>
+                    <th>STOCK</th>
+                    <th>ESTADO</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for p in object_list %}
+                <tr>
+                    <td class="record-id">{{ p.codigo }}</td>
+                    <td>{{ p.nombre }}</td>
+                    <td>{{ p.categoria }}</td>
+                    <td>{{ p.stock }}</td>
+
+                    <!-- Identifica el nivel de stock -->
+                    <td>
+                        <span class="status {% if p.estado_stock == 'out' %}gray{% elif p.estado_stock == 'low' %}amber{% endif %}">
+                            {% if p.estado_stock == 'out' %}
+                                Sin stock
+                            {% elif p.estado_stock == 'low' %}
+                                Stock bajo
+                            {% else %}
+                                Disponible
+                            {% endif %}
+                        </span>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Paginación del inventario -->
+    {% include 'andino/pagination.html' %}
+
+    {% else %}
+
+    <!-- Mensaje cuando no existen productos -->
+    <div class="empty-state">
+        <img
+            src="{% static 'andino/img/empty-stock.webp' %}"
+            alt="Frascos de especias"
+        />
+
+        {% if request.GET.q or request.GET.estado %}
+            <h2>No se encontraron productos</h2>
+            <p>Probá con otros filtros.</p>
+
+            <a class="btn secondary" href="{% url 'stock:inventory' %}">
+                Limpiar filtros
+            </a>
+
+        {% else %}
+            <h2>No hay productos en stock</h2>
+            <p>Comienza registrando tus productos o verificando el inventario.</p>
+
+            <!-- Solo los usuarios autorizados pueden registrar ingresos -->
+            {% if user.is_superuser or user.role == 'deposito' %}
+                <a class="btn primary" href="{% url 'pedidos:movimiento_crear' %}">
+                    <svg aria-hidden="true"><use href="#i-plus" /></svg>
+                    Registrar ingreso
+                </a>
+            {% endif %}
+        {% endif %}
+    </div>
+    {% endif %}
+
+</section>
+
+<!-- Accesos al historial y a las alertas -->
+<div class="stock-links">
+    <a href="{% url 'pedidos:movimientos' %}">Historial de movimientos</a>
+    <a href="{% url 'pedidos:stock_alertas' %}">Alertas de stock</a>
+</div>
+
+{% include 'andino/shell_end.html' %}
+{% endblock %}
+
+se agrego codigo en shell_start.html , mostrar categorias en dashboard
+        <!-- Gestión de categorías -->
+        <a class="nav-link {% if panel == 'categorias' %}active{% endif %}" href="{% url 'catalogo:categorias' %}">
+            <svg aria-hidden="true"><use href="#i-box"/></svg>
+            <span>Categorías</span>
+        </a>
+
+templates/catalogo/categoria_form.html
+¿Qué corregimos?
+Elemento	Resultado
+Contenedor	Tarjeta blanca con bordes redondeados
+Nombre	Campo con ancho completo
+Descripción	Campo adaptado al formulario
+Etiquetas	Tipografía y colores Andinos
+Errores	Mensajes visibles debajo de los campos
+Cancelar	Botón claro con borde
+Guardar	Botón naranja institucional
+
+{% extends 'andino/base.html' %}
+
+{% block title %}Categoría | Sabores Andinos{% endblock %}
+{% block panel %}categorias{% endblock %}
+
+{% block shell %}
+{% if object %}
+    {% include 'andino/shell_start.html' with panel='categorias' title='Editar categoría' eyebrow='CATÁLOGO' subtitle='Modificá los datos de esta categoría.' %}
+{% else %}
+    {% include 'andino/shell_start.html' with panel='categorias' title='Nueva categoría' eyebrow='CATÁLOGO' subtitle='Completá los datos para registrar una categoría.' %}
+{% endif %}
+
+<!-- Formulario de categoría -->
+<section class="panel form-page-panel entity-form-shell">
+    <form method="post" class="entity-form">
+        {% csrf_token %}
+
+        <!-- Errores generales -->
+        {% if form.non_field_errors %}
+            <div class="form-alert">{{ form.non_field_errors }}</div>
+        {% endif %}
+
+        <!-- Campos del formulario -->
+        <div class="entity-grid two-col">
+            {% for field in form %}
+                <div class="field-wrap">
+                    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    {{ field }}
+
+                    {% if field.help_text %}
+                        <small class="field-help">{{ field.help_text }}</small>
+                    {% endif %}
+
+                    {% if field.errors %}
+                        <div class="field-errors">{{ field.errors }}</div>
+                    {% endif %}
+                </div>
+            {% endfor %}
+        </div>
+
+        <!-- Botones de acción -->
+        <div class="form-actions-bar">
+            <a class="btn ghost" href="{% url 'catalogo:categorias' %}">Cancelar</a>
+            <button type="submit" class="btn primary">Guardar categoría</button>
+        </div>
+    </form>
+</section>
+
+{% include 'andino/shell_end.html' %}
+{% endblock %}

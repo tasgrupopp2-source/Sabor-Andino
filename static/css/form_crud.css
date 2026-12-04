@@ -1,0 +1,137 @@
+/* CRUD forms — adapted from pedidos_module.css original design */
+.crud-view,
+.order-view {
+  --sa-bg: #f7f6f2;
+  --sa-white: #ffffff;
+  --sa-ink: #173444;
+  --sa-muted: #69777f;
+  --sa-line: #e7e7e1;
+  --sa-orange: #d65313;
+  --sa-bright: #f37021;
+  --sa-nav: #102f40;
+  --sa-gold: #f4ad55;
+  --sa-green: #26795c;
+  --sa-red: #b94432;
+  --sa-shadow: 0 5px 25px rgba(25, 52, 67, .035);
+  display: block;
+  width: 100%;
+  min-width: 0;
+  color: var(--sa-ink);
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.crud-view *, .crud-view *::before, .crud-view *::after { box-sizing: border-box; }
+.crud-view button, .crud-view input, .crud-view select, .crud-view textarea { font: inherit; }
+.crud-view button { cursor: pointer; }
+
+/* Buttons */
+.crud-view .btn-primary,
+.crud-view .btn-outline {
+  display: inline-flex; min-height: 39px; align-items: center; justify-content: center; gap: 8px;
+  padding: 0 15px; border: 1px solid transparent; border-radius: 8px;
+  font-size: 12px; font-weight: 700; line-height: 1.2; text-decoration: none; white-space: nowrap;
+  transition: background .16s ease, border-color .16s ease, color .16s ease, box-shadow .16s ease, transform .16s ease;
+}
+.crud-view .btn-primary {
+  color: #fff; background: var(--sa-orange); border-color: var(--sa-orange);
+  box-shadow: 0 4px 9px rgba(214, 83, 19, .15);
+}
+.crud-view .btn-primary:hover { color: #fff; background: #bd450e; border-color: #bd450e; transform: translateY(-1px); }
+.crud-view .btn-outline { color: var(--sa-ink); background: var(--sa-white); border-color: var(--sa-line); }
+.crud-view .btn-outline:hover { color: var(--sa-orange); border-color: var(--sa-orange); background: var(--sa-white); }
+.crud-view .btn-sm { min-height: 32px; padding: 0 10px; font-size: 11px; }
+
+/* Focus */
+.crud-view input:focus-visible,
+.crud-view select:focus-visible,
+.crud-view button:focus-visible {
+  outline: 3px solid rgba(244, 173, 85, .55); outline-offset: 2px;
+}
+
+/* Header */
+.crud-view .crud-header,
+.crud-view .crud-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin: 0 0 20px; }
+.crud-view .back-link { display: inline-flex; align-items: center; gap: 7px; margin: 0 0 12px; padding: 0; border: 0; color: var(--sa-muted); background: transparent; font-size: 11px; font-weight: 650; text-decoration: none; }
+.crud-view .back-link:hover { color: var(--sa-orange); }
+.crud-view .crud-head .eyebrow { margin: 0 0 6px; color: var(--sa-orange); font-size: 10px; font-weight: 750; letter-spacing: .15em; text-transform: uppercase; }
+.crud-view .crud-head h1 { margin: 0; font-family: Georgia, serif; color: var(--sa-ink); font-size: 26px; font-weight: 750; letter-spacing: -.8px; line-height: 1.15; }
+.crud-view .crud-head p { margin: 6px 0 0; color: var(--sa-muted); font-size: 12px; line-height: 1.5; }
+
+/* Card */
+.crud-view .crud-card,
+.crud-view .order-card {
+  min-width: 0; padding: 19px; border: 1px solid var(--sa-line); border-radius: 8px;
+  background: var(--sa-white); box-shadow: var(--sa-shadow);
+}
+.crud-view .crud-card h2 { margin: 0 0 15px; color: var(--sa-ink); font-size: 14px; font-weight: 700; }
+
+/* Form layout */
+.crud-view .form-grid,
+.crud-view .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.crud-view .form-field,
+.crud-view .form-group { display: flex; min-width: 0; flex: 1; flex-direction: column; gap: 6px; min-width: 200px; }
+.crud-view .form-field.full,
+.crud-view .form-group.full { grid-column: 1 / -1; }
+.crud-view .form-field label,
+.crud-view .form-label { color: var(--sa-ink); font-size: 11px; font-weight: 650; }
+.crud-view .form-field label .required,
+.crud-view .form-label .required { color: var(--sa-orange); }
+
+/* Inputs */
+.crud-view .form-field input,
+.crud-view .form-field select,
+.crud-view .form-field textarea,
+.crud-view .form-input,
+.crud-view .form-select,
+.crud-view .crud-card input,
+.crud-view .crud-card select,
+.crud-view .crud-card textarea {
+  width: 100%; min-width: 0; height: 41px; padding: 0 12px;
+  border: 1px solid var(--sa-line); border-radius: 8px; outline: none;
+  color: var(--sa-ink); background: var(--sa-white); font-size: 12px;
+  transition: border-color .16s, box-shadow .16s;
+}
+.crud-view .form-field input::placeholder,
+.crud-view .form-input::placeholder { color: var(--sa-muted); }
+.crud-view .form-field input:focus,
+.crud-view .form-field select:focus,
+.crud-view .form-field textarea:focus,
+.crud-view .form-input:focus,
+.crud-view .form-select:focus,
+.crud-view .crud-card input:focus,
+.crud-view .crud-card select:focus { border-color: var(--sa-orange); box-shadow: 0 0 0 3px #d6531318; }
+.crud-view textarea,
+.crud-view textarea.form-input { height: 76px; padding: 10px 12px; resize: vertical; }
+.crud-view .form-field input[readonly],
+.crud-view .form-input[readonly] { color: var(--sa-muted); background: var(--sa-bg); }
+
+/* Help / errors */
+.crud-view .field-help,
+.crud-view .form-hint { color: var(--sa-muted); font-size: 10px; line-height: 1.4; }
+.crud-view .field-error,
+.crud-view .form-error,
+.crud-view .form-errors { color: var(--sa-red); font-size: 10px; }
+.crud-view .form-group.has-error .form-error { display: block; }
+.crud-view .form-group.has-error .form-input { border-color: var(--sa-red); }
+
+/* Actions */
+.crud-view .form-actions { display: flex; align-items: center; gap: 9px; margin-top: 2px; padding-top: 15px; border-top: 1px solid var(--sa-line); }
+
+/* Required marker */
+.crud-view .required:after { content: ' *'; color: var(--sa-orange); }
+
+/* Inline form helper */
+.crud-view .inline-form { display: contents; }
+
+@media (max-width: 650px) {
+  .crud-view .crud-head { flex-direction: column; }
+  .crud-view .form-grid,
+  .crud-view .form-row { grid-template-columns: 1fr; }
+  .crud-view .form-field,
+  .crud-view .form-group { min-width: 100%; }
+  .crud-view .crud-card,
+  .crud-view .order-card { padding: 14px; }
+  .crud-view .form-actions { flex-wrap: wrap; }
+  .crud-view .form-actions > * { flex: 1; }
+}

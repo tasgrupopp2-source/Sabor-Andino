@@ -1,0 +1,45 @@
+
+<!-- Errores generales del formulario -->
+{% if form.non_field_errors %}
+    <div class="field-error" role="alert">
+        {{ form.non_field_errors }}
+    </div>
+{% endif %}
+
+<!-- Recorrido de todos los campos del formulario -->
+{% for field in form %}
+
+    <div class="form-field{% if field.field.required %} required{% endif %}">
+
+        <!-- Etiqueta del campo -->
+        <label for="{{ field.id_for_label }}">
+            {{ field.label }}
+        </label>
+
+        <!-- Control del campo -->
+        {{ field }}
+
+        <!-- Texto de ayuda, si está definido -->
+        {% if field.help_text %}
+            <div
+                class="field-help"
+                id="{{ field.auto_id }}_helptext"
+            >
+                {{ field.help_text|safe }}
+            </div>
+        {% endif %}
+
+        <!-- Errores específicos del campo -->
+        {% if field.errors %}
+            <div
+                class="field-error"
+                id="{{ field.auto_id }}_error"
+                role="alert"
+            >
+                {{ field.errors }}
+            </div>
+        {% endif %}
+
+    </div>
+
+{% endfor %}

@@ -1,0 +1,58 @@
+# ── Archivos sensibles ──────────────────────────
+.env
+.env.*
+!.env.example
+config/settings_local.py
+
+# ── Python ──────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# ── Entorno virtual ────────────────────────────
+venv/
+.venv/
+env/
+
+# ── Base de datos local ────────────────────────
+*.sqlite3
+*.sqlite3-journal
+
+# ── Django ──────────────────────────────────────
+*.log
+staticfiles/
+mediafiles/
+media/
+
+# ── Docker ──────────────────────────────────────
+postgres_data/
+
+# ── Backups / dumps ────────────────────────────
+backups/
+dist/
+*.dump
+
+# ── IDE ─────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ── OS ──────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── Coverage / testing ─────────────────────────
+htmlcov/
+.coverage
+.coverage.*
+
+# ── Node (por si acaso) ────────────────────────
+node_modules/
+
+# -- Claude --
+.claude/
+

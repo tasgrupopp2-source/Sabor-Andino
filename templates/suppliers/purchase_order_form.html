@@ -1,0 +1,73 @@
+
+{% extends 'andino/base.html' %}
+
+{% block title %}{{ title|default:'Orden de compra' }} | Sabores Andinos{% endblock %}
+{% block panel %}compras{% endblock %}
+
+{% block shell %}
+{% include 'andino/shell_start.html' with panel='compras' title=title|default:'Orden de compra' eyebrow='COMPRAS' subtitle='Completá los datos y guardá la orden.' hide_hero_button=1 %}
+
+<section class="panel form-page-panel order-form-shell">
+    <form method="post" class="entity-form order-master-form">
+        {% csrf_token %}
+
+        <!-- Errores generales y datos principales -->
+        {% if form.non_field_errors %}
+        <div class="form-alert">{{ form.non_field_errors }}</div>
+        {% endif %}
+
+        <div class="entity-grid two-col top-fields">
+            {% for hidden in form.hidden_fields %}{{ hidden }}{% endfor %}
+            {% for field in form.visible_fields %}
+            <div class="field-wrap {% if field.name == 'observaciones' %}span-2{% endif %}">
+                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+                {% if field.errors %}<div class="field-errors">{{ field.errors }}</div>{% endif %}
+            </div>
+            {% endfor %}
+        </div>
+
+        <!-- Productos incluidos en la orden -->
+        {% if formset %}
+        <section class="subsection-block">
+            <div class="subsection-head">
+                <h3>Productos</h3>
+                <p>Definí uno o más productos de la orden de compra.</p>
+            </div>
+
+            {{ formset.management_form }}
+            {% if formset.non_form_errors %}
+            <div class="form-alert">{{ formset.non_form_errors }}</div>
+            {% endif %}
+
+            <div class="line-items-grid purchase-items-grid">
+                {% for f in formset %}
+                <div class="line-item-card">
+                    <div class="line-item-title">Ítem {{ forloop.counter }}</div>
+                    {% for hidden in f.hidden_fields %}{{ hidden }}{% endfor %}
+
+                    <div class="entity-grid two-col compact-grid">
+                        {% for field in f.visible_fields %}
+                        <div class="field-wrap {% if field.name == 'DELETE' %}checkbox-wrap{% endif %}">
+                            <label for="{{ field.id_for_label }}">{% if field.name == 'DELETE' %}Eliminar línea{% else %}{{ field.label }}{% endif %}</label>
+                            {{ field }}
+                            {% if field.errors %}<div class="field-errors">{{ field.errors }}</div>{% endif %}
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+        {% endif %}
+
+        <!-- Acciones del formulario -->
+        <div class="form-actions-bar">
+            <a class="btn ghost" href="{% url 'suppliers:purchase_list' %}">Cancelar</a>
+            <button class="btn primary" type="submit">Guardar</button>
+        </div>
+    </form>
+</section>
+
+{% include 'andino/shell_end.html' %}
+{% endblock %}

@@ -1,0 +1,43 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Eliminar | Sabores Andinos{% endblock %}
+
+{% block breadcrumb %}
+    Eliminar
+{% endblock %}
+
+{% block content %}
+
+<!-- Encabezado de confirmación -->
+<div class="heading">
+    <div class="eyebrow">CONFIRMACIÓN</div>
+    <h1>{{ title|default:'Eliminar' }}</h1>
+</div>
+
+<!-- Panel con los datos del elemento seleccionado -->
+<div class="panel form-panel">
+
+    <!-- Solicita confirmar la eliminación -->
+    <p>
+        ¿Seguro que querés eliminar <b>{{ object }}</b>?
+        Esta acción no se puede deshacer.
+    </p>
+
+    <!-- Formulario para confirmar o cancelar -->
+    <form method="post" class="form-actions">
+        {% csrf_token %}
+
+        <!-- Regresa a la página anterior -->
+        <a class="quiet" href="javascript:history.back()">
+            Cancelar
+        </a>
+
+        <!-- Confirma la eliminación -->
+        <button class="danger">
+            Eliminar
+        </button>
+    </form>
+</div>
+
+{% endblock %}

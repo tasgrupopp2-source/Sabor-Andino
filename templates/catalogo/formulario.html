@@ -1,0 +1,85 @@
+
+{% extends 'andino/base.html' %}
+
+{% block title %}{{ title|default:'Producto' }} | Sabores Andinos{% endblock %}
+
+{% block panel %}productos{% endblock %}
+
+{% block shell %}
+
+<!-- Estructura inicial del panel de productos -->
+{% include 'andino/shell_start.html' with panel='productos' title=title|default:'Producto' eyebrow='GESTIÓN' subtitle='Completá los datos y guardá los cambios.' hide_hero_button=1 %}
+
+<!-- Contenedor principal del formulario -->
+<section class="panel form-page-panel entity-form-shell">
+
+    <form method="post" class="entity-form">
+        {% csrf_token %}
+
+        <!-- Errores generales del formulario -->
+        {% if form.non_field_errors %}
+            <div class="form-alert">
+                {{ form.non_field_errors }}
+            </div>
+        {% endif %}
+
+        <!-- Campos ocultos generados por Django -->
+        {% for hidden in form.hidden_fields %}
+            {{ hidden }}
+        {% endfor %}
+
+        <!-- Campos visibles del producto -->
+        <div class="entity-grid two-col">
+
+            {% for field in form.visible_fields %}
+
+                <!-- Contenedor individual de cada campo -->
+                <div class="field-wrap
+                    {% if field.name == 'descripcion' %}span-2{% endif %}
+                    {% if field.name == 'activo' %}checkbox-wrap{% endif %}">
+
+                    <!-- Etiqueta y control del campo -->
+                    <label for="{{ field.id_for_label }}">
+                        {{ field.label }}
+                    </label>
+
+                    {{ field }}
+
+                    <!-- Información de ayuda del campo -->
+                    {% if field.help_text %}
+                        <small class="field-help">
+                            {{ field.help_text }}
+                        </small>
+                    {% endif %}
+
+                    <!-- Errores específicos del campo -->
+                    {% if field.errors %}
+                        <div class="field-errors">
+                            {{ field.errors }}
+                        </div>
+                    {% endif %}
+
+                </div>
+            {% endfor %}
+
+        </div>
+
+        <!-- Acciones para cancelar o guardar los cambios -->
+        <div class="form-actions-bar">
+
+            <a class="btn ghost" href="{% url 'catalogo:lista' %}">
+                Cancelar
+            </a>
+
+            <button class="btn primary" type="submit">
+                Guardar
+            </button>
+
+        </div>
+    </form>
+</section>
+
+<!-- Cierre de la estructura del panel -->
+{% include 'andino/shell_end.html' %}
+
+{% endblock %}

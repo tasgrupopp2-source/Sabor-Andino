@@ -1,0 +1,76 @@
+
+{% load static %}
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>{% block title %}Sabores Andinos{% endblock %}</title>
+    <link rel="icon" type="image/png" href="{% static 'logo.png' %}">
+    <link rel="stylesheet" href="{% static 'css/app.css' %}">
+</head>
+<body>
+<div class="shell">
+    <!-- Menú lateral de navegación -->
+    <aside class="sidebar">
+        <a class="brand" href="{% url 'inicio:home' %}">
+            <span class="brand-mark">SA</span>
+            <span><b>Sabores<br>Andinos</b><small>GESTIÓN DE ESPECIAS</small></span>
+        </a>
+
+        <div class="side-label">PRINCIPAL</div>
+        <nav>
+            <a class="{% if request.resolver_match.app_name == 'inicio' or request.resolver_match.app_name == 'dashboard' %}active{% endif %}" href="{% url 'inicio:home' %}">▦　Dashboard</a>
+            <a class="{% if request.resolver_match.app_name == 'catalogo' and 'categoria' not in request.path %}active{% endif %}" href="{% url 'catalogo:lista' %}">◇　Productos</a>
+            <!-- Acceso a la administración de categorías -->
+            <a class="{% if 'categorias' in request.path %}active{% endif %}" href="{% url 'catalogo:categorias' %}">▧　Categorías</a>
+            <a class="{% if 'clientes' in request.path %}active{% endif %}" href="{% url 'pedidos:clientes' %}">♧　Clientes</a>
+            <a class="{% if request.resolver_match.app_name == 'pedidos' and 'clientes' not in request.path and 'stock' not in request.path and 'movimiento' not in request.path %}active{% endif %}" href="{% url 'pedidos:lista' %}">▤　Pedidos</a>
+            <a class="{% if 'stock' in request.path or 'movimiento' in request.path %}active{% endif %}" href="{% url 'stock:inventory' %}">▥　Stock</a>
+            <a class="{% if request.resolver_match.app_name == 'suppliers' and 'orders' not in request.path %}active{% endif %}" href="{% url 'suppliers:list' %}">♧　Proveedores</a>
+            <a class="{% if request.resolver_match.app_name == 'suppliers' and 'orders' in request.path %}active{% endif %}" href="{% url 'suppliers:purchase_list' %}">▧　Órdenes de compra</a>
+            {% if user.is_superuser %}
+            <a class="{% if request.resolver_match.app_name == 'cuentas' %}active{% endif %}" href="{% url 'cuentas:solicitudes' %}">⚿　Usuarios</a>
+            {% endif %}
+        </nav>
+
+        <!-- Información del usuario y cierre de sesión -->
+        <div class="sidebar-bottom">
+            <span class="avatar">{{ user.username|default:'A'|slice:':1'|upper }}</span>
+            <span>
+                <b>{{ user.get_full_name|default:user.username }}</b>
+                <small>{% if user.is_superuser %}Administrador{% else %}Operador{% endif %}</small>
+            </span>
+            <form method="post" action="{% url 'cuentas:logout' %}">
+                {% csrf_token %}
+                <button type="submit">↪ Cerrar sesión</button>
+            </form>
+        </div>
+    </aside>
+
+    <!-- Contenido principal -->
+    <main class="main">
+        <header class="topbar">
+            <b>Sabores Andinos</b>
+            <span>·　Panel</span>
+        </header>
+
+        <section class="content">
+            <!-- Mensajes del sistema -->
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="message">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+
+            {% block content %}{% endblock %}
+        </section>
+
+        <footer>Sabores Andinos　·　Gestión de especias</footer>
+    </main>
+</div>
+
+<!-- Scripts adicionales de cada página -->
+{% block extra_js %}{% endblock %}
+</body>
+</html>

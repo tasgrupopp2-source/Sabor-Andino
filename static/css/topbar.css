@@ -1,0 +1,116 @@
+/* topbar.css */
+
+.topbar {
+  height:76px;
+  border-bottom:1px solid var(--line);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 32px;
+  background:#fff;
+  gap:16px;
+  position:sticky;
+  top:0;
+  z-index:10}
+
+.crumb {
+  font-size:12px;
+  color:var(--muted);
+  display:flex;
+  gap:8px;
+  align-items:center}
+
+.crumb b {
+  color:var(--ink)}
+
+.top-actions {
+  display:flex;
+  align-items:center;
+  gap:12px}
+
+.icon-btn {
+  position:relative;
+  background:#fff;
+  border:1px solid var(--line);
+  height:40px;
+  width:40px;
+  border-radius:9px;
+  color:var(--ink);
+  display:grid;
+  place-items:center}
+
+.icon-btn:hover {
+  background:#fff4e8}
+
+.dot {
+  position:absolute;
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:var(--bright);
+  top:7px;
+  right:7px;
+  border:1px solid white}
+
+.topdate {
+  font-size:12px;
+  color:var(--muted)}
+
+.menu {
+  display:none}
+
+.topbar {
+  padding:0 22px}
+
+.menu {
+  display:grid}
+
+.topbar {
+  height:65px}
+
+.topbar {
+  padding:0 14px}
+
+.topdate {
+  display:none}
+
+.crumb {
+  font-size:11px}
+
+.topbar {
+  height:69px;
+  background:#fffefa;
+  padding:0 30px}
+
+.crumb {
+  font-size:13px}
+
+.topdate {
+  display:flex;
+  align-items:center;
+  gap:7px}
+
+.topdate:before {
+  content:'';
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:#60866d}
+
+.icon-btn {
+  border-radius:10px}
+
+.topbar {
+  padding:0 22px}
+
+.topbar {
+  height:64px}
+
+.topbar {
+  padding:0 13px}
+
+.topdate {
+  display:none}
+
+.dot[hidden] {
+  display:none}

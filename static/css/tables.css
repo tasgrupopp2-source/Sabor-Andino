@@ -1,0 +1,147 @@
+/* tables.css */
+
+.table-card {
+  overflow:hidden}
+
+.table-card .card-head {
+  padding-bottom:15px;
+  align-items:center}
+
+.table-wrap {
+  overflow-x:auto}
+
+.product {
+  display:flex;
+  align-items:center;
+  gap:11px}
+
+.prodicon {
+  width:36px;
+  height:36px;
+  border-radius:8px;
+  background:#f7edda;
+  display:grid;
+  place-items:center;
+  font-size:18px}
+
+.product b {
+  display:block;
+  font-size:13px}
+
+.product small {
+  font-size:11px;
+  color:var(--muted)}
+
+.pill {
+  font-size:11px;
+  font-weight:650;
+  border-radius:5px;
+  padding:4px 8px;
+  display:inline-flex;
+  align-items:center;
+  gap:5px}
+
+.pill:before {
+  content:'';
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:currentColor}
+
+.pill.ok {
+  background:#eaf5ee;
+  color:#26795c}
+
+.pill.low {
+  background:#fff1dc;
+  color:#99621b}
+
+.pill.out {
+  background:#fff0ea;
+  color:#b94432}
+
+.empty {
+  padding:28px;
+  text-align:center;
+  color:var(--muted)}
+
+.table-card .card-head {
+  padding-bottom:12px}
+
+.table-wrap th,.table-wrap td {
+  padding:12px 14px}
+
+.activity {
+  padding:7px 20px 12px}
+
+.activity-row {
+  display:flex;
+  align-items:center;
+  gap:11px;
+  border-bottom:1px solid var(--line);
+  padding:12px 0}
+
+.activity-row:last-child {
+  border:0}
+
+.activity-icon {
+  width:34px;
+  height:34px;
+  border-radius:10px;
+  display:grid;
+  place-items:center;
+  background:#e9f1e9;
+  color:#407457}
+
+.activity-icon.out {
+  background:#fff0e5;
+  color:#b85d2a}
+
+.activity-icon svg {
+  width:17px;
+  height:17px}
+
+.activity-copy {
+  flex:1;
+  min-width:0}
+
+.activity-copy b {
+  display:block;
+  font-size:13px}
+
+.activity-copy small {
+  display:block;
+  color:var(--muted);
+  font-size:11px}
+
+.activity-qty {
+  font-weight:700;
+  font-size:13px;
+  white-space:nowrap}
+
+.activity-qty.in {
+  color:#407457}
+
+.activity-qty.out {
+  color:#b85d2a}
+
+.table-card {
+  margin-top:18px}
+
+.prodicon {
+  background:#f8ebd9;
+  border-radius:10px}
+
+.pill {
+  border-radius:20px;
+  padding:5px 9px}
+
+.alert-list,.activity {
+  padding-left:15px;
+  padding-right:15px}
+
+.table-card .card-head {
+  padding-bottom:12px}
+
+.table-wrap td,.table-wrap th {
+  padding:12px 14px}

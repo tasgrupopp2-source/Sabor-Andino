@@ -1,0 +1,137 @@
+/* responsive-mobile.css */
+
+@media(max-width:650px) {
+  .content {
+  padding:18px 14px}
+.topbar {
+  padding:0 14px}
+.topdate {
+  display:none}
+.pagehead {
+  align-items:flex-start;
+  flex-direction:column}
+.pagehead h1 {
+  font-size:26px}
+.head-actions {
+  width:100%}
+.head-actions .btn {
+  flex:1;
+  padding:10px 7px}
+.hero {
+  padding:20px;
+  min-height:132px}
+.hero:before {
+  left:28%}
+.hero:after {
+  background:linear-gradient(90deg,#143e4b 10%,#143e4bd9 48%,#143e4b35)}
+.hero h2 {
+  font-size:24px}
+.hero p {
+  max-width:210px}
+.metrics {
+  grid-template-columns:1fr 1fr;
+  gap:10px}
+.metric-top span {
+  font-size:11px}
+.metric-icon {
+  width:28px;
+  height:28px}
+.metric-value {
+  font-size:25px}
+.grid2 {
+  grid-template-columns:1fr}
+.cats {
+  padding-bottom:23px}
+.foot {
+  flex-wrap:wrap;
+  gap:8px}
+.card-head {
+  padding:15px 14px 0}
+.table-card .card-head {
+  padding-bottom:12px}
+.table-wrap th,.table-wrap td {
+  padding:12px 14px}
+.toast {
+  left:14px;
+  right:14px;
+  bottom:14px}
+.crumb {
+  font-size:11px}
+}
+
+
+@media(max-width:650px) {
+  .content {
+  padding:18px 13px}
+.topbar {
+  padding:0 13px}
+.topdate {
+  display:none}
+.pagehead {
+  align-items:flex-start}
+.pagehead h1 {
+  font-size:26px}
+.head-actions {
+  width:100%}
+.hero {
+  min-height:170px;
+  padding:19px 18px;
+  border-radius:15px}
+.hero:before {
+  left:20%}
+.hero:after {
+  background:linear-gradient(90deg,#233b49 12%,#233b49d9 45%,#233b4922 100%)}
+.hero h2 {
+  font-size:27px;
+  max-width:260px}
+.hero p {
+  max-width:230px}
+.metrics {
+  gap:10px}
+.metric {
+  padding:13px 11px}
+.metric-top span {
+  font-size:11px}
+.metric-icon {
+  width:29px;
+  height:29px;
+  flex-shrink:0}
+.metric-value {
+  font-size:28px}
+.grid2,.bottom-grid {
+  grid-template-columns:1fr}
+.card-head {
+  padding:17px 15px 0}
+.chart {
+  padding:10px 15px 15px}
+.cats {
+  flex-direction:row;
+  align-items:center;
+  padding:16px 15px 20px;
+  gap:18px}
+.donut {
+  width:108px;
+  margin:0}
+.cat-list {
+  flex:1}
+.alert-list,.activity {
+  padding-left:15px;
+  padding-right:15px}
+.table-card .card-head {
+  padding-bottom:12px}
+.table-wrap td,.table-wrap th {
+  padding:12px 14px}
+.hero .hero-link {
+  margin-top:12px}
+.section-label small {
+  font-size:10px}
+}
+
+
+@media(prefers-reduced-motion:reduce) {
+  * {
+  transition:none!important;
+  animation:none!important}
+}
+
+

@@ -1,0 +1,66 @@
+
+{% extends 'andino/base.html' %}
+
+{% block title %}Cambiar estado | Sabores Andinos{% endblock %}
+{% block panel %}pedidos{% endblock %}
+
+{% block shell %}
+{% include 'andino/shell_start.html' with panel='pedidos' title='Cambiar estado' eyebrow='GESTIÓN DE PEDIDOS' subtitle='Actualizá el estado del pedido y confirmá la transición.' %}
+
+<!-- Información y actualización del pedido -->
+<section class="panel form-page-panel entity-form-shell">
+
+    <div class="entity-form">
+        <a class="btn ghost" href="{{ object.get_absolute_url }}">
+            ← Volver al pedido
+        </a>
+
+        <div class="field-wrap">
+            <label>Pedido</label>
+            <p>#{{ object.pk }} · {{ object.cliente }}</p>
+        </div>
+
+        <div class="field-wrap">
+            <label>Estado actual</label>
+            <p>{{ object.get_estado_display }}</p>
+        </div>
+
+        <form method="post">
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+                <div class="form-alert">
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
+
+            <div class="field-wrap">
+                <label for="{{ form.estado.id_for_label }}">
+                    Nuevo estado
+                </label>
+
+                {{ form.estado }}
+
+                {% if form.estado.errors %}
+                    <div class="field-errors">
+                        {{ form.estado.errors }}
+                    </div>
+                {% endif %}
+            </div>
+
+            <div class="form-actions-bar">
+                <a class="btn ghost" href="{{ object.get_absolute_url }}">
+                    Cancelar
+                </a>
+
+                <button type="submit" class="btn primary">
+                    Actualizar estado
+                </button>
+            </div>
+        </form>
+    </div>
+
+</section>
+
+{% include 'andino/shell_end.html' %}
+{% endblock %}

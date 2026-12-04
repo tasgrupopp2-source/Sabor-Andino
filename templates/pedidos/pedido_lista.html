@@ -1,0 +1,25 @@
+{% extends 'andino/base.html' %}
+{% block title %}Pedidos | Sabores Andinos{% endblock %}
+{% block panel %}pedidos{% endblock %}
+{% block shell %}
+{% include 'andino/shell_start.html' with panel='pedidos' title='Pedidos' eyebrow='VENTAS' subtitle='Consulta y administra los pedidos realizados por tus clientes.' %}
+<form method="get" class="toolbar stacked-mobile">
+  <label class="search-box"><svg aria-hidden="true"><use href="#i-search"/></svg><input name="q" value="{{ request.GET.q }}" placeholder="Buscar por cliente..." aria-label="Buscar pedidos"></label>
+  <details class="filter-control"><summary class="btn filter-btn"><svg aria-hidden="true"><use href="#i-filter"/></svg>Filtrar <svg aria-hidden="true"><use href="#i-chevron-down"/></svg></summary><div class="filter-pop"><label>Estado<select name="estado"><option value="">Todos</option>{% for value, label in estado_choices %}<option value="{{ value }}" {% if request.GET.estado == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></label><button class="btn primary" type="submit">Aplicar</button></div></details>
+</form>
+<section class="stats stats-4 compact-stats">
+  <div class="stat"><div class="stat-icon"><svg aria-hidden="true"><use href="#i-clipboard"/></svg></div><div class="stat-copy"><div>Total pedidos</div><strong>{{ total_pedidos }}</strong><small>Pedidos vigentes</small></div></div>
+  <div class="stat amber"><div class="stat-icon"><svg aria-hidden="true"><use href="#i-clock"/></svg></div><div class="stat-copy"><div>Pendientes</div><strong>{{ pedidos_pendientes }}</strong><small>Esperando gestión</small></div></div>
+  <div class="stat green"><div class="stat-icon"><svg aria-hidden="true"><use href="#i-check"/></svg></div><div class="stat-copy"><div>Preparados</div><strong>{{ pedidos_preparados }}</strong><small>Listos para avanzar</small></div></div>
+  <div class="stat brown"><div class="stat-icon"><svg aria-hidden="true"><use href="#i-cart"/></svg></div><div class="stat-copy"><div>Entregados</div><strong>{{ pedidos_entregados }}</strong><small>Pedidos finalizados</small></div></div>
+</section>
+<section class="analytics-grid one-chart">
+  <article class="panel chart-card wide"><div class="chart-head"><h2>Distribución por estado</h2><p>Seguimiento del flujo de pedidos</p></div>{% if estado_chart %}<div class="chart-list">{% for item in estado_chart %}<div class="chart-row state-{{ item.key }}"><div class="chart-label">{{ item.label }}</div><div class="bar-track"><span class="bar-fill" style="width: {{ item.pct }}%"></span></div><strong>{{ item.total }}</strong></div>{% endfor %}</div>{% else %}<p class="no-results">Sin datos para mostrar.</p>{% endif %}</article>
+</section>
+<section class="panel list-panel">
+  <div class="list-heading"><h2><svg aria-hidden="true"><use href="#i-list"/></svg>Listado de pedidos</h2></div>
+  <div class="table-scroll"><table><thead><tr><th>NÚMERO</th><th>CLIENTE</th><th>FECHA</th><th>ESTADO</th><th class="actions-head">ACCIONES</th></tr></thead><tbody>{% for p in object_list %}<tr><td class="record-id">#{{ p.pk|stringformat:'03d' }}</td><td>{{ p.cliente }}</td><td>{{ p.creado|date:'d/m/Y H:i' }}</td><td><span class="status {% if p.estado == 'pendiente' %}orange{% elif p.estado == 'preparado' %}green{% elif p.estado == 'controlado' %}blue{% elif p.estado == 'facturado' %}purple{% elif p.estado == 'cancelado' %}gray{% endif %}">{{ p.get_estado_display }}</span></td><td><div class="row-actions"><a class="icon-btn" href="{% url 'pedidos:pedido_detalle' p.pk %}" title="Ver pedido"><svg aria-hidden="true"><use href="#i-eye"/></svg></a></div></td></tr>{% empty %}<tr><td colspan="5" class="no-results">Sin registros para mostrar.</td></tr>{% endfor %}</tbody></table></div>
+  {% include 'andino/pagination.html' %}
+</section>
+{% include 'andino/shell_end.html' %}
+{% endblock %}

@@ -1,0 +1,44 @@
+/* responsive-desktop.css */
+
+@media(max-width:1150px) {
+  .shell {
+  grid-template-columns:210px minmax(0,1fr)}
+.content {
+  padding:22px}
+.topbar {
+  padding:0 22px}
+.metrics {
+  gap:10px}
+.metric {
+  padding:13px}
+.metric-value {
+  font-size:25px}
+.cats {
+  flex-wrap:wrap}
+.donut {
+  width:105px}
+.cat-list {
+  min-width:120px}
+}
+
+
+@media(max-width:1200px) {
+  .shell {
+  grid-template-columns:210px minmax(0,1fr)}
+.content {
+  padding:24px 22px}
+.topbar {
+  padding:0 22px}
+.metric {
+  padding:14px 13px}
+.metric-top {
+  gap:6px}
+.metric-value {
+  font-size:29px}
+.metric-top span {
+  font-size:11px}
+.hero h2 {
+  font-size:30px}
+}
+
+

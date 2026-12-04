@@ -1,0 +1,92 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Movimientos de stock{% endblock %}
+{% block breadcrumb %}Stock{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/list_view.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="list-view">
+    <!-- Encabezado y acceso para registrar movimientos -->
+    <div class="list-head">
+        <div>
+            <p class="eyebrow">Inventario</p>
+            <h1>Movimientos de stock</h1>
+            <p>Historial de entradas, salidas y ajustes.</p>
+        </div>
+        <a class="btn-primary" href="{% url 'stock:create' %}">+ Registrar movimiento</a>
+    </div>
+
+    <!-- Filtros por producto y tipo de movimiento -->
+    <div class="toolbar">
+        <form method="get">
+            <select class="select" name="producto">
+                <option value="">Todos los productos</option>
+                {% for producto in productos %}
+                <option value="{{ producto.pk }}">{{ producto.nombre }}</option>
+                {% endfor %}
+            </select>
+            <select class="select" name="tipo">
+                <option value="">Todos los tipos</option>
+                <option value="entrada">Entrada</option>
+                <option value="salida">Salida</option>
+                <option value="ajuste">Ajuste</option>
+            </select>
+            <button class="btn-primary btn-sm" type="submit">Filtrar</button>
+        </form>
+    </div>
+
+    <!-- Historial de movimientos -->
+    <div class="table-card">
+        <div class="table-wrap">
+            <table class="list-table">
+                <thead>
+                    <tr><th>Fecha</th><th>Producto</th><th>Tipo</th><th>Cantidad</th><th>Motivo</th><th>Usuario</th></tr>
+                </thead>
+                <tbody>
+                    {% for movimiento in page_obj %}
+                    <tr>
+                        <td>{{ movimiento.fecha|date:'d/m/Y H:i' }}</td>
+                        <td>{{ movimiento.producto }}</td>
+                        <td>
+                            <span class="pill {% if movimiento.tipo == 'entrada' %}ok{% elif movimiento.tipo == 'salida' %}out{% else %}low{% endif %}">
+                                {{ movimiento.get_tipo_display }}
+                            </span>
+                        </td>
+                        <td>{{ movimiento.cantidad }}</td>
+                        <td>{{ movimiento.motivo }}</td>
+                        <td>{{ movimiento.registrado_por }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="6">
+                            <div class="empty">
+                                <h2>No hay movimientos</h2>
+                                <p>Los movimientos aparecerán aquí.</p>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Navegación entre páginas -->
+    {% if is_paginated %}
+    <nav class="pagination" aria-label="Paginación">
+        {% if page_obj.has_previous %}
+        <a class="page-btn" href="?page={{ page_obj.previous_page_number }}">Anterior</a>
+        {% endif %}
+        <span>Página {{ page_obj.number }} de {{ paginator.num_pages }}</span>
+        {% if page_obj.has_next %}
+        <a class="page-btn" href="?page={{ page_obj.next_page_number }}">Siguiente</a>
+        {% endif %}
+    </nav>
+    {% endif %}
+</section>
+{% endblock %}

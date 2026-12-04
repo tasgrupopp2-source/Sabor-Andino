@@ -1,0 +1,142 @@
+
+{% extends 'andino/base.html' %}
+{% load static %}
+
+{% block title %}Stock | Sabores Andinos{% endblock %}
+{% block panel %}stock{% endblock %}
+
+{% block shell %}
+{% include 'andino/shell_start.html' with panel='stock' title='Stock' eyebrow='INVENTARIO' subtitle='Gestiona el stock de tus productos y monitorea los niveles.' %}
+
+<section class="panel stock-panel">
+
+    <!-- Buscador y filtro de inventario -->
+    <form method="get" class="toolbar">
+        <label class="search-box">
+            <svg aria-hidden="true"><use href="#i-search" /></svg>
+            <input
+                name="q"
+                value="{{ request.GET.q }}"
+                placeholder="Buscar producto..."
+                aria-label="Buscar producto..."
+            />
+        </label>
+
+        <!-- Filtro según disponibilidad -->
+        <details class="filter-control">
+            <summary class="btn filter-btn">
+                <svg aria-hidden="true"><use href="#i-filter" /></svg>
+                Filtrar
+                <svg aria-hidden="true"><use href="#i-chevron-down" /></svg>
+            </summary>
+
+            <div class="filter-pop">
+                <label>
+                    Estado
+                    <select name="estado">
+                        <option value="">Todos</option>
+
+                        <option value="ok" {% if request.GET.estado == "ok" %}selected{% endif %}>
+                            Disponible
+                        </option>
+
+                        <option value="low" {% if request.GET.estado == "low" %}selected{% endif %}>
+                            Stock bajo
+                        </option>
+
+                        <option value="out" {% if request.GET.estado == "out" %}selected{% endif %}>
+                            Sin stock
+                        </option>
+                    </select>
+                </label>
+
+                <button class="btn primary" type="submit">Aplicar</button>
+            </div>
+        </details>
+    </form>
+
+    <!-- Comprueba si existen productos para mostrar -->
+    {% if object_list %}
+    <div class="table-scroll inventory-table">
+        <table>
+            <thead>
+                <tr>
+                    <th>CÓDIGO</th>
+                    <th>PRODUCTO</th>
+                    <th>CATEGORÍA</th>
+                    <th>STOCK</th>
+                    <th>ESTADO</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for p in object_list %}
+                <tr>
+                    <td class="record-id">{{ p.codigo }}</td>
+                    <td>{{ p.nombre }}</td>
+                    <td>{{ p.categoria }}</td>
+                    <td>{{ p.stock }}</td>
+
+                    <!-- Identifica el nivel de stock -->
+                    <td>
+                        <span class="status {% if p.estado_stock == 'out' %}gray{% elif p.estado_stock == 'low' %}amber{% endif %}">
+                            {% if p.estado_stock == 'out' %}
+                                Sin stock
+                            {% elif p.estado_stock == 'low' %}
+                                Stock bajo
+                            {% else %}
+                                Disponible
+                            {% endif %}
+                        </span>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Paginación del inventario -->
+    {% include 'andino/pagination.html' %}
+
+    {% else %}
+
+    <!-- Mensaje cuando no existen productos -->
+    <div class="empty-state">
+        <img
+            src="{% static 'andino/img/empty-stock.webp' %}"
+            alt="Frascos de especias"
+        />
+
+        {% if request.GET.q or request.GET.estado %}
+            <h2>No se encontraron productos</h2>
+            <p>Probá con otros filtros.</p>
+
+            <a class="btn secondary" href="{% url 'stock:inventory' %}">
+                Limpiar filtros
+            </a>
+
+        {% else %}
+            <h2>No hay productos en stock</h2>
+            <p>Comienza registrando tus productos o verificando el inventario.</p>
+
+            <!-- Solo los usuarios autorizados pueden registrar ingresos -->
+            {% if user.is_superuser or user.role == 'deposito' %}
+                <a class="btn primary" href="{% url 'pedidos:movimiento_crear' %}">
+                    <svg aria-hidden="true"><use href="#i-plus" /></svg>
+                    Registrar ingreso
+                </a>
+            {% endif %}
+        {% endif %}
+    </div>
+    {% endif %}
+
+</section>
+
+<!-- Accesos al historial y a las alertas -->
+<div class="stock-links">
+    <a href="{% url 'pedidos:movimientos' %}">Historial de movimientos</a>
+    <a href="{% url 'pedidos:stock_alertas' %}">Alertas de stock</a>
+</div>
+
+{% include 'andino/shell_end.html' %}
+{% endblock %}

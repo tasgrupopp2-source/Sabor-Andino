@@ -1,0 +1,114 @@
+.login-content {
+  width: min(460px, 100%);
+  padding: 0 14px;
+  position: relative;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  color: #fff9ed;
+  animation: enter .7s cubic-bezier(.18, .7, .2, 1) both;
+}
+
+.login-content::before,
+.login-content::after {
+  display: none !important;
+  content: none !important;
+}
+
+.brand { text-align: center; }
+
+.logo {
+  width: clamp(215px, 34vh, 320px);
+  height: auto;
+  display: block;
+  margin: 0 auto 6px;
+  filter: drop-shadow(0 7px 13px #23160b55);
+  animation: logoIn .8s .1s both;
+}
+
+.brand-name {
+  font: 600 clamp(31px, 3vw, 42px)/1.05 Georgia, serif;
+  letter-spacing: -1.1px;
+  margin: 0;
+  color: #fff9ed;
+  text-shadow: 0 2px 5px #17130d99;
+}
+
+.brand small {
+  display: block;
+  margin: 8px 0 0;
+  letter-spacing: .21em;
+  font-size: 10px;
+  font-weight: 650;
+  text-transform: uppercase;
+  color: #ffe0a9;
+  text-shadow: 0 1px 3px #18130d99;
+}
+
+.ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: #ffd18a;
+  margin: 13px 0 17px;
+}
+
+.ornament::before,
+.ornament::after {
+  content: "";
+  width: 50px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #e6bb7d88);
+}
+
+.ornament::after { transform: rotate(180deg); }
+.ornament svg { width: 16px; height: 16px; }
+
+.heading {
+  text-align: center;
+  margin: 0 0 23px;
+}
+
+.heading h1 {
+  font-size: 29px;
+  line-height: 1.2;
+  letter-spacing: -.8px;
+  margin: 0 0 7px;
+  font-weight: 700;
+  color: #fffaf1;
+  text-shadow: 0 1px 4px #1b1109, 0 2px 12px #1b1109a0;
+}
+
+.heading p {
+  font-size: 14px;
+  line-height: 1.5;
+  color: #fff2df;
+  margin: 0;
+  text-shadow: 0 1px 4px #18130d99;
+}
+
+.foot {
+  border-top: 1px solid #ffffff40;
+  margin: 24px 0 0;
+  padding: 15px 0 0;
+  color: #fff2df;
+  font-size: 11px;
+  text-align: center;
+  text-shadow: 0 1px 4px #18130d99;
+}
+
+.foot span { color: #f9c57f; margin: 0 5px; }
+
+@keyframes enter {
+  from { opacity: 0; transform: translateY(15px) scale(.985); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes logoIn {
+  from { opacity: 0; transform: scale(.92); }
+  to { opacity: 1; transform: none; }
+}

@@ -1,0 +1,28 @@
+/* reset.css */
+
+* {
+  box-sizing:border-box}
+
+button,input,select {
+  font:inherit}
+
+button {
+  cursor:pointer}
+
+button:focus-visible,input:focus-visible,select:focus-visible {
+  outline:3px solid #f4ad55;
+  outline-offset:3px}
+
+button {
+  border:0}
+
+svg {
+  flex-shrink:0}
+
+button svg {
+  width:18px;
+  height:18px}
+
+body {
+  font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+  background:var(--bg)}

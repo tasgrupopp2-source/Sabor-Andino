@@ -1,0 +1,56 @@
+.backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.scene {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 1.4s ease, transform 8s linear;
+}
+
+.scene.active { opacity: 1; }
+
+.controls {
+  position: absolute;
+  left: 50%;
+  bottom: 21px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.controls button {
+  height: 32px;
+  width: 32px;
+  display: grid;
+  place-items: center;
+  background: #2a241dbb;
+  border: 1px solid #e8c18b99;
+  color: #fff5e3;
+  border-radius: 50%;
+  padding: 0;
+}
+
+.controls button:hover { background: #46301b; }
+
+.dot {
+  height: 4px !important;
+  width: 15px !important;
+  border: 0 !important;
+  border-radius: 4px !important;
+  background: #fff3d780 !important;
+}
+
+.dot.active {
+  width: 30px !important;
+  background: #f37021 !important;
+}

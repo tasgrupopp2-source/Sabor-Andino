@@ -1,0 +1,49 @@
+
+<!-- Pie de tabla con cantidad de registros y paginación -->
+<div class="table-footer">
+
+    <!-- Muestra el rango de registros disponibles -->
+    <span>
+        {% if paginator.count %}
+            Mostrando {{ page_obj.start_index }} a {{ page_obj.end_index }} de {{ paginator.count }} registros
+        {% else %}
+            0 registros
+        {% endif %}
+    </span>
+
+    <!-- Controles para navegar entre páginas -->
+    <nav class="pagination" aria-label="Paginación">
+
+        <!-- Enlace a la página anterior -->
+        {% if page_obj.has_previous %}
+            <a
+                class="page-link"
+                href="{% querystring page=page_obj.previous_page_number %}"
+                aria-label="Anterior"
+            >
+                <svg aria-hidden="true">
+                    <use href="#i-chevron-left"/>
+                </svg>
+            </a>
+        {% endif %}
+
+        <!-- Número de la página actual -->
+        <span class="page-link current">
+            {{ page_obj.number }}
+        </span>
+
+        <!-- Enlace a la página siguiente -->
+        {% if page_obj.has_next %}
+            <a
+                class="page-link"
+                href="{% querystring page=page_obj.next_page_number %}"
+                aria-label="Siguiente"
+            >
+                <svg aria-hidden="true">
+                    <use href="#i-chevron-right"/>
+                </svg>
+            </a>
+        {% endif %}
+
+    </nav>
+</div>

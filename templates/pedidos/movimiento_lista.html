@@ -1,0 +1,197 @@
+﻿
+{% extends 'andino/base.html' %}
+
+{% block title %}Movimientos de Stock | Sabores Andinos{% endblock %}
+{% block panel %}stock{% endblock %}
+
+{% block shell %}
+
+<style>
+    /* Diseño exclusivo del historial de movimientos */
+    #stock-history {
+        height: auto !important;
+        min-height: 0 !important;
+    }
+
+    #stock-history .table-scroll {
+        display: block !important;
+        height: auto !important;
+        max-height: none !important;
+        overflow-x: auto !important;
+        overflow-y: hidden !important;
+    }
+
+    #stock-history table {
+        display: table !important;
+        width: 100% !important;
+        height: auto !important;
+        table-layout: fixed !important;
+        border-collapse: collapse !important;
+    }
+
+    #stock-history thead {
+        display: table-header-group !important;
+    }
+
+    #stock-history tbody {
+        display: table-row-group !important;
+    }
+
+    #stock-history tr {
+        display: table-row !important;
+        height: auto !important;
+    }
+
+    #stock-history th,
+    #stock-history td {
+        display: table-cell !important;
+        box-sizing: border-box !important;
+        padding: 10px 14px !important;
+        vertical-align: middle !important;
+        line-height: 1.3 !important;
+        text-align: left;
+    }
+
+    #stock-history th {
+        height: 48px !important;
+        font-size: .88rem !important;
+        white-space: nowrap !important;
+    }
+
+    #stock-history td {
+        height: 58px !important;
+        font-size: 1rem !important;
+    }
+
+    /* Distribución de las seis columnas */
+    #stock-history th:nth-child(1),
+    #stock-history td:nth-child(1) { width: 15%; }
+
+    #stock-history th:nth-child(2),
+    #stock-history td:nth-child(2) { width: 22%; }
+
+    #stock-history th:nth-child(3),
+    #stock-history td:nth-child(3) { width: 13%; }
+
+    #stock-history th:nth-child(4),
+    #stock-history td:nth-child(4) { width: 12%; }
+
+    #stock-history th:nth-child(5),
+    #stock-history td:nth-child(5) { width: 20%; }
+
+    #stock-history th:nth-child(6),
+    #stock-history td:nth-child(6) { width: 18%; }
+</style>
+
+{% include 'andino/shell_start.html' with panel='stock' title='Movimientos de Stock' eyebrow='INVENTARIO' subtitle='Control y seguimiento de entradas y salidas de productos.' %}
+
+<!-- Buscador de movimientos -->
+<form method="get" class="toolbar">
+    <label class="search-box">
+        <svg aria-hidden="true"><use href="#i-search"/></svg>
+        <input
+            type="text"
+            name="q"
+            value="{{ request.GET.q }}"
+            placeholder="Buscar por nombre o código de producto..."
+            aria-label="Buscar movimientos"
+        >
+    </label>
+    <button class="btn primary" type="submit">Buscar</button>
+</form>
+
+<!-- Indicadores de stock -->
+<section class="stats">
+    <article class="stat">
+        <div class="stat-icon">
+            <svg aria-hidden="true"><use href="#i-stock"/></svg>
+        </div>
+        <div class="stat-copy">
+            <div>Total movimientos</div>
+            <strong>{{ total_movimientos }}</strong>
+            <small>Registros históricos</small>
+        </div>
+    </article>
+
+    <article class="stat green">
+        <div class="stat-icon">
+            <svg aria-hidden="true"><use href="#i-check"/></svg>
+        </div>
+        <div class="stat-copy">
+            <div>Entradas</div>
+            <strong>{{ total_entradas }}</strong>
+            <small>Ingresos registrados</small>
+        </div>
+    </article>
+
+    <article class="stat amber">
+        <div class="stat-icon">
+            <svg aria-hidden="true"><use href="#i-box"/></svg>
+        </div>
+        <div class="stat-copy">
+            <div>Salidas</div>
+            <strong>{{ total_salidas }}</strong>
+            <small>Egresos registrados</small>
+        </div>
+    </article>
+</section>
+
+<!-- Historial de movimientos compacto -->
+<section class="panel list-panel" id="stock-history">
+
+    <div class="list-heading">
+        <h2>
+            <svg aria-hidden="true"><use href="#i-list"/></svg>
+            Historial de movimientos
+        </h2>
+    </div>
+
+    <div class="table-scroll">
+        <table>
+            <thead>
+                <tr>
+                    <th>FECHA</th>
+                    <th>PRODUCTO</th>
+                    <th>TIPO</th>
+                    <th>CANTIDAD</th>
+                    <th>MOTIVO</th>
+                    <th>REGISTRADO POR</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for m in object_list %}
+                <tr>
+                    <td>{{ m.fecha|date:'d/m/Y H:i' }}</td>
+                    <td><strong>{{ m.producto }}</strong></td>
+                    <td>
+                        {% if m.tipo == 'entrada' %}
+                            <span class="status">Entrada</span>
+                        {% elif m.tipo == 'salida' %}
+                            <span class="status amber">Salida</span>
+                        {% else %}
+                            <span class="status blue">{{ m.tipo|capfirst }}</span>
+                        {% endif %}
+                    </td>
+                    <td>{{ m.cantidad }}</td>
+                    <td>{{ m.motivo|default:'—' }}</td>
+                    <td>{{ m.registrado_por|default:'—' }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="6" class="no-results">
+                        No hay movimientos registrados.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    {% include 'andino/pagination.html' %}
+
+</section>
+
+{% include 'andino/shell_end.html' %}
+
+{% endblock %}

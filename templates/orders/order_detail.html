@@ -1,0 +1,208 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+    Pedido #{{ object.pk }}
+{% endblock %}
+
+<!-- Estilos del detalle y seguimiento del pedido -->
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/order_view.css' %}">
+    <link rel="stylesheet" href="{% static 'css/order_stepper.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="order-view">
+
+    <!-- Regresar al listado de pedidos -->
+    <a class="back-link" href="{% url 'orders:list' %}">
+        ← Volver a pedidos
+    </a>
+
+    <!-- Encabezado del pedido -->
+    <div class="detail-head">
+        <div>
+            <p class="eyebrow">Detalle del pedido</p>
+            <h1>Pedido #{{ object.pk }}</h1>
+        </div>
+    </div>
+
+    <!-- Seguimiento de los estados del pedido -->
+    {% with estados|default:'pendiente,en_preparacion,listo,entregado,cancelado' as estados_pedido %}
+
+        <div class="stepper">
+
+            {% for estado in estados_pedido %}
+
+                <!-- Estado actual -->
+                {% if estado == object.estado %}
+
+                    <div class="step active">
+                        <span class="step-dot">
+                            {{ forloop.counter }}
+                        </span>
+
+                        <span>
+                            {{ object.get_estado_display }}
+                        </span>
+                    </div>
+
+                {% else %}
+
+                    <!-- Estados anteriores y pendientes -->
+                    <div class="step {% if forloop.counter0 < estado_actual_index %}done{% endif %}">
+
+                        <span class="step-dot">
+                            {% if forloop.counter0 < estado_actual_index %}
+                                ✓
+                            {% else %}
+                                {{ forloop.counter }}
+                            {% endif %}
+                        </span>
+
+                        <span>
+                            {{ estado|title|cut:'_' }}
+                        </span>
+
+                    </div>
+
+                {% endif %}
+
+            {% endfor %}
+
+        </div>
+
+    {% endwith %}
+
+    <!-- Información general del pedido -->
+    <section class="order-section">
+
+        <div class="order-meta">
+
+            <div class="meta-item">
+                <span>Número</span>
+                <strong>#{{ object.pk }}</strong>
+            </div>
+
+            <div class="meta-item">
+                <span>Fecha</span>
+                <strong>{{ object.creado|date:'d/m/Y H:i' }}</strong>
+            </div>
+
+            <div class="meta-item">
+                <span>Cliente</span>
+                <strong>{{ object.cliente }}</strong>
+            </div>
+
+            <div class="meta-item">
+                <span>Viajante</span>
+                <strong>
+                    {{ object.viajante|default:object.creado_por|default:'—' }}
+                </strong>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Detalle de productos incluidos en el pedido -->
+    <section class="order-section">
+
+        <h2>Detalle de productos</h2>
+
+        <div class="order-lines">
+
+            <table class="order-table">
+
+                <!-- Encabezados de la tabla -->
+                <thead>
+                    <tr>
+                        <th>Producto</th>
+                        <th>Cantidad</th>
+                        <th>Precio unitario</th>
+                        <th>Subtotal</th>
+                    </tr>
+                </thead>
+
+                <!-- Productos asociados al pedido -->
+                <tbody>
+
+                    {% for detalle in object.detalles.all %}
+                        <tr>
+
+                            <td>{{ detalle.producto }}</td>
+
+                            <td>{{ detalle.cantidad }}</td>
+
+                            <td>
+                                $ {{ detalle.precio_unitario }}
+                            </td>
+
+                            <td>
+                                $ {{ detalle.subtotal }}
+                            </td>
+
+                        </tr>
+
+                    {% empty %}
+                        <!-- Mensaje cuando no existen productos -->
+                        <tr>
+                            <td colspan="4">
+                                No hay líneas en este pedido.
+                            </td>
+                        </tr>
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <!-- Total general del pedido -->
+        <div class="order-detail-total">
+            Total
+            <strong>$ {{ object.total }}</strong>
+        </div>
+
+        <!-- Acción para avanzar al siguiente estado -->
+        {% if siguiente_estado and user.is_authenticated %}
+
+            <div class="next-state">
+
+                <p>
+                    El próximo estado es
+                    <strong>{{ siguiente_estado_label }}</strong>.
+                </p>
+
+                <form
+                    method="post"
+                    action="{% url 'orders:change_status' object.pk %}"
+                >
+
+                    {% csrf_token %}
+
+                    <!-- Estado al que se actualizará el pedido -->
+                    <input
+                        type="hidden"
+                        name="estado"
+                        value="{{ siguiente_estado }}"
+                    >
+
+                    <button class="btn-primary" type="submit">
+                        Avanzar estado
+                    </button>
+
+                </form>
+
+            </div>
+
+        {% endif %}
+
+    </section>
+
+</section>
+
+{% endblock %}

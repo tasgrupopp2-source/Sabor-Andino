@@ -1,0 +1,49 @@
+:root {
+  --ink: #123448;
+  --navy: #083951;
+  --muted: #65737b;
+  --orange: #c9531c;
+  --gold: #ffb347;
+  --paper: #f8f5ee;
+  --line: #e4e3db;
+  --wait: 2800ms;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  width: 100%;
+  min-height: 100%;
+  background: var(--paper);
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: var(--ink);
+}
+
+button, input { font: inherit; -webkit-tap-highlight-color: transparent; }
+button { cursor: pointer; }
+button:focus-visible { outline: 3px solid #e5a35a; outline-offset: 4px; }
+
+.splash {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  background: #f9edda;
+  display: block;
+  isolation: isolate;
+  overflow: hidden;
+  transition: opacity .75s ease, visibility .75s;
+}
+
+.splash.exit {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+h1 {
+  font: normal clamp(38px, 4vw, 50px)/1.05 Georgia, serif;
+  letter-spacing: -.035em;
+  margin: 0 0 13px;
+  outline: none;
+}

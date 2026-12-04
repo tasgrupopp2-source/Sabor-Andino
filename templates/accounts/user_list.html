@@ -1,0 +1,40 @@
+{% extends 'base.html' %}{% load static %}
+{% block title %}Usuarios{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/list_view.css' %}">
+<link rel="stylesheet" href="{% static 'css/role_badges.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="list-view">
+<div class="list-head">
+<div>
+<p class="eyebrow">Administracion</p>
+<h1>Usuarios</h1>
+<p>Gestiona los usuarios del sistema.</p>
+</div>
+<a class="btn-primary" href="{% url 'cuentas:user_create' %}">+ Nuevo usuario</a>
+</div>
+<div class="table-card">
+<div class="table-wrap">
+<table class="list-table">
+<thead>
+<tr><th>Usuario</th><th>Correo</th><th>Rol</th><th>Estado</th><th>Acciones</th></tr>
+</thead>
+<tbody>
+{% for user in object_list %}
+<tr>
+<td><strong>{{ user.username }}</strong></td>
+<td>{{ user.email }}</td>
+<td><span class="role-badge">{{ user.get_role_display }}</span></td>
+<td><span class="pill {% if user.estado == 'activo' %}ok{% elif user.estado == 'pendiente' %}low{% else %}out{% endif %}">{{ user.get_estado_display }}</span></td>
+<td class="action-links"><a href="{% url 'cuentas:user_update' user.pk %}">Editar</a></td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+</div>
+{% include 'componentes/paginacion.html' %}
+</section>
+{% endblock %}

@@ -1,0 +1,46 @@
+/* cards.css */
+
+.card {
+  background:white;
+  border:1px solid var(--line);
+  border-radius:12px;
+  box-shadow:var(--shadow);
+  min-width:0}
+
+.card-head {
+  padding:19px 20px 0;
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:12px}
+
+.card-head h3 {
+  margin:0;
+  font-size:16px;
+  letter-spacing:-.25px}
+
+.card-head p {
+  margin:5px 0 0;
+  color:var(--muted);
+  font-size:12px}
+
+.card-head {
+  padding:15px 14px 0}
+
+.card {
+  border-radius:16px;
+  background:#fffefa;
+  box-shadow:var(--shadow)}
+
+.card-head {
+  padding:20px 21px 0}
+
+.card-head h3 {
+  font-size:16px;
+  letter-spacing:-.35px}
+
+.card-head p {
+  font-size:12px}
+
+.card-head {
+  padding:17px 15px 0}

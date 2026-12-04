@@ -1,0 +1,139 @@
+/* sidebar.css */
+
+.icon {
+  width:20px;
+  height:20px;
+  flex-shrink:0;
+  stroke:currentColor;
+  fill:none}
+
+.metric-icon .icon,
+.metric-icon svg {
+  width:24px;
+  height:24px}
+
+
+.sidebar {
+  background:var(--nav);
+  color:#d4e0e5;
+  position:sticky;
+  top:0;
+  height:100vh;
+  padding:27px 16px 18px;
+  display:flex;
+  flex-direction:column;
+  z-index:20}
+
+.brand {
+  display:flex;
+  align-items:center;
+  gap:11px;
+  padding:0 7px 28px;
+  border-bottom:1px solid #ffffff17}
+
+.brand img {
+  width:55px;
+  height:55px;
+  object-fit:contain}
+
+.brand strong {
+  color:#fff;
+  font:600 20px/1.05 Georgia,serif;
+  display:block}
+
+.brand small {
+  font-size:10px;
+  letter-spacing:.13em;
+  text-transform:uppercase;
+  color:#bbd0d7}
+
+.nav-label {
+  font-size:10px;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:#92afba;
+  padding:25px 12px 9px;
+  font-weight:700}
+
+.nav button,
+.nav-link {
+  display:flex;
+  align-items:center;
+  gap:13px;
+  color:#c6d5db;
+  width:100%;
+  background:none;
+  text-align:left;
+  text-decoration:none;
+  padding:13px 12px;
+  border-radius:8px;
+  margin:3px 0;
+  font-weight:550;
+  transition:.2s}
+
+.nav button svg,
+.nav-link svg {
+  width:20px;
+  height:20px;
+  flex-shrink:0}
+
+.nav button:hover,
+.nav-link:hover {
+  background:#ffffff10;
+  color:#fff}
+
+.nav button.active,
+.nav-link.active {
+  background:#f3702122;
+  color:#ffd7b9;
+  box-shadow:inset 3px 0 #f37021}
+
+.nav button.active svg,
+.nav-link.active svg {
+  color:#ff9a55}
+
+.nav .count {
+  margin-left:auto;
+  background:#f370212c;
+  color:#ffd0a8;
+  border-radius:5px;
+  padding:1px 6px;
+  font-size:11px}
+
+.sidebottom {
+  margin-top:auto}
+
+.workspace {
+  display:flex;
+  gap:10px;
+  align-items:center;
+  padding:14px 7px;
+  border-top:1px solid #ffffff17}
+
+.avatar {
+  display:grid;
+  place-items:center;
+  background:#e8a85b;
+  color:#162f40;
+  width:37px;
+  height:37px;
+  border-radius:50%;
+  font-weight:800}
+
+.workspace strong {
+  display:block;
+  font-size:12px;
+  color:#fff}
+
+.workspace small {
+  font-size:11px;
+  color:#9eb9c4}
+
+.workspace .demo {
+  margin-left:auto;
+  font-size:9px;
+  color:#f3bc83}
+
+/* Light theme variant (disabled — activate by uncommenting)
+.sidebar { ... }
+*/

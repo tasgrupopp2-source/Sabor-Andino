@@ -1,0 +1,87 @@
+/* alerts.css */
+
+.alert-list {
+  padding:0 20px 15px}
+
+.alert-row {
+  display:flex;
+  align-items:center;
+  gap:14px;
+  padding:15px 0;
+  border-bottom:1px solid var(--line)}
+
+.alert-row:last-child {
+  border:0}
+
+.alert-row div:nth-child(2) {
+  flex:1}
+
+.alert-row b {
+  display:block}
+
+.alert-row small {
+  color:var(--muted)}
+
+.toast {
+  position:fixed;
+  bottom:24px;
+  right:24px;
+  z-index:100;
+  background:#173e4a;
+  color:white;
+  padding:15px 20px;
+  border-radius:9px;
+  box-shadow:0 12px 40px #132e4650}
+
+.toast[hidden] {
+  display:none}
+
+.toast {
+  left:14px;
+  right:14px;
+  bottom:14px}
+
+.alert-list {
+  padding:5px 20px 13px}
+
+.alert-row {
+  gap:10px;
+  padding:13px 0}
+
+.alert-row b {
+  font-size:13px}
+
+.alert-row small {
+  font-size:11px}
+
+.toast {
+  background:#233b49}
+
+.side-note {
+  margin:25px 3px 16px;
+  padding:15px 13px;
+  background:#f7f2e9;
+  border-radius:12px;
+  border:1px solid #eee6d9}
+
+.side-note strong {
+  display:block;
+  font-size:12px;
+  margin:0 0 5px}
+
+.side-note small {
+  font-size:11px;
+  color:#7a746a;
+  line-height:1.5;
+  display:block}
+
+.side-note button {
+  margin-top:7px}
+
+.quick-icon {
+  color:#aa6b37;
+  margin-bottom:6px}
+
+.quick-icon svg {
+  width:21px;
+  height:21px}

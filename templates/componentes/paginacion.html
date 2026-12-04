@@ -1,0 +1,39 @@
+
+<!-- Mostrar la paginación solo si existen varias páginas -->
+{% if is_paginated %}
+
+    <nav class="pagination" aria-label="Paginacion">
+
+        <!-- Conservar los parámetros actuales de búsqueda y filtros -->
+        {% with query=request.GET.urlencode %}
+
+            <!-- Enlace a la página anterior -->
+            {% if page_obj.has_previous %}
+                <a
+                    class="page-btn"
+                    href="?{{ query }}&page={{ page_obj.previous_page_number }}"
+                >
+                    Anterior
+                </a>
+            {% endif %}
+
+            <!-- Número de página actual y total -->
+            <span>
+                Pagina {{ page_obj.number }} de {{ paginator.num_pages }}
+            </span>
+
+            <!-- Enlace a la página siguiente -->
+            {% if page_obj.has_next %}
+                <a
+                    class="page-btn"
+                    href="?{{ query }}&page={{ page_obj.next_page_number }}"
+                >
+                    Siguiente
+                </a>
+            {% endif %}
+
+        {% endwith %}
+
+    </nav>
+
+{% endif %}

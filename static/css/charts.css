@@ -1,0 +1,152 @@
+/* charts.css */
+
+.chart {
+  padding:10px 20px 16px}
+
+.chart svg {
+  width:100%;
+  height:auto;
+  display:block;
+  max-height:210px}
+
+.legend {
+  display:flex;
+  gap:16px;
+  margin:2px 0 0 8px;
+  font-size:11px;
+  color:var(--muted)}
+
+.legend i {
+  display:inline-block;
+  width:8px;
+  height:8px;
+  border-radius:2px;
+  margin-right:5px}
+
+.donut {
+  width:118px;
+  aspect-ratio:1;
+  flex:0 0 auto;
+  border-radius:50%;
+  display:grid;
+  place-items:center}
+
+.donut-inner {
+  width:76%;
+  aspect-ratio:1;
+  border-radius:50%;
+  background:#fff;
+  display:grid;
+  place-content:center;
+  text-align:center}
+
+.donut-inner b {
+  font-size:23px;
+  line-height:1.1;
+  letter-spacing:-.5px}
+
+.donut-inner small {
+  font-size:10px;
+  color:var(--muted)}
+
+.cat-list {
+  flex:1;
+  display:grid;
+  gap:10px}
+
+.cat-row {
+  display:flex;
+  align-items:center;
+  gap:7px;
+  font-size:12px;
+  color:var(--muted)}
+
+.cat-row i {
+  width:8px;
+  height:8px;
+  border-radius:2px;
+  flex:0 0 auto}
+
+.cat-row b {
+  margin-left:auto;
+  color:var(--ink);
+  font-size:12px}
+
+.donut {
+  width:105px}
+
+.cat-list {
+  min-width:120px}
+
+.chart {
+  padding:12px 22px 18px}
+
+.chart svg {
+  max-height:214px}
+
+.legend {
+  margin:7px 0 0;
+  gap:18px}
+
+.donut {
+  width:132px;
+  margin:0 auto}
+
+.donut-inner {
+  background:#fffefa}
+
+.cat-list {
+  gap:8px}
+
+.cat-row {
+  font-size:12px}
+
+.cat-row b {
+  font-size:13px}
+
+.chart {
+  padding:10px 15px 15px}
+
+.donut {
+  width:108px;
+  margin:0}
+
+.cat-list {
+  flex:1}
+
+.donut-wrap {
+  display:flex;
+  align-items:center;
+  gap:24px;
+  padding:16px 20px}
+
+.donut-chart {
+  width:160px;
+  height:160px;
+  flex:0 0 160px}
+
+.donut-legend {
+  flex:1;
+  display:grid;
+  gap:8px}
+
+.legend-item {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-size:12px;
+  color:var(--muted)}
+
+.legend-item i {
+  width:10px;
+  height:10px;
+  border-radius:3px;
+  flex:0 0 10px}
+
+.legend-item b {
+  color:var(--ink);
+  font-weight:600}
+
+.legend-item small {
+  margin-left:auto;
+  white-space:nowrap}

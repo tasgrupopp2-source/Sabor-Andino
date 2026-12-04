@@ -1,0 +1,347 @@
+
+{% extends 'andino/base.html' %}
+
+{% block title %}
+    Dashboard | Sabores Andinos
+{% endblock %}
+
+{% block panel %}dashboard{% endblock %}
+
+{% block shell %}
+
+<!-- Estructura inicial del panel -->
+{% include 'andino/shell_start.html' with panel='dashboard' title='Dashboard' eyebrow='RESUMEN GENERAL' subtitle='Visualiza el estado general del negocio y los indicadores más relevantes.' %}
+
+<!-- Indicadores principales del negocio -->
+<section class="stats stats-4 compact-stats">
+
+    <!-- Productos activos -->
+    <div class="stat amber">
+        <div class="stat-icon">
+            <svg aria-hidden="true">
+                <use href="#i-box"/>
+            </svg>
+        </div>
+        <div class="stat-copy">
+            <div>Productos activos</div>
+            <strong>{{ productos_total }}</strong>
+            <small>Catálogo disponible</small>
+        </div>
+    </div>
+
+    <!-- Clientes activos -->
+    <div class="stat green">
+        <div class="stat-icon">
+            <svg aria-hidden="true">
+                <use href="#i-users"/>
+            </svg>
+        </div>
+        <div class="stat-copy">
+            <div>Clientes activos</div>
+            <strong>{{ clientes_total }}</strong>
+            <small>Base comercial</small>
+        </div>
+    </div>
+
+    <!-- Pedidos del mes -->
+    <div class="stat">
+        <div class="stat-icon">
+            <svg aria-hidden="true">
+                <use href="#i-clipboard"/>
+            </svg>
+        </div>
+        <div class="stat-copy">
+            <div>Pedidos del mes</div>
+            <strong>{{ pedidos_mes }}</strong>
+            <small>Actividad reciente</small>
+        </div>
+    </div>
+
+    <!-- Alertas de stock -->
+    <div class="stat brown">
+        <div class="stat-icon">
+            <svg aria-hidden="true">
+                <use href="#i-stock"/>
+            </svg>
+        </div>
+        <div class="stat-copy">
+            <div>Alertas de stock</div>
+            <strong>{{ stock_bajo }}</strong>
+            <small>Productos por revisar</small>
+        </div>
+    </div>
+
+</section>
+
+<!-- Gráficos y estadísticas -->
+<section class="analytics-grid dashboard-grid">
+
+    <!-- Pedidos agrupados por estado -->
+    <article class="panel chart-card">
+
+        <div class="chart-head">
+            <h2>Pedidos por estado</h2>
+            <p>Distribución actual</p>
+        </div>
+
+        {% if pedidos_estado_chart %}
+
+            <div class="chart-list">
+
+                {% for item in pedidos_estado_chart %}
+                    <div class="chart-row state-{{ item.key }}">
+
+                        <div class="chart-label">
+                            {{ item.label }}
+                        </div>
+
+                        <!-- Barra de porcentaje -->
+                        <div class="bar-track">
+                            <span
+                                class="bar-fill"
+                                data-width="{{ item.pct }}"
+                            ></span>
+                        </div>
+
+                        <strong>{{ item.total }}</strong>
+
+                    </div>
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+            <p class="no-results">Sin datos para mostrar.</p>
+        {% endif %}
+
+    </article>
+
+    <!-- Stock agrupado por categoría -->
+    <article class="panel chart-card">
+
+        <div class="chart-head">
+            <h2>Stock por categoría</h2>
+            <p>Top categorías</p>
+        </div>
+
+        {% if categorias_chart %}
+
+            <div class="chart-list">
+
+                {% for item in categorias_chart %}
+                    <div class="chart-row accent-green">
+
+                        <div class="chart-label">
+                            {{ item.label }}
+                        </div>
+
+                        <!-- Barra de porcentaje -->
+                        <div class="bar-track">
+                            <span
+                                class="bar-fill"
+                                data-width="{{ item.pct }}"
+                            ></span>
+                        </div>
+
+                        <strong>{{ item.total }}</strong>
+
+                    </div>
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+            <p class="no-results">Sin categorías con stock.</p>
+        {% endif %}
+
+    </article>
+
+    <!-- Actividad del mes -->
+    <article class="panel chart-card wide month-card">
+
+        <div class="chart-head">
+            <h2>Actividad del mes</h2>
+            <p>Pedidos registrados en fechas clave</p>
+        </div>
+
+        <div class="mini-columns">
+
+            {% for item in pedidos_mes_chart %}
+                <div class="mini-col">
+
+                    <!-- Barra de actividad mensual -->
+                    <div class="mini-bar">
+                        <span data-height="{{ item.pct }}"></span>
+                    </div>
+
+                    <strong>{{ item.total }}</strong>
+                    <small>{{ item.label }}</small>
+
+                </div>
+            {% endfor %}
+
+        </div>
+
+    </article>
+
+</section>
+
+<!-- Paneles de información reciente -->
+<section class="split-panels two-col">
+
+    <!-- Últimos pedidos registrados -->
+    <article class="panel list-panel">
+
+        <div class="list-heading">
+
+            <h2>
+                <svg aria-hidden="true">
+                    <use href="#i-clipboard"/>
+                </svg>
+                Últimos pedidos
+            </h2>
+
+            <a class="text-link" href="{% url 'pedidos:lista' %}">
+                Ver todos
+            </a>
+
+        </div>
+
+        <div class="table-scroll">
+
+            <table>
+
+                <!-- Encabezados de pedidos -->
+                <thead>
+                    <tr>
+                        <th>NÚMERO</th>
+                        <th>CLIENTE</th>
+                        <th>ESTADO</th>
+                        <th>FECHA</th>
+                    </tr>
+                </thead>
+
+                <!-- Datos de los pedidos -->
+                <tbody>
+
+                    {% for p in ultimos_pedidos %}
+                        <tr>
+
+                            <td class="record-id">
+                                #{{ p.pk|stringformat:'03d' }}
+                            </td>
+
+                            <td>{{ p.cliente }}</td>
+
+                            <!-- Estado del pedido -->
+                            <td>
+                                <span class="status {% if p.estado == 'pendiente' %}orange{% elif p.estado == 'preparado' %}green{% elif p.estado == 'controlado' %}blue{% elif p.estado == 'facturado' %}purple{% elif p.estado == 'cancelado' %}gray{% endif %}">
+                                    {{ p.get_estado_display }}
+                                </span>
+                            </td>
+
+                            <td>
+                                {{ p.creado|date:'d/m/Y H:i' }}
+                            </td>
+
+                        </tr>
+
+                    {% empty %}
+                        <tr>
+                            <td colspan="4" class="no-results">
+                                Todavía no hay pedidos.
+                            </td>
+                        </tr>
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </article>
+
+    <!-- Productos con alertas de stock -->
+    <article class="panel list-panel">
+
+        <div class="list-heading">
+
+            <h2>
+                <svg aria-hidden="true">
+                    <use href="#i-stock"/>
+                </svg>
+                Productos con alerta
+            </h2>
+
+            <a class="text-link" href="{% url 'pedidos:stock_alertas' %}">
+                Ver alertas
+            </a>
+
+        </div>
+
+        <div class="table-scroll">
+
+            <table>
+
+                <!-- Encabezados de productos -->
+                <thead>
+                    <tr>
+                        <th>CÓDIGO</th>
+                        <th>PRODUCTO</th>
+                        <th>CATEGORÍA</th>
+                        <th>STOCK</th>
+                    </tr>
+                </thead>
+
+                <!-- Datos de productos con alertas -->
+                <tbody>
+
+                    {% for p in alertas_stock %}
+                        <tr>
+
+                            <td class="record-id">
+                                {{ p.codigo }}
+                            </td>
+
+                            <td>{{ p.nombre }}</td>
+                            <td>{{ p.categoria }}</td>
+                            <td>{{ p.stock }}</td>
+
+                        </tr>
+
+                    {% empty %}
+                        <tr>
+                            <td colspan="4" class="no-results">
+                                No hay alertas de stock.
+                            </td>
+                        </tr>
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </article>
+
+</section>
+
+<!-- Aplicación de los porcentajes dinámicos de los gráficos -->
+<script>
+    // Configura el ancho de las barras horizontales
+    document.querySelectorAll('[data-width]').forEach(bar => {
+        bar.style.width = `${bar.dataset.width}%`;
+    });
+
+    // Configura la altura de las barras verticales
+    document.querySelectorAll('[data-height]').forEach(bar => {
+        bar.style.height = `${bar.dataset.height}%`;
+    });
+</script>
+
+<!-- Cierre de la estructura general del panel -->
+{% include 'andino/shell_end.html' %}
+
+{% endblock %}

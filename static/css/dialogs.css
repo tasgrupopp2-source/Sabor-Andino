@@ -1,0 +1,17 @@
+/* dialogs.css */
+
+.dialog-actions {
+  display:flex;
+  justify-content:flex-end;
+  gap:8px;
+  margin-top:23px}
+
+.overlay {
+  display:none}
+
+.overlay.open {
+  display:block;
+  position:fixed;
+  inset:0;
+  background:#102f4077;
+  z-index:19}

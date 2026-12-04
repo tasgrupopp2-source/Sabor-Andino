@@ -1,0 +1,109 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+    {% if object %}Editar{% else %}Nuevo{% endif %} cliente
+{% endblock %}
+
+<!-- Estilos del formulario -->
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/form_crud.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="crud-view">
+
+    <!-- Enlace para regresar al listado -->
+    <a class="back-link" href="{% url 'clients:list' %}">
+        ← Volver a clientes
+    </a>
+
+    <!-- Encabezado dinámico del formulario -->
+    <div class="crud-head">
+        <div>
+            <p class="eyebrow">Cartera comercial</p>
+
+            <h1>
+                {% if object %}
+                    Editar Cliente
+                {% else %}
+                    Nuevo Cliente
+                {% endif %}
+            </h1>
+        </div>
+    </div>
+
+    <!-- Formulario de creación o edición -->
+    <form method="post" class="crud-card">
+        {% csrf_token %}
+
+        <!-- Errores generales del formulario -->
+        {% if form.non_field_errors %}
+            <div class="form-errors">
+                {{ form.non_field_errors }}
+            </div>
+        {% endif %}
+
+        <!-- Campos de información del cliente -->
+        <div class="form-grid">
+
+            <div class="form-field">
+                <label for="id_razon_social">Razón Social</label>
+                {{ form.razon_social|default:form.nombre }}
+                {{ form.razon_social.errors }}
+            </div>
+
+            <div class="form-field">
+                <label for="id_cuit">CUIT</label>
+                {{ form.cuit|default:form.documento }}
+                {{ form.cuit.errors }}
+            </div>
+
+            <div class="form-field full">
+                <label for="id_direccion">Dirección</label>
+                {{ form.direccion }}
+                {{ form.direccion.errors }}
+            </div>
+
+            <div class="form-field">
+                <label for="id_telefono">Teléfono</label>
+                {{ form.telefono }}
+                {{ form.telefono.errors }}
+            </div>
+
+            <div class="form-field">
+                <label for="id_email">Email</label>
+                {{ form.email }}
+                {{ form.email.errors }}
+            </div>
+
+            <div class="form-field">
+                <label for="id_zona">Zona</label>
+                {{ form.zona }}
+            </div>
+
+            <div class="form-field">
+                <label for="id_viajante">Viajante</label>
+                {{ form.viajante }}
+            </div>
+
+        </div>
+
+        <!-- Acciones para cancelar o guardar -->
+        <div class="form-actions">
+
+            <a class="btn-outline" href="{% url 'clients:list' %}">
+                Cancelar
+            </a>
+
+            <button class="btn-primary" type="submit">
+                Guardar Cliente
+            </button>
+
+        </div>
+    </form>
+</section>
+
+{% endblock %}

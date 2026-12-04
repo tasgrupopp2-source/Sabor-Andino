@@ -1,0 +1,62 @@
+
+{% extends 'andino/base.html' %}
+{% load static %}
+
+{% block title %}Alertas de Stock | Sabores Andinos{% endblock %}
+{% block panel %}stock_alertas{% endblock %}
+
+{% block shell %}
+{% include 'andino/shell_start.html' with panel='stock_alertas' title='Alertas de Stock' eyebrow='INVENTARIO' subtitle='Productos que necesitan reposición urgente.' %}
+
+<section class="panel stock-panel">
+
+    <!-- Listado de productos con stock bajo -->
+    <div class="table-scroll inventory-table">
+        <table>
+            <thead>
+                <tr>
+                    <th>CÓDIGO</th>
+                    <th>PRODUCTO</th>
+                    <th>CATEGORÍA</th>
+                    <th>STOCK ACTUAL</th>
+                    <th>STOCK MÍNIMO</th>
+                    <th>ESTADO</th>
+                    <th>ACCIONES</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for p in object_list %}
+                <tr>
+                    <td class="record-id">{{ p.codigo }}</td>
+                    <td>{{ p.nombre }}</td>
+                    <td>{{ p.categoria }}</td>
+                    <td>{{ p.stock }}</td>
+                    <td>{{ p.stock_minimo }}</td>
+                    <td><span class="status amber">Stock bajo</span></td>
+                    <td>
+                        <div class="row-actions">
+                            <a class="icon-btn" href="{% url 'catalogo:editar' p.pk %}" title="Editar producto">
+                                <svg aria-hidden="true"><use href="#i-edit"/></svg>
+                            </a>
+                        </div>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="7" class="no-results">
+                        No hay alertas. ¡Todo el inventario está en orden!
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Paginación -->
+    {% include 'andino/pagination.html' %}
+
+</section>
+
+{% include 'andino/shell_end.html' %}
+{% endblock %}

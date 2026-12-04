@@ -1,0 +1,59 @@
+.intro-status {
+  position: absolute;
+  bottom: max(17px, calc(env(safe-area-inset-bottom) + 10px));
+  left: 4.5%;
+  right: 4.5%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  color: #fff;
+  gap: 24px;
+  animation: copyIn .7s 1s both;
+}
+
+.status-meter { width: min(270px, 52vw); }
+
+.status-line {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.status-number {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .06em;
+  color: #ffd297;
+}
+
+.status-rail {
+  height: 2px;
+  background: #ffffff42;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.status-rail span {
+  display: block;
+  height: 100%;
+  transform: scaleX(0);
+  transform-origin: left;
+  background: linear-gradient(90deg, #f37021, #ffcb76);
+}
+
+.intro-signature {
+  font-size: 10px;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  color: #fff9e4d9;
+  white-space: nowrap;
+}
+
+.splash.exit .intro-status {
+  opacity: 0;
+  transition: opacity .25s;
+}

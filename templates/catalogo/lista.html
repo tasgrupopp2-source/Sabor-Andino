@@ -1,0 +1,297 @@
+
+{% extends 'andino/base.html' %}
+
+{% block title %}Productos | Sabores Andinos{% endblock %}
+
+{% block panel %}productos{% endblock %}
+
+{% block shell %}
+
+<!-- Estructura inicial del módulo -->
+{% include 'andino/shell_start.html' with panel='productos' title='Productos' eyebrow='CATÁLOGO' subtitle='Administra tus productos, categorías y niveles de stock.' %}
+
+<!-- Buscador y filtros del catálogo -->
+<form method="get" class="toolbar stacked-mobile">
+
+    <label class="search-box">
+        <svg aria-hidden="true"><use href="#i-search"/></svg>
+        <input
+            name="q"
+            value="{{ request.GET.q }}"
+            placeholder="Buscar por producto o código..."
+            aria-label="Buscar producto o código"
+        >
+    </label>
+
+    <!-- Filtros desplegables -->
+    <details class="filter-control">
+        <summary class="btn filter-btn">
+            <svg aria-hidden="true"><use href="#i-filter"/></svg>
+            Filtrar
+            <svg aria-hidden="true"><use href="#i-chevron-down"/></svg>
+        </summary>
+
+        <div class="filter-pop">
+
+            <!-- Filtro por categoría -->
+            <label>
+                Categoría
+                <select name="categoria">
+                    <option value="">Todas</option>
+
+                    {% for cat in categorias %}
+                        <option
+                            value="{{ cat.pk }}"
+                            {% if request.GET.categoria == cat.pk|stringformat:'s' %}selected{% endif %}
+                        >
+                            {{ cat.nombre }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </label>
+
+            <!-- Filtro por estado -->
+            <label>
+                Estado
+                <select name="estado">
+                    <option value="">Todos</option>
+                    <option value="activo" {% if request.GET.estado == 'activo' %}selected{% endif %}>Activo</option>
+                    <option value="inactivo" {% if request.GET.estado == 'inactivo' %}selected{% endif %}>Inactivo</option>
+                </select>
+            </label>
+
+            <button class="btn primary" type="submit">Aplicar</button>
+        </div>
+    </details>
+</form>
+
+<!-- Indicadores generales del catálogo -->
+<section class="stats stats-4 compact-stats">
+
+    <div class="stat">
+        <div class="stat-icon">
+            <svg aria-hidden="true"><use href="#i-box"/></svg>
+        </div>
+        <div class="stat-copy">
+            <div>Productos activos</div>
+            <strong>{{ total_productos }}</strong>
+            <small>Disponibles en catálogo</small>
+        </div>
+    </div>
+
+    <div class="stat green">
+        <div class="stat-icon">
+            <svg aria-hidden="true"><use href="#i-list"/></svg>
+        </div>
+        <div class="stat-copy">
+            <div>Categorías</div>
+            <strong>{{ total_categorias }}</strong>
+            <small>Grupos registrados</small>
+        </div>
+    </div>
+
+    <div class="stat amber">
+        <div class="stat-icon">
+            <svg aria-hidden="true"><use href="#i-stock"/></svg>
+        </div>
+        <div class="stat-copy">
+            <div>Stock bajo</div>
+            <strong>{{ stock_bajo }}</strong>
+            <small>Requieren reposición</small>
+        </div>
+    </div>
+
+    <div class="stat brown">
+        <div class="stat-icon">
+            <svg aria-hidden="true"><use href="#i-x"/></svg>
+        </div>
+        <div class="stat-copy">
+            <div>Sin stock</div>
+            <strong>{{ sin_stock }}</strong>
+            <small>Productos agotados</small>
+        </div>
+    </div>
+
+</section>
+
+<!-- Gráficos estadísticos del catálogo -->
+<section class="analytics-grid two-equal">
+
+    <!-- Productos distribuidos por categoría -->
+    <article class="panel chart-card">
+
+        <div class="chart-head">
+            <h2>Productos por categoría</h2>
+            <p>Distribución principal</p>
+        </div>
+
+        {% if categorias_chart %}
+            <div class="chart-list">
+
+                {% for item in categorias_chart %}
+                    <div class="chart-row accent-green">
+
+                        <div class="chart-label">{{ item.label }}</div>
+
+                        <div class="bar-track">
+                            <span
+                                class="bar-fill"
+                                style="--bar-width: {{ item.pct }}%;"
+                            ></span>
+                        </div>
+
+                        <strong>{{ item.total }}</strong>
+                    </div>
+                {% endfor %}
+
+            </div>
+        {% else %}
+            <p class="no-results">Sin datos para mostrar.</p>
+        {% endif %}
+
+    </article>
+
+    <!-- Distribución del estado del inventario -->
+    <article class="panel chart-card">
+
+        <div class="chart-head">
+            <h2>Estado del stock</h2>
+            <p>Visión rápida del inventario</p>
+        </div>
+
+        {% if stock_chart %}
+            <div class="chart-list">
+
+                {% for item in stock_chart %}
+                    <div class="chart-row state-{{ item.key }}">
+
+                        <div class="chart-label">{{ item.label }}</div>
+
+                        <div class="bar-track">
+                            <span
+                                class="bar-fill"
+                                style="--bar-width: {{ item.pct }}%;"
+                            ></span>
+                        </div>
+
+                        <strong>{{ item.total }}</strong>
+                    </div>
+                {% endfor %}
+
+            </div>
+        {% else %}
+            <p class="no-results">Sin datos para mostrar.</p>
+        {% endif %}
+
+    </article>
+</section>
+
+<!-- Tabla principal de productos -->
+<section class="panel list-panel">
+
+    <div class="list-heading">
+        <h2>
+            <svg aria-hidden="true"><use href="#i-list"/></svg>
+            Listado de productos
+        </h2>
+
+        <a class="text-link" href="{% url 'catalogo:categorias' %}">
+            Gestionar categorías
+        </a>
+    </div>
+
+    <div class="table-scroll">
+        <table>
+
+            <!-- Encabezados de columnas -->
+            <thead>
+                <tr>
+                    <th>CÓDIGO</th>
+                    <th>PRODUCTO</th>
+                    <th>CATEGORÍA</th>
+                    <th>PRECIO</th>
+                    <th>STOCK</th>
+                    <th>ESTADO</th>
+                    <th class="actions-head">ACCIONES</th>
+                </tr>
+            </thead>
+
+            <!-- Registros de productos -->
+            <tbody>
+
+                {% for p in object_list %}
+                    <tr>
+                        <td class="record-id">{{ p.codigo }}</td>
+                        <td>{{ p.nombre }}</td>
+                        <td>{{ p.categoria }}</td>
+                        <td>${{ p.precio }}</td>
+                        <td>{{ p.stock }}</td>
+
+                        <!-- Estado actual del producto -->
+                        <td>
+                            <span class="status {% if not p.activo %}gray{% elif p.estado_stock == 'low' %}amber{% elif p.estado_stock == 'out' %}orange{% endif %}">
+                                {% if not p.activo %}
+                                    Inactivo
+                                {% elif p.estado_stock == 'low' %}
+                                    Stock bajo
+                                {% elif p.estado_stock == 'out' %}
+                                    Sin stock
+                                {% else %}
+                                    Activo
+                                {% endif %}
+                            </span>
+                        </td>
+
+                        <!-- Acciones disponibles -->
+                        <td>
+                            <div class="row-actions">
+
+                                <a
+                                    class="icon-btn"
+                                    href="{% url 'catalogo:detalle' p.pk %}"
+                                    title="Ver producto"
+                                >
+                                    <svg aria-hidden="true"><use href="#i-eye"/></svg>
+                                </a>
+
+                                <a
+                                    class="icon-btn"
+                                    href="{% url 'catalogo:editar' p.pk %}"
+                                    title="Editar producto"
+                                >
+                                    <svg aria-hidden="true"><use href="#i-edit"/></svg>
+                                </a>
+
+                                <a
+                                    class="icon-btn"
+                                    href="{% url 'catalogo:eliminar' p.pk %}"
+                                    title="Eliminar producto"
+                                >
+                                    <svg aria-hidden="true"><use href="#i-trash"/></svg>
+                                </a>
+
+                            </div>
+                        </td>
+                    </tr>
+
+                {% empty %}
+                    <tr>
+                        <td colspan="7" class="no-results">
+                            Sin registros para mostrar.
+                        </td>
+                    </tr>
+                {% endfor %}
+
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Paginación del listado -->
+    {% include 'andino/pagination.html' %}
+
+</section>
+
+<!-- Cierre del módulo -->
+{% include 'andino/shell_end.html' %}
+
+{% endblock %}

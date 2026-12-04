@@ -1,0 +1,166 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Clientes{% endblock %}
+
+{% block breadcrumb %}Clientes{% endblock %}
+
+<!-- Estilos del listado -->
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/list_view.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="list-view">
+
+    <!-- Encabezado y acceso para registrar clientes -->
+    <div class="list-head">
+        <div>
+            <p class="eyebrow">Cartera comercial</p>
+            <h1>Clientes</h1>
+            <p>Consulta y administra los clientes.</p>
+        </div>
+
+        <a class="btn-primary" href="{% url 'clients:create' %}">
+            + Nuevo Cliente
+        </a>
+    </div>
+
+    <!-- Buscador y filtro por zona -->
+    <div class="toolbar">
+
+        <form method="get">
+            <input
+                class="search"
+                type="search"
+                name="q"
+                value="{{ request.GET.q }}"
+                placeholder="Buscar por razón social o CUIT"
+            >
+
+            <button class="btn-primary btn-sm" type="submit">
+                Buscar
+            </button>
+        </form>
+
+        <select class="select" name="zona">
+            <option value="">Todas las zonas</option>
+
+            {% for zona in zonas %}
+                <option value="{{ zona }}">
+                    {{ zona }}
+                </option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <!-- Tabla principal de clientes -->
+    <div class="table-card">
+        <div class="table-wrap">
+
+            <table class="list-table">
+
+                <!-- Encabezados de las columnas -->
+                <thead>
+                    <tr>
+                        <th>Razón Social</th>
+                        <th>CUIT</th>
+                        <th>Zona</th>
+                        <th>Teléfono</th>
+                        <th>Viajante</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+
+                <!-- Registros obtenidos desde Django -->
+                <tbody>
+
+                    {% for cliente in page_obj %}
+                        <tr>
+
+                            <td>
+                                <strong>
+                                    {{ cliente.razon_social|default:cliente }}
+                                </strong>
+                            </td>
+
+                            <td>
+                                {{ cliente.cuit|default:cliente.documento }}
+                            </td>
+
+                            <td>
+                                {{ cliente.zona|default:'—' }}
+                            </td>
+
+                            <td>
+                                {{ cliente.telefono|default:'—' }}
+                            </td>
+
+                            <td>
+                                {{ cliente.viajante|default:'—' }}
+                            </td>
+
+                            <!-- Acciones disponibles para cada cliente -->
+                            <td class="action-links">
+                                <a href="{% url 'clients:detail' cliente.pk %}">
+                                    Ver
+                                </a>
+
+                                <a href="{% url 'clients:update' cliente.pk %}">
+                                    Editar
+                                </a>
+                            </td>
+
+                        </tr>
+
+                    {% empty %}
+                        <!-- Mensaje cuando no existen clientes -->
+                        <tr>
+                            <td colspan="6">
+                                <div class="empty">
+                                    <h2>No hay clientes</h2>
+                                    <p>Comienza registrando el primer cliente.</p>
+                                </div>
+                            </td>
+                        </tr>
+                    {% endfor %}
+
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Navegación entre páginas -->
+    {% if is_paginated %}
+        <nav class="pagination" aria-label="Paginación">
+
+            {% if page_obj.has_previous %}
+                <a
+                    class="page-btn"
+                    href="?page={{ page_obj.previous_page_number }}&q={{ request.GET.q|urlencode }}"
+                >
+                    Anterior
+                </a>
+            {% endif %}
+
+            <span>
+                Página {{ page_obj.number }} de {{ paginator.num_pages }}
+            </span>
+
+            {% if page_obj.has_next %}
+                <a
+                    class="page-btn"
+                    href="?page={{ page_obj.next_page_number }}&q={{ request.GET.q|urlencode }}"
+                >
+                    Siguiente
+                </a>
+            {% endif %}
+
+        </nav>
+    {% endif %}
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,81 @@
+
+{% load static %}
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#073951">
+    <title>Sabores Andinos</title>
+    <!-- Estilos de la pantalla de inicio -->
+    <link rel="stylesheet" href="{% static 'css/splash_base.css' %}">
+    <link rel="stylesheet" href="{% static 'css/splash_scene.css' %}">
+    <link rel="stylesheet" href="{% static 'css/splash_brand.css' %}">
+    <link rel="stylesheet" href="{% static 'css/splash_status.css' %}">
+    <link rel="stylesheet" href="{% static 'css/splash_responsive.css' %}">
+</head>
+<body>
+<section class="splash" id="splash" aria-label="Pantalla de inicio de Sabores Andinos">
+    <!-- Paisaje y escenario decorativo -->
+    <div class="scene" aria-hidden="true">
+        <div class="scenic">
+            <img src="{% static 'paisaje_especias.webp' %}" alt="">
+        </div>
+
+        <svg class="landscape" viewBox="0 0 1100 450" preserveAspectRatio="none">
+            <path fill="#e4c6a0" d="M0 236L143 151 218 183 344 94 470 186 550 120 671 210 760 155 950 260 1100 184V450H0Z"/>
+            <path fill="#f5e5c9" d="M270 150L344 94 422 148 361 129 342 145 330 127Z"/>
+            <path fill="#d5c49c" d="M0 265Q170 206 344 260T675 262T1100 255V450H0Z"/>
+            <path fill="#b8b38a" d="M0 309Q220 231 442 310T1100 313V450H0Z"/>
+            <path fill="#d9d0ac" d="M0 369Q170 306 395 350T1100 334V450H0Z"/>
+            <path d="M0 423Q190 326 360 370T690 337Q767 318 830 302" fill="none" stroke="#f8eed6" stroke-width="16" stroke-linecap="round"/>
+        </svg>
+        <div class="light"></div>
+    </div>
+
+    <!-- Identidad visual y presentación -->
+    <div class="intro-brand">
+        <div class="logo-stage">
+            <img src="{% static 'logo.png' %}" alt="Logo de Sabores Andinos">
+        </div>
+        <p class="intro-kicker">Productos naturales</p>
+        <h1>Sabores Andinos</h1>
+
+        <div class="intro-divider" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2c4 5 5 8 0 13C7 10 8 7 12 2ZM2 10c6 0 10 3 10 11C5 20 2 17 2 10Zm20 0c-6 0-10 3-10 11 7-1 10-4 10-11Z"/>
+            </svg>
+        </div>
+
+        <p class="intro-sub">Gestión profesional de inventario de especias andinas</p>
+    </div>
+
+    <!-- Ondas decorativas inferiores -->
+    <svg class="intro-waves" viewBox="0 0 1440 165" preserveAspectRatio="none" aria-hidden="true">
+        <path fill="#f37021" d="M0 12C264-5 390 98 735 82S1183 27 1440 0V165H0Z"/>
+        <path fill="#61965a" d="M0 35C253 25 443 115 758 102S1200 47 1440 25V165H0Z"/>
+        <path fill="#083951" d="M0 53C290 40 435 130 766 115S1210 62 1440 44V165H0Z"/>
+    </svg>
+
+    <!-- Indicador de carga -->
+    <div class="intro-status">
+        <div class="status-meter">
+            <div class="status-line">
+                <span>Preparando acceso</span>
+                <span class="status-number" id="splash-number" aria-hidden="true">0%</span>
+            </div>
+            <div class="status-rail" aria-hidden="true">
+                <span id="splash-progress"></span>
+            </div>
+        </div>
+        <span class="intro-signature">Origen andino · Productos naturales</span>
+    </div>
+</section>
+
+<!-- Redirección y animación de carga -->
+<script>
+    window.SPLASH_NEXT = "{{ splash_next }}";
+</script>
+<script src="{% static 'js/splash.js' %}"></script>
+</body>
+</html>

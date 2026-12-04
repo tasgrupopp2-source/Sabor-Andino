@@ -1,0 +1,37 @@
+{% extends 'andino/base.html' %}
+{% block title %}Pedido #{{ object.pk }} | Sabores Andinos{% endblock %}
+{% block panel %}pedidos{% endblock %}
+{% block shell %}
+{% include 'andino/shell_start.html' with panel='pedidos' title='Detalle de pedido' eyebrow='VENTAS' subtitle='Seguimiento completo del pedido y sus productos.' hide_hero_button=1 %}
+<section class="detail-page-shell">
+  <div class="detail-top-link"><a href="{% url 'pedidos:lista' %}"><svg aria-hidden="true"><use href="#i-chevron-left"/></svg>Volver a pedidos</a></div>
+  <section class="panel detail-card-shell">
+    <div class="detail-headline">
+      <div>
+        <div class="detail-kicker">{{ object.get_estado_display }}</div>
+        <h2>Pedido #{{ object.pk }}</h2>
+        <p>Cliente: <a href="{{ object.cliente.get_absolute_url }}">{{ object.cliente }}</a></p>
+      </div>
+      <div class="detail-head-actions">
+        {% if object.estado != 'entregado' and object.estado != 'cancelado' %}
+        <form method="post" action="{% url 'pedidos:cambiar_estado' object.pk %}">{% csrf_token %}
+          <input type="hidden" name="estado" value="{% if object.estado == 'pendiente' %}preparado{% elif object.estado == 'preparado' %}controlado{% elif object.estado == 'controlado' %}facturado{% elif object.estado == 'facturado' %}entregado{% endif %}">
+          <button class="btn primary" type="submit"><svg aria-hidden="true"><use href="#i-check"/></svg>Avanzar estado</button>
+        </form>
+        {% endif %}
+      </div>
+    </div>
+    <div class="summary-cards four">
+      <div class="summary-box"><span>Estado</span><strong>{{ object.get_estado_display }}</strong></div>
+      <div class="summary-box"><span>Creado por</span><strong>{{ object.creado_por }}</strong></div>
+      <div class="summary-box"><span>Fecha</span><strong>{{ object.creado|date:'d/m/Y H:i' }}</strong></div>
+      <div class="summary-box"><span>Total</span><strong>${{ object.total }}</strong></div>
+    </div>
+    <div class="meta-grid two">
+      <div class="meta-panel"><h3>Observaciones</h3><div class="rich-copy">{{ object.observaciones|default:'Sin observaciones registradas.'|linebreaksbr }}</div></div>
+      <div class="meta-panel"><h3>Detalle del pedido</h3><div class="mini-table-wrap"><table><thead><tr><th>Producto</th><th>Cantidad</th><th>Precio</th><th>Subtotal</th></tr></thead><tbody>{% for d in object.detalles.all %}<tr><td>{{ d.producto }}</td><td>{{ d.cantidad }}</td><td>${{ d.precio_unitario }}</td><td>${{ d.subtotal }}</td></tr>{% empty %}<tr><td colspan="4" class="no-results">Sin productos cargados.</td></tr>{% endfor %}</tbody></table></div></div>
+    </div>
+  </section>
+</section>
+{% include 'andino/shell_end.html' %}
+{% endblock %}

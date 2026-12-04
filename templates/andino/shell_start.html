@@ -1,0 +1,149 @@
+
+{% load static %}
+
+<!-- Menú lateral -->
+<aside class="sidebar" id="sidebar">
+    <a class="brand" href="{% url 'inicio:home' %}">
+        <img src="{% static 'logo.png' %}" alt="Sabores Andinos">
+    </a>
+
+    <div class="nav-caption">PRINCIPAL</div>
+
+    <nav aria-label="Menú principal">
+        <a class="nav-link {% if panel == 'dashboard' %}active{% endif %}" href="{% url 'inicio:home' %}">
+            <svg><use href="#i-dashboard"/></svg><span>Dashboard</span>
+        </a>
+
+        <a class="nav-link {% if panel == 'productos' %}active{% endif %}" href="{% url 'catalogo:lista' %}">
+            <svg><use href="#i-box"/></svg><span>Productos</span>
+        </a>
+
+        <a class="nav-link {% if panel == 'categorias' %}active{% endif %}" href="{% url 'catalogo:categorias' %}">
+            <svg><use href="#i-box"/></svg><span>Categorías</span>
+        </a>
+
+        <a class="nav-link {% if panel == 'clientes' %}active{% endif %}" href="{% url 'pedidos:clientes' %}">
+            <svg><use href="#i-users"/></svg><span>Clientes</span>
+        </a>
+
+        <a class="nav-link {% if panel == 'pedidos' %}active{% endif %}" href="{% url 'pedidos:lista' %}">
+            <svg><use href="#i-clipboard"/></svg><span>Pedidos</span>
+        </a>
+
+        <a class="nav-link {% if panel == 'stock' or panel == 'stock_alertas' %}active{% endif %}" href="{% url 'stock:inventory' %}">
+            <svg><use href="#i-stock"/></svg><span>Stock</span>
+        </a>
+
+        <a class="nav-link {% if panel == 'proveedores' %}active{% endif %}" href="{% url 'suppliers:list' %}">
+            <svg><use href="#i-truck"/></svg><span>Proveedores</span>
+        </a>
+
+        <a class="nav-link {% if panel == 'compras' %}active{% endif %}" href="{% url 'suppliers:purchase_list' %}">
+            <svg><use href="#i-file"/></svg><span>Órdenes de compra</span>
+        </a>
+
+        {% if user.is_superuser %}
+        <a class="nav-link" href="{% url 'cuentas:solicitudes' %}">
+            <svg><use href="#i-user"/></svg><span>Usuarios</span>
+        </a>
+        {% endif %}
+    </nav>
+
+    <!-- Imagen y datos de usuario -->
+    <div class="sidebar-bottom">
+        {% if panel == 'stock' or panel == 'stock_alertas' or panel == 'productos' or panel == 'dashboard' %}
+            <img class="side-landscape" src="{% static 'andino/img/side-stock.webp' %}" alt="">
+        {% elif panel == 'compras' or panel == 'pedidos' %}
+            <img class="side-landscape" src="{% static 'andino/img/side-compras.webp' %}" alt="">
+        {% else %}
+            <img class="side-landscape" src="{% static 'andino/img/side-proveedores.webp' %}" alt="">
+        {% endif %}
+
+        <div class="account">
+            <span class="avatar">{{ user.username|slice:':1'|upper }}</span>
+            <div>
+                <strong>{{ user.get_full_name|default:user.username }}</strong>
+                <small>{% if user.is_superuser %}Administrador{% else %}{{ user.get_role_display|default:'Operador' }}{% endif %}</small>
+            </div>
+        </div>
+
+        <form method="post" action="{% url 'cuentas:logout' %}">
+            {% csrf_token %}
+            <button class="nav-link logout" type="submit">
+                <svg><use href="#i-logout"/></svg>Cerrar sesión
+            </button>
+        </form>
+    </div>
+</aside>
+
+<!-- Área principal -->
+<div class="workspace">
+    <header class="topbar">
+        <button type="button" class="icon-btn menu-toggle" aria-label="Abrir o cerrar menú" aria-controls="sidebar">
+            <svg><use href="#i-menu"/></svg>
+        </button>
+
+        <div class="breadcrumb">
+            <b>Sabores Andinos</b>
+            <svg><use href="#i-chevron-right"/></svg>
+            <span>{{ title }}</span>
+        </div>
+
+        <div class="top-actions">
+            <span class="icon-btn" title="Notificaciones">
+                <svg><use href="#i-bell"/></svg>
+                <span class="notification">2</span>
+            </span>
+            <span class="icon-btn" title="{{ user.username }}">
+                <svg><use href="#i-user"/></svg>
+            </span>
+        </div>
+    </header>
+
+    <main class="main">
+        <!-- Encabezado y acción de cada módulo -->
+        <section class="hero">
+            <div class="hero-art" aria-hidden="true"></div>
+
+            <div class="hero-copy">
+                <div class="eyebrow">{{ eyebrow }} <span></span></div>
+                <h1>{{ title }}</h1>
+                <p>{{ subtitle }}</p>
+            </div>
+
+            {% if panel == 'stock' %}
+                <a class="btn primary hero-button" href="{% url 'pedidos:movimiento_crear' %}">
+                    <svg><use href="#i-plus"/></svg>Registrar ingreso
+                </a>
+            {% elif panel == 'stock_alertas' %}
+                <a class="btn primary hero-button" href="{% url 'catalogo:crear' %}">
+                    <svg><use href="#i-plus"/></svg>Agregar producto
+                </a>
+            {% elif panel == 'proveedores' %}
+                <a class="btn primary hero-button" href="{% url 'suppliers:create' %}">
+                    <svg><use href="#i-plus"/></svg>Nuevo proveedor
+                </a>
+            {% elif panel == 'compras' %}
+                <a class="btn primary hero-button" href="{% url 'suppliers:purchase_create' %}">
+                    <svg><use href="#i-plus"/></svg>Nueva orden
+                </a>
+            {% elif panel == 'productos' %}
+                <a class="btn primary hero-button" href="{% url 'catalogo:crear' %}">
+                    <svg><use href="#i-plus"/></svg>Nuevo producto
+                </a>
+            {% elif panel == 'clientes' %}
+                <a class="btn primary hero-button" href="{% url 'pedidos:cliente_crear' %}">
+                    <svg><use href="#i-plus"/></svg>Nuevo cliente
+                </a>
+            {% elif panel == 'pedidos' %}
+                <a class="btn primary hero-button" href="{% url 'pedidos:crear' %}">
+                    <svg><use href="#i-plus"/></svg>Nuevo pedido
+                </a>
+            {% endif %}
+        </section>
+
+        <!-- Mensajes del sistema -->
+        <div class="content">
+            {% for message in messages %}
+                <div class="message" role="status">{{ message }}</div>
+            {% endfor %}

@@ -1,0 +1,104 @@
+/* reference.css — Clases del diseño de referencia Sabores Andinos */
+
+/* Heading */
+.heading{margin-bottom:23px}
+.heading.row{display:flex;justify-content:space-between;align-items:flex-end;gap:20px}
+.heading .eyebrow{font-size:10px;letter-spacing:1.8px;font-weight:800;color:#647982;margin-bottom:5px}
+.heading h1{font:700 36px/1.15 Georgia,serif;color:var(--nav);margin:0 0 7px}
+.heading p{margin:0;color:var(--muted)}
+
+/* Buttons */
+.btn-ref.primary{display:inline-flex;align-items:center;justify-content:center;padding:10px 16px;border-radius:5px;text-decoration:none;font-weight:700;font-size:13px;cursor:pointer;border:1px solid transparent;background:var(--orange);color:white;gap:6px}
+.btn-ref.primary:hover{background:#c56f2f}
+.btn-ref.secondary{display:inline-flex;align-items:center;justify-content:center;padding:10px 16px;border-radius:5px;text-decoration:none;font-weight:700;font-size:13px;cursor:pointer;border:1px solid transparent;background:var(--nav);color:white}
+.btn-ref.secondary:hover{background:#0d2733}
+.btn-ref.quiet{display:inline-flex;align-items:center;justify-content:center;padding:10px 16px;border-radius:5px;text-decoration:none;font-weight:700;font-size:13px;cursor:pointer;border:1px solid var(--line);background:transparent;color:var(--ink)}
+.btn-ref.danger{display:inline-flex;align-items:center;justify-content:center;padding:10px 16px;border-radius:5px;text-decoration:none;font-weight:700;font-size:13px;cursor:pointer;border:1px solid transparent;background:var(--red);color:white}
+
+/* Metrics strip */
+.ref-metrics{display:grid;grid-template-columns:repeat(4,1fr);background:white;border:1px solid var(--line);border-radius:7px;margin:23px 0}
+.ref-metrics.three{grid-template-columns:repeat(3,1fr);margin:18px 0}
+.ref-metrics>div{padding:15px 20px;border-right:1px solid var(--line)}
+.ref-metrics>div:last-child{border-right:0}
+.ref-metrics small{display:block;color:var(--muted);font-size:12px}
+.ref-metrics strong{display:block;color:var(--nav);font:700 27px Georgia;margin-top:2px}
+
+/* Toolbar */
+.ref-toolbar{display:flex;gap:9px;align-items:center;margin:19px 0 14px}
+.ref-toolbar input,.ref-toolbar select{height:40px;border:1px solid #dedfdc;border-radius:5px;background:#fff;color:var(--ink);padding:0 12px;font:inherit}
+.ref-toolbar input{flex:1;min-width:150px}
+.ref-toolbar select{min-width:170px}
+
+/* Panel */
+.ref-panel{background:white;border:1px solid var(--line);border-radius:7px;overflow:hidden}
+
+/* Table */
+.ref-panel table{width:100%;border-collapse:collapse;white-space:nowrap}
+.ref-panel thead{background:#f2f1ec}
+.ref-panel th{text-align:left;padding:12px 15px;color:#65777d;font-size:10px;letter-spacing:1px;font-weight:800;border-bottom:1px solid var(--line)}
+.ref-panel td{padding:13px 15px;border-bottom:1px solid #eeede8;font-size:13px}
+.ref-panel tbody tr:last-child td{border-bottom:0}
+.ref-panel tbody tr:hover{background:#fcfbf8}
+
+/* Code */
+.code{color:#bd6d35;font-weight:800}
+
+/* Badge */
+.badge{display:inline-flex;padding:4px 9px;border-radius:20px;font-size:11px;font-weight:700;background:#edf0f0;color:#5c6b70}
+.badge.ok,.badge.entregado,.badge.recibida{background:#e8f3ec;color:#287653}
+.badge.bajo,.badge.cancelada{background:#fbe9e6;color:#b83c32}
+.badge.pendiente{background:#f6f0e3;color:#97702c}
+.badge.preparado{background:#e9f0f7;color:#426b89}
+.badge.controlado{background:#edf0fa;color:#58649a}
+.badge.facturado{background:#f3edf7;color:#76528b}
+.badge.off{background:#f0eeee;color:#777}
+
+/* Actions */
+.ref-actions{display:flex;gap:13px}
+.ref-actions a{font-size:18px;color:#526c75;text-decoration:none}
+.ref-actions a:hover{color:var(--orange)}
+
+/* Split (dashboard) */
+.ref-split{display:grid;grid-template-columns:1.2fr 1fr;gap:16px}
+.ref-split .ref-panel h2{padding:16px 18px;border-bottom:1px solid var(--line);font-size:16px;color:var(--nav);margin:0}
+.ref-split h2 a{float:right;color:var(--orange);text-decoration:none;font-size:12px}
+
+/* Form panel */
+.ref-form-panel{padding:24px}
+.ref-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
+.ref-form-grid .field label{display:block;font-size:12px;font-weight:700;margin-bottom:6px;color:#52656c}
+.ref-form-grid .form-control,
+.ref-form-grid input,
+.ref-form-grid select,
+.ref-form-grid textarea{width:100%;min-height:40px;padding:9px 11px;border:1px solid #dfe2df;border-radius:5px;background:white;color:var(--ink);font:inherit;box-sizing:border-box}
+.ref-form-grid textarea{min-height:90px}
+.ref-form-grid input:focus,.ref-form-grid select:focus,.ref-form-grid textarea:focus{border-color:var(--orange);outline:none;box-shadow:0 0 0 3px rgba(217,130,59,.15)}
+.ref-form-panel{padding:24px}
+.error{color:var(--red);font-size:12px}
+.ref-form-actions{display:flex;justify-content:flex-end;gap:10px;border-top:1px solid var(--line);padding-top:18px;margin-top:24px}
+
+/* Login */
+.ref-login{min-height:65vh;display:grid;place-items:center}
+.ref-login .ref-form-panel{width:min(100%,420px)}
+
+/* Empty */
+.ref-panel .empty{text-align:center;padding:30px;color:var(--muted)}
+.ref-panel .empty a{color:var(--orange)}
+
+/* Message */
+.message{padding:10px 14px;background:#e8f3ec;border-left:3px solid var(--green);margin-bottom:18px}
+
+/* Responsive */
+@media(max-width:1000px){
+  .ref-split{grid-template-columns:1fr}
+}
+@media(max-width:650px){
+  .heading.row{align-items:flex-start;flex-direction:column}
+  .ref-metrics,.ref-metrics.three{grid-template-columns:1fr}
+  .ref-metrics>div{border-right:0;border-bottom:1px solid var(--line)}
+  .ref-metrics>div:last-child{border-bottom:0}
+  .ref-toolbar{flex-wrap:wrap}
+  .ref-toolbar input{flex-basis:100%}
+  .ref-toolbar select{flex:1;min-width:0}
+  .ref-form-grid{grid-template-columns:1fr}
+}

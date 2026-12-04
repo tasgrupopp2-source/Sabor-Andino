@@ -1,0 +1,11 @@
+/* User role badges — from original design */
+.role-badge { display: inline-flex; align-items: center; gap: 5px; padding: 4px 9px; border: 1px solid transparent; border-radius: 20px; font-size: 10px; font-weight: 700; line-height: 1.2; white-space: nowrap; }
+.role-badge:before { width: 5px; height: 5px; border-radius: 50%; background: currentColor; content: ""; }
+.role-badge.viajante, .role-vendedor { color: #102f40; background: color-mix(in srgb, #102f40 9%, #fff); border-color: color-mix(in srgb, #102f40 22%, #e7e7e1); }
+.role-badge.admin, .role-admin { color: #173444; background: color-mix(in srgb, #173444 8%, #fff); border-color: color-mix(in srgb, #173444 18%, #e7e7e1); }
+.role-badge.deposito, .role-deposito { color: #d65313; background: color-mix(in srgb, #f4ad55 20%, #fff); border-color: color-mix(in srgb, #f4ad55 40%, #e7e7e1); }
+.role-badge.gerencia, .role-consulta { color: #26795c; background: color-mix(in srgb, #26795c 12%, #fff); border-color: color-mix(in srgb, #26795c 28%, #e7e7e1); }
+.role-admin:before { background: #d58b23; }
+.role-vendedor:before { background: #4284a7; }
+.role-deposito:before { background: #26795c; }
+.role-consulta:before { background: #69777f; }

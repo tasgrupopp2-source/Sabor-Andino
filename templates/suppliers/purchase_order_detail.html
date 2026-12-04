@@ -1,0 +1,83 @@
+
+{% extends 'andino/base.html' %}
+
+{% block title %}Orden #{{ object.pk }} | Sabores Andinos{% endblock %}
+{% block panel %}compras{% endblock %}
+
+{% block shell %}
+{% include 'andino/shell_start.html' with panel='compras' title='Detalle de orden de compra' eyebrow='COMPRAS' subtitle='Revisá el contenido y el estado de la orden.' hide_hero_button=1 %}
+
+<section class="detail-page-shell">
+    <!-- Volver al listado de órdenes -->
+    <div class="detail-top-link">
+        <a href="{% url 'suppliers:purchase_list' %}"><svg aria-hidden="true"><use href="#i-chevron-left"/></svg>Volver a órdenes</a>
+    </div>
+
+    <section class="panel detail-card-shell">
+        <!-- Encabezado y acciones de la orden -->
+        <div class="detail-headline">
+            <div>
+                <div class="detail-kicker">Orden de compra</div>
+                <h2>Orden #{{ object.pk }}</h2>
+                <p>Proveedor: <a href="{% url 'suppliers:detail' object.supplier.pk %}">{{ object.supplier }}</a></p>
+            </div>
+            <div class="detail-head-actions">
+                {% if object.estado == 'pendiente' %}
+                <form method="post" action="{% url 'suppliers:purchase_receive' object.pk %}">
+                    {% csrf_token %}
+                    <button class="btn primary" type="submit"><svg aria-hidden="true"><use href="#i-check"/></svg>Registrar recepción</button>
+                </form>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Resumen general de la orden -->
+        <div class="summary-cards four">
+            <div class="summary-box"><span>Estado</span><strong>{{ object.get_estado_display }}</strong></div>
+            <div class="summary-box"><span>Creada por</span><strong>{{ object.creado_por }}</strong></div>
+            <div class="summary-box"><span>Fecha</span><strong>{{ object.creado|date:'d/m/Y H:i' }}</strong></div>
+            <div class="summary-box"><span>Total</span><strong>${{ object.total }}</strong></div>
+        </div>
+
+        <div class="meta-grid two">
+            <!-- Observaciones y datos de recepción -->
+            <div class="meta-panel">
+                <h3>Observaciones</h3>
+                <div class="rich-copy">{{ object.observaciones|default:'Sin observaciones registradas.'|linebreaksbr }}</div>
+                {% if object.recibido %}
+                <dl class="spaced-dl">
+                    <div><dt>Recepcionada el</dt><dd>{{ object.recibido|date:'d/m/Y H:i' }}</dd></div>
+                    <div><dt>Recibido por</dt><dd>{{ object.recibido_por|default:'—' }}</dd></div>
+                </dl>
+                {% endif %}
+            </div>
+
+            <!-- Productos incluidos en la orden -->
+            <div class="meta-panel">
+                <h3>Detalle de la orden</h3>
+                <div class="mini-table-wrap">
+                    <table>
+                        <thead>
+                            <tr><th>Producto</th><th>Cantidad</th><th>Precio</th><th>Subtotal</th></tr>
+                        </thead>
+                        <tbody>
+                            {% for detail in object.detalles.all %}
+                            <tr>
+                                <td>{{ detail.producto }}</td>
+                                <td>{{ detail.cantidad }}</td>
+                                <td>${{ detail.precio_unitario }}</td>
+                                <td>${{ detail.subtotal }}</td>
+                            </tr>
+                            {% empty %}
+                            <tr><td colspan="4" class="no-results">Sin productos cargados.</td></tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+</section>
+
+{% include 'andino/shell_end.html' %}
+{% endblock %}

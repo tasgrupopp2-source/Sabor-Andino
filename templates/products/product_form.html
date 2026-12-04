@@ -1,0 +1,79 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{% if object %}Editar{% else %}Nuevo{% endif %} producto{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/form_crud.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="crud-view">
+    <!-- Encabezado y navegación -->
+    <a class="back-link" href="{% url 'products:list' %}">← Volver a productos</a>
+    <div class="crud-head">
+        <div>
+            <p class="eyebrow">Catálogo</p>
+            <h1>{% if object %}Editar Producto{% else %}Nuevo Producto{% endif %}</h1>
+            <p>Completa la información del producto.</p>
+        </div>
+    </div>
+
+    <!-- Formulario de producto -->
+    <form method="post" class="crud-card">
+        {% csrf_token %}
+        {% if form.non_field_errors %}
+        <div class="form-errors">{{ form.non_field_errors }}</div>
+        {% endif %}
+
+        <div class="form-grid">
+            <div class="form-field">
+                <label for="id_nombre">Nombre</label>
+                {{ form.nombre }}{{ form.nombre.errors }}
+            </div>
+            <div class="form-field">
+                <label for="id_categoria">Categoría</label>
+                {{ form.categoria }}{{ form.categoria.errors }}
+            </div>
+            <div class="form-field">
+                <label for="id_codigo">Código</label>
+                {{ form.codigo }}{{ form.codigo.errors }}
+            </div>
+            <div class="form-field full">
+                <label for="id_descripcion">Descripción</label>
+                {{ form.descripcion }}{{ form.descripcion.errors }}
+            </div>
+            <div class="form-row full">
+                <div class="form-field">
+                    <label for="id_precio">Precio</label>
+                    {{ form.precio }}{{ form.precio.errors }}
+                </div>
+                <div class="form-field">
+                    <label for="id_stock_actual">Stock actual</label>
+                    {% if form.stock_actual %}{{ form.stock_actual }}{% else %}{{ form.stock }}{% endif %}
+                    {{ form.stock.errors }}
+                </div>
+            </div>
+            <div class="form-field">
+                <label for="id_stock_minimo">Stock mínimo</label>
+                {{ form.stock_minimo }}
+            </div>
+            <div class="form-field">
+                <label for="id_unidad_medida">Unidad de medida</label>
+                {{ form.unidad_medida }}
+            </div>
+            <div class="form-field">
+                <label for="id_fecha_vencimiento">Fecha de vencimiento</label>
+                {{ form.fecha_vencimiento }}
+            </div>
+        </div>
+
+        <!-- Acciones del formulario -->
+        <div class="form-actions">
+            <a class="btn-outline" href="{% url 'products:list' %}">Cancelar</a>
+            <button class="btn-primary" type="submit">Guardar Producto</button>
+        </div>
+    </form>
+</section>
+{% endblock %}

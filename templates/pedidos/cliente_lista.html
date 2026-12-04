@@ -1,0 +1,131 @@
+
+{% extends 'andino/base.html' %}
+
+{% block title %}Clientes | Sabores Andinos{% endblock %}
+{% block panel %}clientes{% endblock %}
+
+{% block shell %}
+{% include 'andino/shell_start.html' with panel='clientes' title='Clientes' eyebrow='COMERCIAL' subtitle='Administra la información de tus clientes y seguimiento comercial.' %}
+
+<!-- Búsqueda y filtros -->
+<form method="get" class="toolbar stacked-mobile">
+    <label class="search-box">
+        <svg aria-hidden="true"><use href="#i-search"/></svg>
+        <input name="q" value="{{ request.GET.q }}" placeholder="Buscar por nombre, apellido o documento..." aria-label="Buscar clientes">
+    </label>
+    <details class="filter-control">
+        <summary class="btn filter-btn"><svg aria-hidden="true"><use href="#i-filter"/></svg>Filtrar <svg aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
+        <div class="filter-pop">
+            <label>Estado
+                <select name="estado">
+                    <option value="">Todos</option>
+                    <option value="activo" {% if request.GET.estado == 'activo' %}selected{% endif %}>Activo</option>
+                    <option value="inactivo" {% if request.GET.estado == 'inactivo' %}selected{% endif %}>Inactivo</option>
+                </select>
+            </label>
+            <button class="btn primary" type="submit">Aplicar</button>
+        </div>
+    </details>
+</form>
+
+<!-- Indicadores generales de clientes -->
+<section class="stats stats-4 compact-stats">
+    <div class="stat">
+        <div class="stat-icon"><svg aria-hidden="true"><use href="#i-users"/></svg></div>
+        <div class="stat-copy"><div>Total clientes</div><strong>{{ total_clientes }}</strong><small>Registrados en el sistema</small></div>
+    </div>
+    <div class="stat green">
+        <div class="stat-icon"><svg aria-hidden="true"><use href="#i-check"/></svg></div>
+        <div class="stat-copy"><div>Activos</div><strong>{{ clientes_activos }}</strong><small>Con actividad</small></div>
+    </div>
+    <div class="stat amber">
+        <div class="stat-icon"><svg aria-hidden="true"><use href="#i-user"/></svg></div>
+        <div class="stat-copy"><div>Asignados</div><strong>{{ clientes_asignados }}</strong><small>Con viajante asignado</small></div>
+    </div>
+    <div class="stat brown">
+        <div class="stat-icon"><svg aria-hidden="true"><use href="#i-mail"/></svg></div>
+        <div class="stat-copy"><div>Con correo</div><strong>{{ clientes_con_email }}</strong><small>Datos completos</small></div>
+    </div>
+</section>
+
+<!-- Gráficos de actividad y asignación -->
+<section class="analytics-grid two-equal">
+    <article class="panel chart-card">
+        <div class="chart-head"><h2>Estado de clientes</h2><p>Base comercial</p></div>
+        {% if actividad_chart %}
+        <div class="chart-list">
+            {% for item in actividad_chart %}
+            <div class="chart-row state-{{ item.key }}">
+                <div class="chart-label">{{ item.label }}</div>
+                <div class="bar-track"><span class="bar-fill" data-width="{{ item.pct }}"></span></div>
+                <strong>{{ item.total }}</strong>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <p class="no-results">Sin datos para mostrar.</p>
+        {% endif %}
+    </article>
+
+    <article class="panel chart-card">
+        <div class="chart-head"><h2>Clientes por viajante</h2><p>Asignación actual</p></div>
+        {% if viajantes_chart %}
+        <div class="chart-list">
+            {% for item in viajantes_chart %}
+            <div class="chart-row accent-green">
+                <div class="chart-label">{{ item.label }}</div>
+                <div class="bar-track"><span class="bar-fill" data-width="{{ item.pct }}"></span></div>
+                <strong>{{ item.total }}</strong>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <p class="no-results">No hay clientes asignados.</p>
+        {% endif %}
+    </article>
+</section>
+
+<!-- Listado principal de clientes -->
+<section class="panel list-panel">
+    <div class="list-heading"><h2><svg aria-hidden="true"><use href="#i-list"/></svg>Listado de clientes</h2></div>
+    <div class="table-scroll">
+        <table>
+            <thead>
+                <tr><th>CLIENTE</th><th>DOCUMENTO</th><th>TELÉFONO</th><th>EMAIL</th><th>VIAJANTE</th><th>ESTADO</th><th class="actions-head">ACCIONES</th></tr>
+            </thead>
+            <tbody>
+                {% for c in object_list %}
+                <tr>
+                    <td>{{ c.apellido }}, {{ c.nombre }}</td>
+                    <td>{{ c.documento|default:'—' }}</td>
+                    <td>{{ c.telefono|default:'—' }}</td>
+                    <td>{{ c.email|default:'—' }}</td>
+                    <td>{{ c.viajante|default:'—' }}</td>
+                    <td><span class="status {% if not c.activo %}gray{% endif %}">{{ c.activo|yesno:'Activo,Inactivo' }}</span></td>
+                    <td>
+                        <div class="row-actions">
+                            <a class="icon-btn" href="{% url 'pedidos:cliente_detalle' c.pk %}" title="Ver cliente"><svg aria-hidden="true"><use href="#i-eye"/></svg></a>
+                            <a class="icon-btn" href="{% url 'pedidos:cliente_editar' c.pk %}" title="Editar cliente"><svg aria-hidden="true"><use href="#i-edit"/></svg></a>
+                        </div>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="7" class="no-results">Sin registros para mostrar.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Paginación -->
+    {% include 'andino/pagination.html' %}
+</section>
+
+<!-- Asigna el ancho dinámico de las barras -->
+<script>
+document.querySelectorAll('[data-width]').forEach(bar => {
+    bar.style.width = `${bar.dataset.width}%`;
+});
+</script>
+
+{% include 'andino/shell_end.html' %}
+{% endblock %}

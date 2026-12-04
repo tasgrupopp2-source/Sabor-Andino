@@ -1,0 +1,127 @@
+/* misc.css */
+
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+
+.cats {
+  padding:21px 20px 18px;
+  display:flex;
+  align-items:center;
+  gap:18px}
+
+table {
+  width:100%;
+  border-collapse:collapse;
+  text-align:left;
+  white-space:nowrap}
+
+th {
+  background:#fafaf7;
+  color:var(--muted);
+  font-weight:650;
+  text-transform:uppercase;
+  letter-spacing:.06em;
+  font-size:10px;
+  padding:12px 20px;
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line)}
+
+td {
+  padding:13px 20px;
+  border-bottom:1px solid #efefeb;
+  font-size:13px}
+
+tr:last-child td {
+  border-bottom:0}
+
+tbody tr:hover {
+  background:#fffbf5}
+
+.toolbar {
+  display:flex;
+  gap:9px;
+  flex-wrap:wrap;
+  padding:0 20px 15px}
+
+dialog {
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:25px;
+  width:min(450px,calc(100% - 28px));
+  color:var(--ink);
+  box-shadow:0 20px 80px #102f4050}
+
+dialog::backdrop {
+  background:#102f4080}
+
+dialog h2 {
+  margin:0;
+  font-size:22px}
+
+dialog p {
+  color:var(--muted);
+  margin:7px 0 20px}
+
+dialog label {
+  display:block;
+  font-size:12px;
+  font-weight:650;
+  margin:14px 0 6px}
+
+dialog select,dialog input {
+  width:100%;
+  padding:10px;
+  border-radius:7px;
+  border:1px solid #cfd8db;
+  background:white;
+  color:var(--ink)}
+
+.cats {
+  flex-wrap:wrap}
+
+
+
+.cats {
+  flex-wrap:nowrap}
+
+
+
+.cats {
+  padding-bottom:23px}
+
+
+
+
+/* Edición 2 — sistema de operaciones */
+:root {
+  --bg:#f7f5f0;
+  --ink:#23312f;
+  --muted:#68736e;
+  --line:#e9e5dd;
+  --orange:#c94c10;
+  --bright:#f37021;
+  --nav:#fffefa;
+  --shadow:0 3px 12px #342b1805}
+
+.cats {
+  flex-direction:column;
+  align-items:stretch;
+  gap:16px;
+  padding:17px 21px 20px}
+
+th {
+  background:#f8f6f0}
+
+td {
+  padding:13px 20px}
+
+.cats {
+  flex-direction:row;
+  align-items:center;
+  padding:16px 15px 20px;
+  gap:18px}
+
+

@@ -1,0 +1,42 @@
+@media (max-width: 1100px) {
+  .side { display: none; }
+}
+
+@media (max-width: 650px) {
+  .stage { padding: 25px 25px 64px; }
+
+  .login-content {
+    padding: 0;
+    max-width: 410px;
+  }
+
+  .logo {
+    width: clamp(205px, 32vh, 270px);
+    max-width: 85%;
+    margin-bottom: 5px;
+  }
+
+  .scene { background-position: 65% center; }
+  .ornament { margin: 12px 0 15px; }
+  .frame { inset: 8px; }
+  .controls { bottom: 17px; }
+}
+
+@media (max-height: 760px) and (min-width: 651px) {
+  .stage { padding: 18px 24px 58px; }
+
+  .logo { width: clamp(200px, 33vh, 265px); }
+  .ornament { margin: 9px 0 12px; }
+  .heading { margin-bottom: 15px; }
+  .field { margin-bottom: 14px; }
+  .foot { margin-top: 17px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .scene { transform: none !important; }
+}

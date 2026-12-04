@@ -1,0 +1,176 @@
+/* metrics.css */
+
+.metric {
+  background:#fffefa;
+  border:1px solid #eae5dc;
+  border-radius:12px}
+
+.metrics {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:15px;
+  margin-bottom:21px}
+
+.metric {
+  padding:18px 17px}
+
+.metric-top {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:7px}
+
+.metric-top span {
+  color:var(--muted);
+  font-size:12px;
+  font-weight:600}
+
+.metric-icon {
+  width:35px;
+  height:35px;
+  background:#fff2e5;
+  border-radius:9px;
+  display:grid;
+  place-items:center;
+  color:var(--orange)}
+
+.metric-icon svg {
+  width:18px;
+  height:18px}
+
+.metric-value {
+  font-size:30px;
+  font-weight:750;
+  letter-spacing:-1px;
+  line-height:1.2;
+  margin:11px 0 6px;
+  font-variant-numeric:tabular-nums}
+
+.metric small {
+  font-size:11px;
+  color:var(--muted)}
+
+.metric small b {
+  color:var(--green);
+  font-weight:650}
+
+.metric.warn .metric-icon {
+  background:#fff0eb;
+  color:var(--red)}
+
+.metric.warn small b {
+  color:var(--red)}
+
+.metrics {
+  gap:10px}
+
+.metric {
+  padding:13px}
+
+.metric-value {
+  font-size:25px}
+
+.metrics {
+  grid-template-columns:1fr 1fr;
+  gap:10px}
+
+.metric-top span {
+  font-size:11px}
+
+.metric-icon {
+  width:28px;
+  height:28px}
+
+.metric-value {
+  font-size:25px}
+
+.metrics {
+  gap:14px;
+  margin-bottom:24px}
+
+.metric {
+  padding:16px 18px 14px;
+  position:relative;
+  overflow:hidden}
+
+.metric-top {
+  flex-direction:row-reverse;
+  justify-content:flex-end;
+  gap:9px}
+
+.metric-top span {
+  font-size:12px;
+  color:#5c6c65}
+
+.metric-icon {
+  width:34px;
+  height:34px;
+  background:#fff0e2;
+  border-radius:10px}
+
+.metric-value {
+  font-size:34px;
+  margin:12px 0 5px;
+  font-weight:700;
+  letter-spacing:-1.5px}
+
+.metric small {
+  display:block;
+  font-size:11px;
+  min-height:18px}
+
+.metric-line {
+  height:4px;
+  margin-top:13px;
+  background:#f1eee8;
+  border-radius:20px;
+  overflow:hidden}
+
+.metric-line i {
+  display:block;
+  height:100%;
+  background:#ed984d;
+  border-radius:20px}
+
+.metric.warn .metric-line i {
+  background:#d45b42}
+
+.metric:nth-child(2) .metric-line i {
+  background:#547d69}
+
+.metric:nth-child(4) .metric-line i {
+  background:#68808c}
+
+.alert-row .metric-icon {
+  flex:none;
+  background:#fff1e6;
+  color:#c75421}
+
+.metric {
+  padding:14px 13px}
+
+.metric-top {
+  gap:6px}
+
+.metric-value {
+  font-size:29px}
+
+.metric-top span {
+  font-size:11px}
+
+.metrics {
+  gap:10px}
+
+.metric {
+  padding:13px 11px}
+
+.metric-top span {
+  font-size:11px}
+
+.metric-icon {
+  width:29px;
+  height:29px;
+  flex-shrink:0}
+
+.metric-value {
+  font-size:28px}

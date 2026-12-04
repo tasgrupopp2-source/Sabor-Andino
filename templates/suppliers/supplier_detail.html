@@ -1,0 +1,81 @@
+
+{% extends 'andino/base.html' %}
+
+{% block title %}{{ object.nombre }} | Sabores Andinos{% endblock %}
+{% block panel %}proveedores{% endblock %}
+
+{% block shell %}
+{% include 'andino/shell_start.html' with panel='proveedores' title='Detalle de proveedor' eyebrow='COMPRAS' subtitle='Revisá los datos del proveedor y sus órdenes registradas.' hide_hero_button=1 %}
+
+<section class="detail-page-shell">
+    <!-- Volver al listado de proveedores -->
+    <div class="detail-top-link">
+        <a href="{% url 'suppliers:list' %}"><svg aria-hidden="true"><use href="#i-chevron-left"/></svg>Volver a proveedores</a>
+    </div>
+
+    <section class="panel detail-card-shell">
+        <!-- Información principal y acciones -->
+        <div class="detail-headline">
+            <div>
+                <div class="detail-kicker">Proveedor</div>
+                <h2>{{ object.nombre }}</h2>
+                <p>CUIT {{ object.cuit }}</p>
+            </div>
+            <div class="detail-head-actions">
+                <a class="btn primary" href="{% url 'suppliers:update' object.pk %}"><svg aria-hidden="true"><use href="#i-edit"/></svg>Editar proveedor</a>
+            </div>
+        </div>
+
+        <!-- Resumen de información del proveedor -->
+        <div class="summary-cards four">
+            <div class="summary-box"><span>Estado</span><strong>{% if object.activo %}Activo{% else %}Inactivo{% endif %}</strong></div>
+            <div class="summary-box"><span>Teléfono</span><strong>{{ object.telefono|default:'—' }}</strong></div>
+            <div class="summary-box"><span>Correo</span><strong>{{ object.email|default:'—' }}</strong></div>
+            <div class="summary-box"><span>Órdenes</span><strong>{{ object.ordenes_compra.count }}</strong></div>
+        </div>
+
+        <div class="meta-grid two">
+            <!-- Datos comerciales del proveedor -->
+            <div class="meta-panel">
+                <h3>Información del proveedor</h3>
+                <dl>
+                    <div><dt>Razón social</dt><dd>{{ object.nombre }}</dd></div>
+                    <div><dt>CUIT</dt><dd>{{ object.cuit }}</dd></div>
+                    <div><dt>Dirección</dt><dd>{{ object.direccion|default:'No registrada' }}</dd></div>
+                    <div><dt>Actualizado</dt><dd>{{ object.actualizado|date:'d/m/Y H:i' }}</dd></div>
+                </dl>
+            </div>
+
+            <!-- Últimas órdenes de compra -->
+            <div class="meta-panel">
+                <h3>Órdenes recientes</h3>
+                <div class="mini-table-wrap">
+                    <table>
+                        <thead>
+                            <tr><th>Número</th><th>Fecha</th><th>Estado</th><th>Total</th></tr>
+                        </thead>
+                        <tbody>
+                            {% for orden in object.ordenes_compra.all|slice:':10' %}
+                            <tr>
+                                <td><a href="{% url 'suppliers:purchase_detail' orden.pk %}">#{{ orden.pk }}</a></td>
+                                <td>{{ orden.creado|date:'d/m/Y' }}</td>
+                                <td>
+                                    <span class="status {% if orden.estado == 'pendiente' %}orange{% elif orden.estado == 'recibida' %}green{% else %}gray{% endif %}">
+                                        {{ orden.get_estado_display }}
+                                    </span>
+                                </td>
+                                <td>${{ orden.total }}</td>
+                            </tr>
+                            {% empty %}
+                            <tr><td colspan="4" class="no-results">No hay órdenes registradas.</td></tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+</section>
+
+{% include 'andino/shell_end.html' %}
+{% endblock %}

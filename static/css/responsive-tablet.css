@@ -1,0 +1,47 @@
+/* responsive-tablet.css */
+
+@media(max-width:900px) {
+  .shell {
+  grid-template-columns:1fr}
+.sidebar {
+  position:fixed;
+  left:0;
+  top:0;
+  width:244px;
+  transform:translateX(-100%);
+  transition:.25s}
+.sidebar.open {
+  transform:none}
+.overlay.open {
+  display:block;
+  position:fixed;
+  inset:0;
+  background:#102f4077;
+  z-index:19}
+.menu {
+  display:grid}
+.grid2 {
+  grid-template-columns:1fr 1fr}
+.topbar {
+  height:65px}
+.cats {
+  flex-wrap:nowrap}
+}
+
+
+@media(max-width:900px) {
+  .shell {
+  grid-template-columns:1fr}
+.sidebar {
+  width:238px}
+.hero {
+  min-height:164px}
+.content {
+  padding:22px}
+.topbar {
+  height:64px}
+.grid2,.bottom-grid {
+  grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+}
+
+

@@ -1,0 +1,51 @@
+
+{% extends 'andino/base.html' %}
+
+{% block title %}Categoría | Sabores Andinos{% endblock %}
+{% block panel %}categorias{% endblock %}
+
+{% block shell %}
+{% if object %}
+    {% include 'andino/shell_start.html' with panel='categorias' title='Editar categoría' eyebrow='CATÁLOGO' subtitle='Modificá los datos de esta categoría.' %}
+{% else %}
+    {% include 'andino/shell_start.html' with panel='categorias' title='Nueva categoría' eyebrow='CATÁLOGO' subtitle='Completá los datos para registrar una categoría.' %}
+{% endif %}
+
+<!-- Formulario de categoría -->
+<section class="panel form-page-panel entity-form-shell">
+    <form method="post" class="entity-form">
+        {% csrf_token %}
+
+        <!-- Errores generales -->
+        {% if form.non_field_errors %}
+            <div class="form-alert">{{ form.non_field_errors }}</div>
+        {% endif %}
+
+        <!-- Campos del formulario -->
+        <div class="entity-grid two-col">
+            {% for field in form %}
+                <div class="field-wrap">
+                    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    {{ field }}
+
+                    {% if field.help_text %}
+                        <small class="field-help">{{ field.help_text }}</small>
+                    {% endif %}
+
+                    {% if field.errors %}
+                        <div class="field-errors">{{ field.errors }}</div>
+                    {% endif %}
+                </div>
+            {% endfor %}
+        </div>
+
+        <!-- Botones de acción -->
+        <div class="form-actions-bar">
+            <a class="btn ghost" href="{% url 'catalogo:categorias' %}">Cancelar</a>
+            <button type="submit" class="btn primary">Guardar categoría</button>
+        </div>
+    </form>
+</section>
+
+{% include 'andino/shell_end.html' %}
+{% endblock %}

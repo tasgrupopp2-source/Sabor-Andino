@@ -1,0 +1,16 @@
+/* Five-state order stepper — from original design */
+.stepper { display: flex; align-items: flex-start; width: 100%; padding: 7px 0 2px; }
+.step { display: flex; min-width: 78px; flex: 0 0 auto; flex-direction: column; align-items: center; gap: 6px; text-align: center; }
+.step-dot { display: grid; width: 32px; height: 32px; place-items: center; border: 2px solid var(--sa-line, #e7e7e1); border-radius: 50%; color: var(--sa-muted, #69777f); background: #fff; font-size: 11px; font-weight: 750; }
+.step-label { color: var(--sa-muted, #69777f); font-size: 10px; font-weight: 700; white-space: nowrap; }
+.step-role { color: var(--sa-muted, #69777f); font-size: 9px; white-space: nowrap; }
+.step.active .step-dot { border-color: var(--sa-orange, #d65313); color: #fff; background: var(--sa-orange, #d65313); box-shadow: 0 0 0 4px #d6531318; }
+.step.active .step-label { color: var(--sa-orange, #d65313); }
+.step.done .step-dot { border-color: var(--sa-green, #26795c); color: #fff; background: var(--sa-green, #26795c); }
+.step.done .step-label { color: var(--sa-green, #26795c); }
+.step.cancelled .step-dot { border-color: var(--sa-red, #b94432); color: var(--sa-red, #b94432); }
+.step.cancelled .step-label { color: var(--sa-red, #b94432); }
+.step-line { height: 2px; min-width: 17px; flex: 1 1 30px; margin: 15px 4px 0; border-radius: 2px; background: var(--sa-line, #e7e7e1); }
+.step-line.done { background: var(--sa-green, #26795c); }
+@media (max-width: 900px) { .stepper { overflow-x: auto; padding: 7px 2px 9px; } .step { min-width: 72px; } .step-line { min-width: 12px; margin-right: 3px; margin-left: 3px; } }
+@media (max-width: 600px) { .step { font-size: 9px; min-width: 65px; } .step-dot { width: 28px; height: 28px; font-size: 10px; } .step-line { margin-top: 13px; } }

@@ -1,0 +1,141 @@
+
+{% load static %}
+<!doctype html>
+<html lang="es">
+
+<head>
+    <!-- Configuración básica del documento -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Sabores Andinos · Acceso</title>
+
+    <!-- Hojas de estilo de la pantalla de acceso -->
+    <link rel="stylesheet" href="{% static 'css/login_stage.css' %}">
+    <link rel="stylesheet" href="{% static 'css/login_backdrop.css' %}">
+    <link rel="stylesheet" href="{% static 'css/login_card.css' %}">
+    <link rel="stylesheet" href="{% static 'css/login_inputs.css' %}">
+    <link rel="stylesheet" href="{% static 'css/login_responsive.css' %}">
+</head>
+
+<body>
+    <div class="stage">
+
+
+<!-- Fondo con imágenes rotativas -->
+<div class="backdrop">
+    <div class="scene active" style="background-image: url(&quot;{% static 'img/login_bg_0.webp' %}&quot;);"></div>
+    <div class="scene" style="background-image: url(&quot;{% static 'img/login_bg_1.webp' %}&quot;);"></div>
+    <div class="scene" style="background-image: url(&quot;{% static 'img/login_bg_2.webp' %}&quot;);"></div>
+    <div class="scene" style="background-image: url(&quot;{% static 'img/login_bg_3.webp' %}&quot;);"></div>
+    <div class="scene" style="background-image: url(&quot;{% static 'img/login_bg_4.webp' %}&quot;);"></div>
+</div>
+
+
+        <!-- Capas visuales del fondo -->
+        <div class="shade"></div>
+        <div class="frame" aria-hidden="true"></div>
+
+        <!-- Presentación de la marca -->
+        <aside class="side">
+            <small>Origen Andino</small>
+            <h2>De la tierra a tu mesa</h2>
+            <p>Productos naturales y especias de los Andes</p>
+        </aside>
+
+        <!-- Contenedor principal del formulario -->
+        <div class="login-content">
+
+            <!-- Logo e identidad institucional -->
+            <div class="brand">
+                <img class="logo" src="{% static 'img/login_bg_5.png' %}" alt="Sabores Andinos">
+                <h2 class="brand-name">Sabores Andinos</h2>
+                <small>Productos Naturales · S.R.L.</small>
+            </div>
+
+            <!-- Elemento decorativo -->
+            <div class="ornament" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2c4 5 5 8 0 13C7 10 8 7 12 2ZM2 10c6 0 10 3 10 11C5 20 2 17 2 10Zm20 0c-6 0-10 3-10 11 7-1 10-4 10-11Z"/>
+                </svg>
+            </div>
+
+            <!-- Título e indicaciones de acceso -->
+            <div class="heading">
+                <h1>Iniciar sesión</h1>
+                <p>Ingresa tus credenciales para acceder al sistema</p>
+            </div>
+
+            <!-- Mensajes de error de autenticación -->
+            {% if form.errors %}
+                <div class="alert" role="alert">
+                    <strong>Error</strong>
+                    <div>{{ form.errors }}</div>
+                </div>
+            {% endif %}
+
+            <!-- Formulario de inicio de sesión -->
+            <form method="post" action="{% url 'cuentas:login' %}" autocomplete="on">
+                {% csrf_token %}
+
+                <!-- Campo de usuario -->
+                <div class="field">
+                    <label for="id_username">Usuario</label>
+                    <div class="inputbox">
+                        <input
+                            id="id_username"
+                            name="username"
+                            autocomplete="username"
+                            placeholder="Escribe tu usuario"
+                            required
+                            value="{{ form.username.value|default:'' }}"
+                        >
+                    </div>
+                </div>
+
+                <!-- Campo de contraseña -->
+                <div class="field">
+                    <label for="id_password">Contraseña</label>
+                    <div class="inputbox">
+                        <input
+                            id="id_password"
+                            name="password"
+                            type="password"
+                            autocomplete="current-password"
+                            placeholder="Escribe tu contraseña"
+                            required
+                        >
+                    </div>
+                </div>
+
+                <!-- Conserva la dirección de destino después del acceso -->
+                <input type="hidden" name="next" value="{{ next }}">
+
+                <!-- Botón para enviar las credenciales -->
+                <button class="submit" type="submit">
+                    Iniciar sesión
+                </button>
+            </form>
+
+            <!-- Pie de la tarjeta de acceso -->
+            <div class="foot">
+                Sabores Andinos
+                <span>·</span>
+                Sistema de Gestión
+            </div>
+        </div>
+
+        <!-- Indicadores para cambiar las imágenes del fondo -->
+        <div class="controls">
+            <button class="dot active" data-i="0" aria-label="Foto 1"></button>
+            <button class="dot" data-i="1" aria-label="Foto 2"></button>
+            <button class="dot" data-i="2" aria-label="Foto 3"></button>
+            <button class="dot" data-i="3" aria-label="Foto 4"></button>
+            <button class="dot" data-i="4" aria-label="Foto 5"></button>
+        </div>
+    </div>
+
+    <!-- Archivo JavaScript de la pantalla de acceso -->
+    <script src="{% static 'js/login.js' %}"></script>
+</body>
+
+</html>

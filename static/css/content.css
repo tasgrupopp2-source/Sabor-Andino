@@ -1,0 +1,149 @@
+/* content.css */
+
+.content {
+  max-width:1600px;
+  margin:auto;
+  padding:27px 32px 35px}
+
+.pagehead {
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-end;
+  gap:16px;
+  margin-bottom:20px}
+
+.eyebrow {
+  font-size:11px;
+  text-transform:uppercase;
+  letter-spacing:.16em;
+  color:#b45b25;
+  font-weight:750;
+  margin:0 0 6px}
+
+.pagehead h1 {
+  font-family:Georgia,serif;
+  font-size:30px;
+  letter-spacing:-1.2px;
+  line-height:1.13;
+  margin:0 0 7px}
+
+.pagehead p {
+  margin:0;
+  color:var(--muted)}
+
+.head-actions {
+  display:flex;
+  gap:9px}
+
+.grid2 {
+  display:grid;
+  grid-template-columns:1.6fr 1fr;
+  gap:16px;
+  margin-bottom:21px}
+
+.content {
+  padding:22px}
+
+.grid2 {
+  grid-template-columns:1fr 1fr}
+
+@media(max-width:650px) {
+  .content {
+  padding:18px 14px}
+
+.pagehead {
+  align-items:flex-start;
+  flex-direction:column}
+
+.pagehead h1 {
+  font-size:26px}
+
+.head-actions {
+  width:100%}
+
+.head-actions .btn {
+  flex:1;
+  padding:10px 7px}
+
+.grid2 {
+  grid-template-columns:1fr}
+
+.content {
+  max-width:1660px;
+  padding:29px 30px 28px}
+
+.pagehead {
+  margin-bottom:20px;
+  align-items:center}
+
+.eyebrow {
+  font-size:10px;
+  color:#a07550;
+  letter-spacing:.13em}
+
+.pagehead h1 {
+  font-size:31px;
+  font-weight:720;
+  letter-spacing:-1.3px}
+
+.pagehead p {
+  font-size:13px}
+
+.section-label {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin:0 0 12px}
+
+.section-label h2 {
+  font-size:15px;
+  margin:0;
+  font-weight:720;
+  letter-spacing:-.2px}
+
+.section-label small {
+  color:var(--muted);
+  font-size:11px}
+
+.grid2 {
+  grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);
+  gap:17px;
+  margin-bottom:18px}
+
+.bottom-grid {
+  display:grid;
+  grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);
+  gap:17px}
+
+.bottom-grid .card {
+  min-width:0}
+
+.content {
+  padding:24px 22px}
+
+.content {
+  padding:22px}
+
+.grid2,.bottom-grid {
+  grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+}
+
+@media(max-width:650px) {
+  .content {
+  padding:18px 13px}
+
+.pagehead {
+  align-items:flex-start}
+
+.pagehead h1 {
+  font-size:26px}
+
+.head-actions {
+  width:100%}
+
+.grid2,.bottom-grid {
+  grid-template-columns:1fr}
+
+.section-label small {
+  font-size:10px}
+}

@@ -1,0 +1,139 @@
+.intro-brand {
+  position: absolute;
+  top: 45.5%;
+  left: 3%;
+  width: 51%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+  color: #10364b;
+}
+
+.logo-stage {
+  position: relative;
+  width: min(28vw, 43vh, 440px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  margin-bottom: clamp(15px, 2.8vh, 30px);
+  isolation: isolate;
+  flex: none;
+}
+
+.logo-stage::before,
+.logo-stage::after {
+  content: "";
+  position: absolute;
+  inset: -9px;
+  border: 1px solid #bf7d3255;
+  border-radius: 50%;
+  animation: ringIn 1.4s .3s both cubic-bezier(.18, .7, .2, 1);
+}
+
+.logo-stage::after {
+  inset: -19px;
+  border-color: #bf7d322c;
+  animation-delay: .5s;
+}
+
+.logo-stage img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 50%;
+  filter: drop-shadow(0 13px 21px #70411624);
+  image-rendering: auto;
+  animation: logoIn 1.3s .12s cubic-bezier(.18, .8, .25, 1) both;
+}
+
+.intro-kicker {
+  font-size: clamp(9px, .85vw, 12px);
+  font-weight: 700;
+  letter-spacing: .25em;
+  text-transform: uppercase;
+  color: #90531e;
+  margin: 0 0 9px;
+  animation: copyIn .7s .6s both;
+}
+
+.intro-brand h1 {
+  font: normal clamp(36px, 4.4vw, 76px)/1 Georgia, serif;
+  letter-spacing: -.055em;
+  margin: 0;
+  text-wrap: balance;
+  animation: copyIn .85s .78s both;
+}
+
+.intro-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: clamp(8px, 1.5vh, 17px) 0;
+  color: #ba7929;
+  animation: dividerIn .8s 1s both;
+}
+
+.intro-divider::before,
+.intro-divider::after {
+  content: "";
+  width: clamp(32px, 5vw, 78px);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #bb7b31);
+}
+
+.intro-divider::after { transform: rotate(180deg); }
+.intro-divider svg { width: 23px; height: 23px; display: block; }
+
+.intro-sub {
+  font-size: clamp(14px, 1.45vw, 22px);
+  line-height: 1.45;
+  max-width: 400px;
+  margin: 0 14px;
+  color: #35515a;
+  text-wrap: balance;
+  animation: copyIn .85s 1.12s both;
+}
+
+.intro-waves {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 100%;
+  height: clamp(95px, 16vh, 170px);
+  pointer-events: none;
+  animation: waveIn 1.25s .2s both cubic-bezier(.17, .8, .24, 1);
+}
+
+.splash.exit .intro-brand {
+  transition: transform .7s ease, opacity .48s ease;
+  transform: translateY(-53%);
+  opacity: 0;
+}
+
+@keyframes logoIn {
+  0%   { opacity: 0; transform: scale(.82) translateY(12px); }
+  60%  { opacity: 1; transform: scale(1.022) translateY(0); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes ringIn {
+  from { opacity: 0; transform: scale(.75); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes copyIn {
+  from { opacity: 0; translate: 0 13px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@keyframes dividerIn {
+  from { opacity: 0; transform: scaleX(.4); }
+  to { opacity: 1; transform: scaleX(1); }
+}
+
+@keyframes waveIn {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}

@@ -1,0 +1,51 @@
+{% extends 'andino/base.html' %}
+{% block title %}Nuevo pedido | Sabores Andinos{% endblock %}
+{% block panel %}pedidos{% endblock %}
+{% block shell %}
+{% include 'andino/shell_start.html' with panel='pedidos' title='Nuevo pedido' eyebrow='VENTAS' subtitle='Creá un pedido seleccionando cliente y productos.' hide_hero_button=1 %}
+<section class="panel form-page-panel order-form-shell">
+  <form method="post" class="entity-form order-master-form">
+    {% csrf_token %}
+    {% if form.non_field_errors %}<div class="form-alert">{{ form.non_field_errors }}</div>{% endif %}
+    <div class="entity-grid two-col top-fields">
+      {% for hidden in form.hidden_fields %}{{ hidden }}{% endfor %}
+      {% for field in form.visible_fields %}
+      <div class="field-wrap {% if field.name == 'observaciones' %}span-2{% endif %}">
+        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+        {{ field }}
+        {% if field.errors %}<div class="field-errors">{{ field.errors }}</div>{% endif %}
+      </div>
+      {% endfor %}
+    </div>
+
+    <section class="subsection-block">
+      <div class="subsection-head"><h3>Productos del pedido</h3><p>Agregá al menos un producto y la cantidad solicitada.</p></div>
+      {{ formset.management_form }}
+      {% if formset.non_form_errors %}<div class="form-alert">{{ formset.non_form_errors }}</div>{% endif %}
+      <div class="line-items-grid order-items-grid">
+        {% for f in formset %}
+        <div class="line-item-card">
+          <div class="line-item-title">Producto {{ forloop.counter }}</div>
+          {% for hidden in f.hidden_fields %}{{ hidden }}{% endfor %}
+          <div class="entity-grid two-col compact-grid">
+            {% for field in f.visible_fields %}
+            <div class="field-wrap {% if field.name == 'DELETE' %}checkbox-wrap{% endif %}">
+              <label for="{{ field.id_for_label }}">{% if field.name == 'DELETE' %}Eliminar línea{% else %}{{ field.label }}{% endif %}</label>
+              {{ field }}
+              {% if field.errors %}<div class="field-errors">{{ field.errors }}</div>{% endif %}
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </section>
+
+    <div class="form-actions-bar">
+      <a class="btn ghost" href="{% url 'pedidos:lista' %}">Cancelar</a>
+      <button class="btn primary" type="submit">Crear pedido</button>
+    </div>
+  </form>
+</section>
+{% include 'andino/shell_end.html' %}
+{% endblock %}

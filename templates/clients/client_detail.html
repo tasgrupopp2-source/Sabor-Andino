@@ -1,0 +1,134 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+    {{ object.razon_social|default:object }}
+{% endblock %}
+
+<!-- Hoja de estilos del detalle -->
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/detail_view.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="detail-view">
+
+    <!-- Enlace para regresar al listado de clientes -->
+    <a class="back-link" href="{% url 'clients:list' %}">
+        ← Volver a clientes
+    </a>
+
+    <!-- Encabezado y acción de edición -->
+    <div class="detail-head">
+        <div>
+            <p class="eyebrow">Detalle de cliente</p>
+            <h1>{{ object.razon_social|default:object }}</h1>
+        </div>
+
+        <a class="btn-primary" href="{% url 'clients:update' object.pk %}">
+            Editar Cliente
+        </a>
+    </div>
+
+    <!-- Información general del cliente -->
+    <div class="detail-card">
+
+        <dl class="detail-grid">
+
+            <div class="detail-item">
+                <dt>Razón Social</dt>
+                <dd>{{ object.razon_social|default:object }}</dd>
+            </div>
+
+            <div class="detail-item">
+                <dt>CUIT</dt>
+                <dd>{{ object.cuit|default:object.documento }}</dd>
+            </div>
+
+            <div class="detail-item">
+                <dt>Dirección</dt>
+                <dd>{{ object.direccion|default:'—' }}</dd>
+            </div>
+
+            <div class="detail-item">
+                <dt>Teléfono</dt>
+                <dd>{{ object.telefono|default:'—' }}</dd>
+            </div>
+
+            <div class="detail-item">
+                <dt>Email</dt>
+                <dd>{{ object.email|default:'—' }}</dd>
+            </div>
+
+            <div class="detail-item">
+                <dt>Zona</dt>
+                <dd>{{ object.zona|default:'—' }}</dd>
+            </div>
+
+            <div class="detail-item">
+                <dt>Viajante</dt>
+                <dd>{{ object.viajante|default:'—' }}</dd>
+            </div>
+
+            <div class="detail-item">
+                <dt>Alta</dt>
+                <dd>{{ object.creado|date:'d/m/Y' }}</dd>
+            </div>
+
+        </dl>
+
+        <!-- Historial de los últimos pedidos del cliente -->
+        <h2>Últimos pedidos</h2>
+
+        <div class="table-wrap">
+            <table class="detail-table">
+
+                <!-- Encabezados de la tabla -->
+                <thead>
+                    <tr>
+                        <th>Número</th>
+                        <th>Fecha</th>
+                        <th>Estado</th>
+                        <th>Total</th>
+                    </tr>
+                </thead>
+
+                <!-- Pedidos asociados al cliente -->
+                <tbody>
+
+                    {% for pedido in object.pedidos.all|slice:':10' %}
+                        <tr>
+
+                            <td>
+                                <a href="{% url 'orders:detail' pedido.pk %}">
+                                    #{{ pedido.pk }}
+                                </a>
+                            </td>
+
+                            <td>{{ pedido.creado|date:'d/m/Y' }}</td>
+
+                            <td>{{ pedido.get_estado_display }}</td>
+
+                            <td>$ {{ pedido.total }}</td>
+
+                        </tr>
+
+                    {% empty %}
+                        <!-- Mensaje cuando el cliente no tiene pedidos -->
+                        <tr>
+                            <td colspan="4">
+                                Este cliente aún no tiene pedidos.
+                            </td>
+                        </tr>
+                    {% endfor %}
+
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

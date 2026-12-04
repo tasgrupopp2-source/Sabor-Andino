@@ -1,0 +1,42 @@
+/* forms.css */
+
+.select {
+  background:#fff;
+  color:var(--ink);
+  padding:7px 10px;
+  border:1px solid var(--line);
+  border-radius:7px;
+  font-size:12px}
+
+.text-btn {
+  color:var(--orange);
+  background:none;
+  font-weight:650;
+  display:flex;
+  align-items:center;
+  gap:6px;
+  font-size:12px;
+  padding:7px 0}
+
+.text-btn:hover {
+  text-decoration:underline}
+
+.search {
+  border:1px solid var(--line);
+  border-radius:8px;
+  background:white;
+  padding:9px 12px;
+  min-width:0;
+  width:min(280px,100%);
+  color:var(--ink)}
+
+.error {
+  color:var(--red);
+  font-size:12px}
+
+.select {
+  border-radius:8px;
+  padding:8px 10px}
+
+.text-btn {
+  color:#b84712}

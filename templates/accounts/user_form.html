@@ -1,0 +1,28 @@
+{% extends 'base.html' %}{% load static %}
+{% block title %}{% if object %}Editar{% else %}Nuevo{% endif %} usuario{% endblock %}
+
+{% block content %}
+<div class="content">
+<div class="heading">
+<div class="eyebrow">GESTIÓN</div>
+<h1>{% if object %}Editar{% else %}Nuevo{% endif %} usuario</h1>
+<p>Completá los datos y guardá los cambios.</p>
+</div>
+<form method="post" class="ref-panel ref-form-panel">{% csrf_token %}
+{{ form.non_field_errors }}
+<div class="ref-form-grid">
+{% for field in form %}
+<div class="field">
+<label>{{ field.label }}</label>
+{{ field }}
+{{ field.errors }}
+</div>
+{% endfor %}
+</div>
+<div class="ref-form-actions">
+<a class="btn-ref quiet" href="{% url 'cuentas:user_list' %}">Cancelar</a>
+<button class="btn-ref primary" type="submit">Guardar</button>
+</div>
+</form>
+</div>
+{% endblock %}

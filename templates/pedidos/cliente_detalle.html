@@ -1,0 +1,78 @@
+
+{% extends 'andino/base.html' %}
+
+{% block title %}{{ object }} | Sabores Andinos{% endblock %}
+{% block panel %}clientes{% endblock %}
+
+{% block shell %}
+{% include 'andino/shell_start.html' with panel='clientes' title='Detalle de cliente' eyebrow='COMERCIAL' subtitle='Consulta la ficha comercial del cliente.' hide_hero_button=1 %}
+
+<section class="detail-page-shell">
+    <!-- Volver al listado de clientes -->
+    <div class="detail-top-link">
+        <a href="{% url 'pedidos:clientes' %}"><svg aria-hidden="true"><use href="#i-chevron-left"/></svg>Volver a clientes</a>
+    </div>
+
+    <section class="panel detail-card-shell">
+        <!-- Información principal y acciones -->
+        <div class="detail-headline">
+            <div>
+                <div class="detail-kicker">Cliente · {{ object.documento }}</div>
+                <h2>{{ object }}</h2>
+                <p>{% if object.viajante %}Asignado a {{ object.viajante }}.{% else %}Sin viajante asignado.{% endif %}</p>
+            </div>
+            <div class="detail-head-actions">
+                <a class="btn primary" href="{% url 'pedidos:cliente_editar' object.pk %}"><svg aria-hidden="true"><use href="#i-edit"/></svg>Editar cliente</a>
+                <a class="btn ghost" href="{% url 'pedidos:crear' %}"><svg aria-hidden="true"><use href="#i-plus"/></svg>Nuevo pedido</a>
+            </div>
+        </div>
+
+        <!-- Resumen de datos del cliente -->
+        <div class="summary-cards four">
+            <div class="summary-box"><span>Teléfono</span><strong>{{ object.telefono|default:'—' }}</strong></div>
+            <div class="summary-box"><span>Correo</span><strong>{{ object.email|default:'—' }}</strong></div>
+            <div class="summary-box"><span>Estado</span><strong>{% if object.activo %}Activo{% else %}Inactivo{% endif %}</strong></div>
+            <div class="summary-box"><span>Pedidos</span><strong>{{ ultimos_pedidos|length }}</strong></div>
+        </div>
+
+        <div class="meta-grid two">
+            <!-- Datos personales y comerciales -->
+            <div class="meta-panel">
+                <h3>Datos del cliente</h3>
+                <dl>
+                    <div><dt>Documento</dt><dd>{{ object.documento }}</dd></div>
+                    <div><dt>Dirección</dt><dd>{{ object.direccion|default:'No registrada' }}</dd></div>
+                    <div><dt>Viajante</dt><dd>{{ object.viajante|default:'—' }}</dd></div>
+                </dl>
+            </div>
+
+            <!-- Historial de pedidos recientes -->
+            <div class="meta-panel">
+                <h3>Pedidos recientes</h3>
+                <div class="mini-table-wrap">
+                    <table>
+                        <thead><tr><th>N.°</th><th>Fecha</th><th>Estado</th></tr></thead>
+                        <tbody>
+                            {% for p in ultimos_pedidos %}
+                            <tr>
+                                <td><a href="{{ p.get_absolute_url }}">#{{ p.pk }}</a></td>
+                                <td>{{ p.creado|date:'d/m/Y H:i' }}</td>
+                                <td>
+                                    <span class="status {% if p.estado == 'pendiente' %}orange{% elif p.estado == 'preparado' %}green{% elif p.estado == 'controlado' %}blue{% elif p.estado == 'facturado' %}purple{% elif p.estado == 'cancelado' %}gray{% endif %}">
+                                        {{ p.get_estado_display }}
+                                    </span>
+                                </td>
+                            </tr>
+                            {% empty %}
+                            <tr><td colspan="3" class="no-results">Este cliente todavía no tiene pedidos.</td></tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+</section>
+
+{% include 'andino/shell_end.html' %}
+{% endblock %}

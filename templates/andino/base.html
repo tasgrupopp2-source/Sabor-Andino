@@ -1,0 +1,33 @@
+
+{% load static %}
+<!doctype html>
+<html lang="es">
+
+<head>
+    <!-- Configuración general del documento -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Título dinámico de cada página -->
+    <title>{% block title %}Sabores Andinos{% endblock %}</title>
+
+    <!-- Icono y estilos principales del sistema -->
+    <link rel="icon" type="image/png" href="{% static 'logo.png' %}">
+    <link rel="stylesheet" href="{% static 'andino/css/panel.css' %}">
+</head>
+
+<!-- Clase dinámica para identificar la página actual -->
+<body class="page-{% block panel %}{% endblock %}">
+
+    <!-- Iconos reutilizables del sistema -->
+    {% include 'andino/icons.html' %}
+
+    <!-- Contenido principal de cada página -->
+    {% block shell %}
+    {% endblock %}
+
+    <!-- Funcionalidades JavaScript compartidas -->
+    <script src="{% static 'andino/js/panel.js' %}"></script>
+
+</body>
+</html>

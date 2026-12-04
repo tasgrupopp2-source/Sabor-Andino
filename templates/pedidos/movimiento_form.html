@@ -1,0 +1,41 @@
+
+{% extends 'andino/base.html' %}
+
+{% block title %}Movimiento de Stock | Sabores Andinos{% endblock %}
+{% block panel %}stock{% endblock %}
+
+{% block shell %}
+{% include 'andino/shell_start.html' with panel='stock' title='Registrar Movimiento' eyebrow='INVENTARIO' subtitle='Completá los datos del movimiento de stock.' hide_hero_button=1 %}
+
+<section class="panel form-page-panel entity-form-shell">
+    <form method="post" class="entity-form">
+        {% csrf_token %}
+
+        <!-- Errores generales del formulario -->
+        {% if form.non_field_errors %}
+        <div class="form-alert">{{ form.non_field_errors }}</div>
+        {% endif %}
+
+        {% for hidden in form.hidden_fields %}{{ hidden }}{% endfor %}
+
+        <!-- Campos del movimiento de stock -->
+        <div class="entity-grid two-col">
+            {% for field in form.visible_fields %}
+            <div class="field-wrap {% if field.name == 'motivo' %}span-2{% endif %}">
+                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+                {% if field.errors %}<div class="field-errors">{{ field.errors }}</div>{% endif %}
+            </div>
+            {% endfor %}
+        </div>
+
+        <!-- Acciones del formulario -->
+        <div class="form-actions-bar">
+            <a class="btn ghost" href="{% url 'pedidos:movimientos' %}">Cancelar</a>
+            <button class="btn primary" type="submit">Guardar</button>
+        </div>
+    </form>
+</section>
+
+{% include 'andino/shell_end.html' %}
+{% endblock %}

@@ -1,0 +1,362 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Iniciar sesión — Sabores Andinos</title>
+
+    <!-- Hojas de estilo del inicio de sesión -->
+    <link rel="stylesheet" href="{% static 'css/login_stage.css' %}">
+    <link rel="stylesheet" href="{% static 'css/login_backdrop.css' %}">
+    <link rel="stylesheet" href="{% static 'css/login_card.css' %}">
+    <link rel="stylesheet" href="{% static 'css/login_inputs.css' %}">
+    <link rel="stylesheet" href="{% static 'css/login_responsive.css' %}">
+</head>
+
+<body>
+
+    <!-- Contenedor principal de la pantalla -->
+    <div class="stage">
+
+        <div class="frame"></div>
+        <div class="shade"></div>
+
+        <!-- Fondo con imágenes rotativas -->
+        <div class="backdrop">
+
+            <div
+                class="scene active"
+                style="background-image: url(&quot;{% static 'img/login_bg_0.webp' %}&quot;);">
+            </div>
+
+            <div
+                class="scene"
+                style="background-image: url(&quot;{% static 'img/login_bg_1.webp' %}&quot;);">
+            </div>
+
+            <div
+                class="scene"
+                style="background-image: url(&quot;{% static 'img/login_bg_2.webp' %}&quot;);">
+            </div>
+
+            <div
+                class="scene"
+                style="background-image: url(&quot;{% static 'img/login_bg_3.webp' %}&quot;);">
+            </div>
+
+            <div
+                class="scene"
+                style="background-image: url(&quot;{% static 'img/login_bg_4.webp' %}&quot;);">
+            </div>
+
+        </div>
+
+        <!-- Presentación institucional -->
+        <div class="side">
+            <small>Desde 1998</small>
+
+            <h2>Sabores que conectan la tierra con tu mesa</h2>
+
+            <p>
+                Especias andinas seleccionadas con dedicación artesanal.
+            </p>
+        </div>
+
+        <!-- Contenido principal del inicio de sesión -->
+        <div class="login-content">
+
+            <!-- Identidad visual de la empresa -->
+            <div class="brand">
+
+                <img
+                    class="logo"
+                    src="{% static 'img/login_bg_5.png' %}"
+                    alt="Sabores Andinos"
+                    width="280"
+                    height="280"
+                >
+
+                <h1 class="brand-name">Sabores Andinos</h1>
+
+                <small>Sistema de Gestión</small>
+            </div>
+
+            <!-- Separador decorativo -->
+            <div class="ornament">
+                <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                >
+                    <path d="M12 3l1.5 4.5H18l-3.7 2.7 1.4 4.3L12 12l-3.7 2.5 1.4-4.3L6 7.5h4.5z"/>
+                </svg>
+            </div>
+
+            <!-- Título e indicaciones del formulario -->
+            <div class="heading">
+                <h1>Iniciar sesión</h1>
+                <p>Ingresá con tu nombre de usuario y contraseña.</p>
+            </div>
+
+            <!-- Mensajes de error de autenticación -->
+            {% if form.errors %}
+                <div class="alert">
+
+                    <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                    >
+                        <circle cx="12" cy="12" r="10"/>
+                        <line x1="12" y1="8" x2="12" y2="12"/>
+                        <line x1="12" y1="16" x2="12.01" y2="16"/>
+                    </svg>
+
+                    <div>
+                        <strong>Error de acceso</strong>
+
+                        {% for error in form.non_field_errors %}
+                            <p>{{ error }}</p>
+                        {% endfor %}
+                    </div>
+
+                </div>
+            {% endif %}
+
+            <!-- Formulario de autenticación -->
+            <form method="post" id="access">
+
+                {% csrf_token %}
+
+                <!-- Campo de nombre de usuario -->
+                <div class="field">
+
+                    <label for="id_username">Usuario</label>
+
+                    <div class="inputbox">
+
+                        <svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                        >
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                            <circle cx="12" cy="7" r="4"/>
+                        </svg>
+
+                        <input
+                            type="text"
+                            name="username"
+                            id="id_username"
+                            placeholder="tu.usuario"
+                            autocomplete="username"
+                            required
+                            autofocus
+                            value="{{ form.username.value|default:'' }}"
+                        >
+
+                    </div>
+
+                    <!-- Errores del usuario -->
+                    {% if form.username.errors %}
+                        <div class="err">
+                            {{ form.username.errors.0 }}
+                        </div>
+                    {% endif %}
+
+                </div>
+
+                <!-- Campo de contraseña -->
+                <div class="field">
+
+                    <label for="pass">Contraseña</label>
+
+                    <div class="inputbox">
+
+                        <svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                        >
+                            <rect x="3" y="11" width="18" height="11" rx="2"/>
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                        </svg>
+
+                        <input
+                            type="password"
+                            name="password"
+                            id="pass"
+                            placeholder="Contraseña"
+                            autocomplete="current-password"
+                            required
+                        >
+
+                        <!-- Botón para mostrar u ocultar contraseña -->
+                        <button
+                            type="button"
+                            class="eye"
+                            id="toggle"
+                            aria-label="Mostrar contraseña"
+                        >
+
+                            <svg
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2"
+                            >
+                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                                <circle cx="12" cy="12" r="3"/>
+                                <line
+                                    id="eye-line"
+                                    x1="1"
+                                    y1="1"
+                                    x2="23"
+                                    y2="23"
+                                    visibility="hidden"
+                                />
+                            </svg>
+
+                        </button>
+
+                    </div>
+
+                    <!-- Errores de contraseña -->
+                    {% if form.password.errors %}
+                        <div class="err">
+                            {{ form.password.errors.0 }}
+                        </div>
+                    {% endif %}
+
+                </div>
+
+                <!-- Redirección posterior al inicio de sesión -->
+                <input type="hidden" name="next" value="{{ next }}">
+
+                <!-- Botón para enviar las credenciales -->
+                <button class="submit" type="submit">
+
+                    <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                    >
+                        <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>
+                        <polyline points="10 17 15 12 10 7"/>
+                        <line x1="15" y1="12" x2="3" y2="12"/>
+                    </svg>
+
+                    Ingresar al sistema
+                </button>
+
+            </form>
+
+            <!-- Acceso al registro de nuevos usuarios -->
+            <div class="foot">
+                ¿Es tu primera vez?
+                <span>·</span>
+
+                <a
+                    href="{% url 'cuentas:registro' %}"
+                    style="color:#f9c57f;text-decoration:underline"
+                >
+                    Solicitá acceso
+                </a>
+            </div>
+
+        </div>
+
+        <!-- Indicadores de navegación del fondo -->
+        <div class="controls">
+
+            <button class="dot active" aria-label="Imagen 1"></button>
+            <button class="dot" aria-label="Imagen 2"></button>
+            <button class="dot" aria-label="Imagen 3"></button>
+            <button class="dot" aria-label="Imagen 4"></button>
+            <button class="dot" aria-label="Imagen 5"></button>
+
+        </div>
+
+    </div>
+
+    <!-- JavaScript de animaciones y controles -->
+    <script>
+    (() => {
+
+        // Obtiene las imágenes, indicadores y controles
+        const scenes = [...document.querySelectorAll('.scene')];
+        const dots = [...document.querySelectorAll('.dot')];
+        const pass = document.getElementById('pass');
+        const toggle = document.getElementById('toggle');
+
+        // Detecta la preferencia de movimiento reducido
+        const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        let current = 0, timer;
+
+        // Cambia la imagen de fondo activa
+        function go(i) {
+            scenes[current].classList.remove('active');
+            dots[current].classList.remove('active');
+
+            current = i;
+
+            scenes[current].classList.add('active');
+            dots[current].classList.add('active');
+        }
+
+        // Avanza automáticamente entre las imágenes
+        function next() {
+            go((current + 1) % scenes.length);
+            timer = setTimeout(next, 5000);
+        }
+
+        // Permite seleccionar una imagen manualmente
+        dots.forEach((d, i) => d.addEventListener('click', () => {
+            clearTimeout(timer);
+
+            go(i);
+
+            timer = setTimeout(next, 5000);
+        }));
+
+        // Inicia la rotación automática
+        if (!reduce && scenes.length > 1) {
+            timer = setTimeout(next, 5000);
+        }
+
+        // Muestra u oculta la contraseña
+        toggle.addEventListener('click', () => {
+
+            const show = pass.type === 'password';
+
+            pass.type = show ? 'text' : 'password';
+
+            // Actualiza la descripción accesible del botón
+            toggle.setAttribute(
+                'aria-label',
+                show ? 'Ocultar contraseña' : 'Mostrar contraseña'
+            );
+
+            // Actualiza el icono del ojo
+            document.getElementById('eye-line').setAttribute(
+                'visibility',
+                show ? 'visible' : 'hidden'
+            );
+
+        });
+
+    })();
+    </script>
+
+</body>
+</html>
