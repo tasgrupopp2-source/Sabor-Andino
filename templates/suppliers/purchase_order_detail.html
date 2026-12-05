@@ -1,7 +1,7 @@
 
 {% extends 'andino/base.html' %}
 
-{% block title %}Orden #{{ object.pk }} | Sabores Andinos{% endblock %}
+{% block title %}Orden #{{ object.pk }} | Sabor Andino{% endblock %}
 {% block panel %}compras{% endblock %}
 
 {% block shell %}
@@ -23,10 +23,10 @@
             </div>
             <div class="detail-head-actions">
                 {% if object.estado == 'pendiente' %}
-                <form method="post" action="{% url 'suppliers:purchase_receive' object.pk %}">
+                {% if 'suppliers:purchase_receive'|puede:user %}<form method="post" action="{% url 'suppliers:purchase_receive' object.pk %}">
                     {% csrf_token %}
                     <button class="btn primary" type="submit"><svg aria-hidden="true"><use href="#i-check"/></svg>Registrar recepción</button>
-                </form>
+                </form>{% endif %}
                 {% endif %}
             </div>
         </div>

@@ -1,6 +1,6 @@
 
 {% extends 'andino/base.html' %}
-{% block title %}Categorías | Sabores Andinos{% endblock %}
+{% block title %}Categorías | Sabor Andino{% endblock %}
 {% block panel %}categorias{% endblock %}
 
 {% block shell %}
@@ -13,7 +13,7 @@
             <svg aria-hidden="true"><use href="#i-list"/></svg>
             Listado de categorías
         </h2>
-        <a class="text-link" href="{% url 'catalogo:categoria_crear' %}">＋ Nueva categoría</a>
+        {% if 'catalogo:categoria_crear'|puede:user %}<a class="text-link" href="{% url 'catalogo:categoria_crear' %}">＋ Nueva categoría</a>{% endif %}
     </div>
 
     <div class="table-scroll">
@@ -32,12 +32,12 @@
                     <td>{{ c.descripcion|default:'—' }}</td>
                     <td>
                         <div class="row-actions">
-                            <a class="icon-btn" href="{% url 'catalogo:categoria_editar' c.pk %}" title="Editar categoría">
+                            {% if 'catalogo:categoria_editar'|puede:user %}<a class="icon-btn" href="{% url 'catalogo:categoria_editar' c.pk %}" title="Editar categoría">
                                 <svg aria-hidden="true"><use href="#i-edit"/></svg>
-                            </a>
-                            <a class="icon-btn" href="{% url 'catalogo:categoria_eliminar' c.pk %}" title="Eliminar categoría">
+                            </a>{% endif %}
+                            {% if 'catalogo:categoria_eliminar'|puede:user %}<a class="icon-btn" href="{% url 'catalogo:categoria_eliminar' c.pk %}" title="Eliminar categoría">
                                 <svg aria-hidden="true"><use href="#i-trash"/></svg>
-                            </a>
+                            </a>{% endif %}
                         </div>
                     </td>
                 </tr>

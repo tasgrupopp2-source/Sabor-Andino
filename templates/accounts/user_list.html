@@ -1,40 +1,51 @@
-{% extends 'base.html' %}{% load static %}
-{% block title %}Usuarios{% endblock %}
-{% block extra_css %}
-<link rel="stylesheet" href="{% static 'css/list_view.css' %}">
-<link rel="stylesheet" href="{% static 'css/role_badges.css' %}">
-{% endblock %}
+{% extends 'andino/base.html' %}
+{% block title %}Usuarios | Sabor Andino{% endblock %}
+{% block panel %}usuarios{% endblock %}
+{% block shell %}
+{% include 'andino/shell_start.html' with panel='usuarios' title='Usuarios' eyebrow='ADMINISTRACIÓN' subtitle='Alta, edición y baja de las personas que usan el sistema.' %}
 
-{% block content %}
-<section class="list-view">
-<div class="list-head">
-<div>
-<p class="eyebrow">Administracion</p>
-<h1>Usuarios</h1>
-<p>Gestiona los usuarios del sistema.</p>
-</div>
-<a class="btn-primary" href="{% url 'cuentas:user_create' %}">+ Nuevo usuario</a>
-</div>
-<div class="table-card">
-<div class="table-wrap">
-<table class="list-table">
-<thead>
-<tr><th>Usuario</th><th>Correo</th><th>Rol</th><th>Estado</th><th>Acciones</th></tr>
-</thead>
-<tbody>
-{% for user in object_list %}
-<tr>
-<td><strong>{{ user.username }}</strong></td>
-<td>{{ user.email }}</td>
-<td><span class="role-badge">{{ user.get_role_display }}</span></td>
-<td><span class="pill {% if user.estado == 'activo' %}ok{% elif user.estado == 'pendiente' %}low{% else %}out{% endif %}">{{ user.get_estado_display }}</span></td>
-<td class="action-links"><a href="{% url 'cuentas:user_update' user.pk %}">Editar</a></td>
-</tr>
-{% endfor %}
-</tbody>
-</table>
-</div>
-</div>
-{% include 'componentes/paginacion.html' %}
+<form method="get" class="toolbar stacked-mobile">
+  <label class="search-box"><svg aria-hidden="true"><use href="#i-search"/></svg><input name="q" value="{{ request.GET.q }}" placeholder="Buscar por usuario, nombre o correo..." aria-label="Buscar usuarios"></label>
+  <button class="btn primary" type="submit">Buscar</button>
+  {% if user.is_superuser %}<a class="btn secondary" href="{% url 'cuentas:solicitudes' %}">Solicitudes de registro{% if pendientes %} ({{ pendientes }}){% endif %}</a>{% endif %}
+</form>
+
+<section class="panel list-panel">
+  <div class="list-heading"><h2><svg aria-hidden="true"><use href="#i-list"/></svg>Usuarios del sistema</h2></div>
+  <div class="table-scroll"><table>
+    <thead><tr><th>USUARIO</th><th>NOMBRE</th><th>CORREO</th><th>ROL</th><th>ESTADO</th><th class="actions-head">ACCIONES</th></tr></thead>
+    <tbody>
+    {% for u in object_list %}
+      <tr>
+        <td class="record-id">{{ u.username }}</td>
+        <td>{{ u.get_full_name|default:'—' }}</td>
+        <td>{{ u.email }}</td>
+        <td>{% if u.is_superuser %}Administrador{% else %}{{ u.get_role_display }}{% endif %}</td>
+        <td><span class="status {% if u.is_active %}green{% else %}gray{% endif %}">{% if u.is_active %}Activo{% else %}Dado de baja{% endif %}</span></td>
+        <td><div class="row-actions">
+          {% if not u.is_superuser or user.is_superuser %}
+          <a class="icon-btn" href="{% url 'cuentas:user_update' u.pk %}" title="Editar usuario"><svg aria-hidden="true"><use href="#i-edit"/></svg></a>
+          {% if u != user %}
+          <form method="post" action="{% url 'cuentas:user_toggle' u.pk %}" onsubmit="return confirm('{% if u.is_active %}¿Dar de baja a {{ u.username }}?{% else %}¿Volver a habilitar a {{ u.username }}?{% endif %}');">{% csrf_token %}
+            <button class="icon-btn" type="submit" title="{% if u.is_active %}Dar de baja{% else %}Habilitar{% endif %}"><svg aria-hidden="true"><use href="{% if u.is_active %}#i-trash{% else %}#i-check{% endif %}"/></svg></button>
+          </form>
+          {% endif %}
+          {% endif %}
+        </div></td>
+      </tr>
+    {% empty %}
+      <tr><td colspan="6" class="no-results">Sin usuarios para mostrar.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table></div>
+  {% include 'andino/pagination.html' %}
 </section>
+
+<style>
+  .page-usuarios .list-panel th:nth-child(1){width:14%} .page-usuarios .list-panel th:nth-child(2){width:20%}
+  .page-usuarios .list-panel th:nth-child(3){width:26%} .page-usuarios .list-panel th:nth-child(4){width:14%}
+  .page-usuarios .list-panel th:nth-child(5){width:13%} .page-usuarios .list-panel th:nth-child(6){width:13%}
+  .page-usuarios .row-actions form{display:inline}
+</style>
+{% include 'andino/shell_end.html' %}
 {% endblock %}

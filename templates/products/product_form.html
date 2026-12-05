@@ -11,7 +11,7 @@
 {% block content %}
 <section class="crud-view">
     <!-- Encabezado y navegación -->
-    <a class="back-link" href="{% url 'products:list' %}">← Volver a productos</a>
+    {% if 'products:list'|puede:user %}<a class="back-link" href="{% url 'products:list' %}">← Volver a productos</a>{% endif %}
     <div class="crud-head">
         <div>
             <p class="eyebrow">Catálogo</p>
@@ -71,7 +71,7 @@
 
         <!-- Acciones del formulario -->
         <div class="form-actions">
-            <a class="btn-outline" href="{% url 'products:list' %}">Cancelar</a>
+            {% if 'products:list'|puede:user %}<a class="btn-outline" href="{% url 'products:list' %}">Cancelar</a>{% endif %}
             <button class="btn-primary" type="submit">Guardar Producto</button>
         </div>
     </form>

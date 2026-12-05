@@ -1,7 +1,7 @@
 
 {% extends 'andino/base.html' %}
 
-{% block title %}{{ title|default:'Producto' }} | Sabores Andinos{% endblock %}
+{% block title %}{{ title|default:'Producto' }} | Sabor Andino{% endblock %}
 
 {% block panel %}productos{% endblock %}
 
@@ -67,9 +67,9 @@
         <!-- Acciones para cancelar o guardar los cambios -->
         <div class="form-actions-bar">
 
-            <a class="btn ghost" href="{% url 'catalogo:lista' %}">
+            {% if 'catalogo:lista'|puede:user %}<a class="btn ghost" href="{% url 'catalogo:lista' %}">
                 Cancelar
-            </a>
+            </a>{% endif %}
 
             <button class="btn primary" type="submit">
                 Guardar

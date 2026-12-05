@@ -23,9 +23,9 @@
             <p>Consulta y administra los clientes.</p>
         </div>
 
-        <a class="btn-primary" href="{% url 'clients:create' %}">
+        {% if 'clients:create'|puede:user %}<a class="btn-primary" href="{% url 'clients:create' %}">
             + Nuevo Cliente
-        </a>
+        </a>{% endif %}
     </div>
 
     <!-- Buscador y filtro por zona -->

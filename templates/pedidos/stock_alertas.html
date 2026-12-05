@@ -2,7 +2,7 @@
 {% extends 'andino/base.html' %}
 {% load static %}
 
-{% block title %}Alertas de Stock | Sabores Andinos{% endblock %}
+{% block title %}Alertas de Stock | Sabor Andino{% endblock %}
 {% block panel %}stock_alertas{% endblock %}
 
 {% block shell %}
@@ -36,9 +36,9 @@
                     <td><span class="status amber">Stock bajo</span></td>
                     <td>
                         <div class="row-actions">
-                            <a class="icon-btn" href="{% url 'catalogo:editar' p.pk %}" title="Editar producto">
+                            {% if 'catalogo:editar'|puede:user %}<a class="icon-btn" href="{% url 'catalogo:editar' p.pk %}" title="Editar producto">
                                 <svg aria-hidden="true"><use href="#i-edit"/></svg>
-                            </a>
+                            </a>{% endif %}
                         </div>
                     </td>
                 </tr>

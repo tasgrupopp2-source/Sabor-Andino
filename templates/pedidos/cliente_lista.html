@@ -1,7 +1,7 @@
 
 {% extends 'andino/base.html' %}
 
-{% block title %}Clientes | Sabores Andinos{% endblock %}
+{% block title %}Clientes | Sabor Andino{% endblock %}
 {% block panel %}clientes{% endblock %}
 
 {% block shell %}
@@ -104,8 +104,8 @@
                     <td><span class="status {% if not c.activo %}gray{% endif %}">{{ c.activo|yesno:'Activo,Inactivo' }}</span></td>
                     <td>
                         <div class="row-actions">
-                            <a class="icon-btn" href="{% url 'pedidos:cliente_detalle' c.pk %}" title="Ver cliente"><svg aria-hidden="true"><use href="#i-eye"/></svg></a>
-                            <a class="icon-btn" href="{% url 'pedidos:cliente_editar' c.pk %}" title="Editar cliente"><svg aria-hidden="true"><use href="#i-edit"/></svg></a>
+                            {% if 'pedidos:cliente_detalle'|puede:user %}<a class="icon-btn" href="{% url 'pedidos:cliente_detalle' c.pk %}" title="Ver cliente"><svg aria-hidden="true"><use href="#i-eye"/></svg></a>{% endif %}
+                            {% if 'pedidos:cliente_editar'|puede:user %}<a class="icon-btn" href="{% url 'pedidos:cliente_editar' c.pk %}" title="Editar cliente"><svg aria-hidden="true"><use href="#i-edit"/></svg></a>{% endif %}
                         </div>
                     </td>
                 </tr>

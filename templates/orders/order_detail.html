@@ -17,9 +17,9 @@
 <section class="order-view">
 
     <!-- Regresar al listado de pedidos -->
-    <a class="back-link" href="{% url 'orders:list' %}">
+    {% if 'orders:list'|puede:user %}<a class="back-link" href="{% url 'orders:list' %}">
         ← Volver a pedidos
-    </a>
+    </a>{% endif %}
 
     <!-- Encabezado del pedido -->
     <div class="detail-head">
@@ -177,7 +177,7 @@
                     <strong>{{ siguiente_estado_label }}</strong>.
                 </p>
 
-                <form
+                {% if 'orders:change_status'|puede:user %}<form
                     method="post"
                     action="{% url 'orders:change_status' object.pk %}"
                 >
@@ -195,7 +195,7 @@
                         Avanzar estado
                     </button>
 
-                </form>
+                </form>{% endif %}
 
             </div>
 

@@ -16,9 +16,9 @@
 <section class="crud-view">
 
     <!-- Enlace para regresar al listado -->
-    <a class="back-link" href="{% url 'clients:list' %}">
+    {% if 'clients:list'|puede:user %}<a class="back-link" href="{% url 'clients:list' %}">
         ← Volver a clientes
-    </a>
+    </a>{% endif %}
 
     <!-- Encabezado dinámico del formulario -->
     <div class="crud-head">
@@ -94,9 +94,9 @@
         <!-- Acciones para cancelar o guardar -->
         <div class="form-actions">
 
-            <a class="btn-outline" href="{% url 'clients:list' %}">
+            {% if 'clients:list'|puede:user %}<a class="btn-outline" href="{% url 'clients:list' %}">
                 Cancelar
-            </a>
+            </a>{% endif %}
 
             <button class="btn-primary" type="submit">
                 Guardar Cliente

@@ -1,7 +1,7 @@
 
 {% extends 'andino/base.html' %}
 
-{% block title %}Órdenes de compra | Sabores Andinos{% endblock %}
+{% block title %}Órdenes de compra | Sabor Andino{% endblock %}
 {% block panel %}compras{% endblock %}
 
 {% block shell %}
@@ -33,9 +33,9 @@
             <small>Recibidas</small>
         </div>
     </div>
-    <a class="btn primary purchase-new" href="{% url 'suppliers:purchase_create' %}">
+    {% if 'suppliers:purchase_create'|puede:user %}<a class="btn primary purchase-new" href="{% url 'suppliers:purchase_create' %}">
         <svg aria-hidden="true"><use href="#i-plus"/></svg> Nueva orden
-    </a>
+    </a>{% endif %}
 </section>
 
 <!-- Búsqueda y filtros -->
@@ -99,9 +99,9 @@
                     </td>
                     <td>
                         <div class="row-actions">
-                            <a class="icon-btn" href="{% url 'suppliers:purchase_detail' p.pk %}" aria-label="Ver orden" title="Ver orden">
+                            {% if 'suppliers:purchase_detail'|puede:user %}<a class="icon-btn" href="{% url 'suppliers:purchase_detail' p.pk %}" aria-label="Ver orden" title="Ver orden">
                                 <svg aria-hidden="true"><use href="#i-eye"/></svg>
-                            </a>
+                            </a>{% endif %}
                         </div>
                     </td>
                 </tr>

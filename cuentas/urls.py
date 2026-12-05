@@ -10,7 +10,8 @@ urlpatterns = [
     path("pendiente/", views.pendiente, name="pendiente"),
     path("solicitudes/", views.solicitudes, name="solicitudes"),
     path("solicitudes/<int:pk>/resolver/", views.resolver, name="resolver"),
-    path("users/", views.UserListView.as_view(), name="user_list"),
-    path("users/new/", views.UserCreateView.as_view(), name="user_create"),
-    path("users/<int:pk>/edit/", views.UserUpdateView.as_view(), name="user_update"),
+    path("usuarios/", views.UserListView.as_view(), name="user_list"),
+    path("usuarios/nuevo/", views.UserCreateView.as_view(), name="user_create"),
+    path("usuarios/<int:pk>/editar/", views.UserUpdateView.as_view(), name="user_update"),
+    path("usuarios/<int:pk>/baja/", views.user_toggle, name="user_toggle"),
 ]

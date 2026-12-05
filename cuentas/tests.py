@@ -213,3 +213,40 @@ class CuentasTests(TestCase):
         self.client.force_login(self.usuario)
         response = self.client.get(reverse("catalogo:crear"))
         self.assertEqual(response.status_code, 403)
+
+
+class UsuariosGestionTests(TestCase):
+    """Alta, edición y baja de usuarios (Gerencia y administrador)."""
+
+    def setUp(self):
+        self.admin = Usuario.objects.create_superuser("jefe", "jefe@test.invalid", "Temporal-segura-298!")
+        self.gerencia = Usuario.objects.create_user(
+            "gerente", "gerente@test.invalid", "Temporal-segura-298!",
+            role=Usuario.Role.GERENCIA, estado=Usuario.Estado.APROBADO, is_active=True,
+        )
+        self.viajante = Usuario.objects.create_user(
+            "viaj", "viaj@test.invalid", "Temporal-segura-298!",
+            role=Usuario.Role.VIAJANTE, estado=Usuario.Estado.APROBADO, is_active=True,
+        )
+
+    def test_admin_crea_usuario_de_gerencia(self):
+        self.client.force_login(self.admin)
+        self.client.post(reverse("cuentas:user_create"), {
+            "username": "nueva", "email": "nueva@test.invalid", "first_name": "Ana",
+            "last_name": "Sosa", "role": "gerencia",
+            "password1": "Clave-segura-2026!", "password2": "Clave-segura-2026!",
+        })
+        self.assertEqual(Usuario.objects.get(username="nueva").role, "gerencia")
+
+    def test_gerencia_da_de_baja_y_habilita(self):
+        self.client.force_login(self.gerencia)
+        self.client.post(reverse("cuentas:user_toggle", args=[self.viajante.pk]))
+        self.viajante.refresh_from_db()
+        self.assertFalse(self.viajante.is_active)
+        self.client.post(reverse("cuentas:user_toggle", args=[self.viajante.pk]))
+        self.viajante.refresh_from_db()
+        self.assertTrue(self.viajante.is_active)
+
+    def test_viajante_no_gestiona_usuarios(self):
+        self.client.force_login(self.viajante)
+        self.assertEqual(self.client.get(reverse("cuentas:user_list")).status_code, 403)

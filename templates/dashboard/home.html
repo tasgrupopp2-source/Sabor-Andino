@@ -206,9 +206,9 @@
                 Últimos pedidos
             </h2>
 
-            <a class="text-link" href="{% url 'pedidos:lista' %}">
+            {% if 'pedidos:lista'|puede:user %}<a class="text-link" href="{% url 'pedidos:lista' %}">
                 Ver todos
-            </a>
+            </a>{% endif %}
 
         </div>
 
@@ -280,9 +280,9 @@
                 Productos con alerta
             </h2>
 
-            <a class="text-link" href="{% url 'pedidos:stock_alertas' %}">
+            {% if 'pedidos:stock_alertas'|puede:user %}<a class="text-link" href="{% url 'pedidos:stock_alertas' %}">
                 Ver alertas
-            </a>
+            </a>{% endif %}
 
         </div>
 

@@ -16,7 +16,7 @@ class Cliente(models.Model):
     documento = models.CharField(
         "DNI / CUIT", max_length=20, unique=True, validators=[validar_cuit]
     )
-    telefono = models.CharField("teléfono", max_length=30, blank=True)
+    telefono = models.CharField("teléfono", max_length=30)
     email = models.EmailField("correo electrónico", blank=True)
     direccion = models.CharField("dirección", max_length=200, blank=True)
     viajante = models.ForeignKey(
@@ -107,6 +107,10 @@ class DetallePedido(models.Model):
             models.CheckConstraint(
                 condition=models.Q(cantidad__gte=1),
                 name="detalle_cantidad_positiva",
+            ),
+            # Clave compuesta del DER: un producto aparece una sola vez por pedido.
+            models.UniqueConstraint(
+                fields=["pedido", "producto"], name="detalle_producto_unico"
             ),
         ]
 

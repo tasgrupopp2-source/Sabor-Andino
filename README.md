@@ -1,152 +1,176 @@
-# Sabores Andinos — Sistema de Gestión
+# Sabor Andino — Sistema de Gestión de Pedidos y Control de Stock
 
-Sistema web de gestión de pedidos y control de stock para **Sabores Andinos S.R.L.**, empresa distribuidora de especias andinas. Desarrollado con Django 5.2 como proyecto de la materia Proyecto Profesional II.
+Sistema web para **Sabor Andino S.R.L.**, distribuidora de especias, hierbas y productos regionales de Salta. Lo desarrolló el Grupo 3 en la materia **Práctica Profesional II** de la Tecnicatura Superior en Análisis de Sistemas Informáticos (Instituto Superior del Milagro N.º 8207), ciclo lectivo 2026.
 
-## Funcionalidades
+## Integrantes
 
-### Catálogo (`catalogo/`)
-- CRUD completo de **productos** (código, nombre, categoría, precio, stock, stock mínimo, fecha de vencimiento)
-- CRUD de **categorías** (Especias y Condimentos, Hierbas Aromáticas, Frutos Secos, Cereales y Legumbres, Aceites y Vinagres)
-- Control de permisos por rol
+| Integrante | Rol Scrum |
+|---|---|
+| Aguirre, Pablo | Product Owner |
+| Flores, Leandro | Scrum Master |
+| Arias, Luján | Equipo de Desarrollo |
+| Bazán, Matías | Equipo de Desarrollo |
+| Castillo, Nahuel | Equipo de Desarrollo |
+| Olmos, Marlon | Equipo de Desarrollo |
+| Quipildor, Fanny | Equipo de Desarrollo |
+| Sardina, Gisela | Equipo de Desarrollo |
 
-### Pedidos (`pedidos/`)
-- CRUD de **clientes** (nombre, documento/CUIT, teléfono, email, dirección, viajante asignado)
-- Gestión de **pedidos** con 5 estados: `Pendiente → Preparado → Controlado → Facturado → Entregado`
-- Estado adicional: `Cancelado`
-- Historial de cambios de estado por pedido
-- Detalle de pedido con productos, cantidades y precios
+Docente: Lic. Adrián Aguirre.
+
+## Qué hace el sistema
+
+### Productos y categorías (`catalogo/`)
+- Alta, edición y consulta de productos: código, nombre, categoría, precio, stock, stock mínimo y fecha de vencimiento.
+- El catálogo muestra solo los productos activos. Los dados de baja se ven con el filtro "Inactivos".
+- La baja de un producto es lógica: queda inactivo y se conserva su historial.
+- Alta, edición y baja de categorías. No se puede borrar una categoría que tiene productos.
+
+### Clientes y pedidos (`pedidos/`)
+- Clientes con nombre, apellido, DNI o CUIT (con dígito verificador), teléfono, correo, dirección y viajante asignado.
+- El viajante ve y carga solo sus clientes y sus pedidos.
+- Al cargar un pedido se ve el stock de cada producto, el subtotal y el total antes de confirmar. No deja pedir más de lo que hay.
+- Un pedido se puede editar o cancelar mientras está Pendiente.
+- Estados del pedido: `Pendiente → Preparado → Controlado → Facturado → Entregado` (y `Cancelado`). Cada cambio queda en el historial.
+- Búsqueda por número de pedido o por cliente. Los pendientes se ordenan del más viejo al más nuevo y muestran sus productos.
 
 ### Stock (`pedidos/`)
-- **Alertas de stock bajo** (productos con stock ≤ stock mínimo)
-- **Movimientos de stock**: entrada, salida y ajuste con motivo y usuario responsable
+- Inventario con aviso de stock bajo y de productos próximos a vencer (30 días o menos).
+- Movimientos de stock (entrada, salida y ajuste) con motivo y usuario. El stock se descuenta solo cuando el pedido pasa a Preparado.
+- Historial de movimientos con filtro por tipo y por rango de fechas.
 
-### Proveedores (`suppliers/`)
-- CRUD de **proveedores** (nombre, CUIT, contacto)
-- **Órdenes de compra** con detalle de productos y cantidades
-- Recepción de mercadería
+### Usuarios y roles (`cuentas/`)
+- Roles: **Viajante**, **Administración**, **Depósito** y **Gerencia**, más el administrador del sistema.
+- Cada rol ve su propio menú y solo entra a sus pantallas. Los permisos están en `cuentas/permisos.py`.
+- Registro con aprobación del administrador, y alta, edición y baja de usuarios.
+- Bloqueo de ingreso después de varios intentos fallidos (django-axes).
 
-### Usuarios y Roles (`cuentas/`)
-- 4 roles: **Viajante**, **Administración**, **Depósito**, **Gerencia**
-- Registro con aprobación del administrador (estado: pendiente → aprobado/rechazado)
-- Login con protección contra fuerza bruta (django-axes)
-- Gestión de usuarios (crear, editar) solo para Gerencia
+| Rol | Qué puede hacer |
+|---|---|
+| Viajante | Consulta productos, carga sus clientes y sus pedidos y sigue su estado. |
+| Administración | Productos, categorías, clientes, pedidos y facturación. |
+| Depósito | Stock, movimientos, preparación, control y entrega de pedidos. |
+| Gerencia | Consulta el panel, los pedidos y el stock, y administra los usuarios. |
 
-### Dashboard (`inicio/`)
-- Panel con métricas: total productos, pedidos del mes, stock bajo, clientes activos
-- Últimas actualizaciones de productos
-- Alertas de stock bajo
-
-### Interfaz
-- Splash screen animado con paisaje andino
-- Login con slideshow de fondos
-- Dashboard SPA-like con sidebar de navegación
-- CSS modular (30+ archivos, máx 300 líneas cada uno)
-- Diseño responsive
-
-## Stack Tecnológico
+## Tecnologías
 
 | Componente | Tecnología |
-|-----------|------------|
+|---|---|
 | Backend | Django 5.2 / Python 3.12 |
-| Base de datos | PostgreSQL (producción) / SQLite (desarrollo local) |
+| Base de datos | PostgreSQL (servidor) / SQLite (computadora local) |
 | Servidor WSGI | Gunicorn |
 | Archivos estáticos | WhiteNoise |
-| Seguridad login | django-axes |
-| Testing | pytest-django, factory-boy |
-| Contenedores | Docker + Docker Compose |
+| Seguridad del ingreso | django-axes |
+| Pruebas | Django TestCase, pytest-django, factory-boy |
+| Contenedores | Docker y Docker Compose |
 
 ## Instalación
 
-### Desarrollo local (sin Docker)
+### En la computadora (sin Docker)
 
 ```bash
 # Clonar el repositorio
-git clone https://github.com/tasgrupopp2-source/Sistema-de-Gestion-S.A---Docker.git
-cd Sistema-de-Gestion-S.A---Docker
+git clone https://github.com/tasgrupopp2-source/Sabor-Andino.git
+cd Sabor-Andino
 
-# Crear entorno virtual
+# Crear y activar el entorno virtual
 python -m venv venv
-venv\Scripts\activate        # Windows
-# source venv/bin/activate   # Linux/Mac
+venv\Scripts\activate            # Windows (cmd o PowerShell)
+# source venv/Scripts/activate  # Windows con Git Bash
+# source venv/bin/activate      # Linux o Mac
 
 # Instalar dependencias
 pip install -r requirements.txt
 
-# Crear settings locales (SQLite, sin Docker)
-# Copiar config/settings_local.py.example a config/settings_local.py
-# o crear uno con:
-#   DATABASES = {"default": {"ENGINE": "django.db.backends.sqlite3", "NAME": BASE_DIR / "db.sqlite3"}}
+# Usar SQLite (sin PostgreSQL).
+# Elegí la línea según la terminal que uses:
+# Windows (cmd):
+set DJANGO_DB_ENGINE=django.db.backends.sqlite3
+# Windows (PowerShell):
+# $env:DJANGO_DB_ENGINE="django.db.backends.sqlite3"
+# Git Bash, Linux o Mac:
+# export DJANGO_DB_ENGINE=django.db.backends.sqlite3
 
-# Migrar base de datos
-set DJANGO_SETTINGS_MODULE=config.settings_local
+# Crear la base de datos
 python manage.py migrate
 
-# Crear superusuario
+# Crear el administrador del sistema
 python manage.py createsuperuser
 
-# Cargar datos demo
+# Cargar los datos de prueba
 python manage.py seed_data
 
-# Iniciar servidor
+# Iniciar el servidor
 python manage.py runserver
 ```
+
+Después entrá a http://127.0.0.1:8000
 
 ### Con Docker
 
 ```bash
-# Copiar y configurar variables de entorno
-cp .env.example .env
-python scripts/configurar.py   # Genera claves seguras
+# Crear el .env con claves seguras
+python scripts/configurar.py
 
-# Levantar servicios
+# Levantar los servicios
 docker compose up -d
 
-# Migrar y crear superusuario
+# Crear el administrador y cargar los datos de prueba
 docker compose exec web python manage.py migrate
 docker compose exec web python manage.py createsuperuser
 docker compose exec web python manage.py seed_data
 ```
 
-## Estructura del Proyecto
+## Pruebas automatizadas
+
+Con el entorno virtual activado y la variable `DJANGO_DB_ENGINE` del paso anterior:
+
+```bash
+python manage.py test
+```
+
+Son 61 pruebas sobre productos, pedidos, stock, clientes, usuarios y permisos por rol. Todas tienen que terminar en `OK`.
+
+## Usuarios de prueba
+
+Los crea `python manage.py seed_data`:
+
+| Usuario | Contraseña | Rol |
+|---|---|---|
+| *(el que creaste con createsuperuser)* | *(la que elegiste)* | Administrador del sistema |
+| viajante1 / viajante2 / viajante3 | viajante1pass / viajante2pass / viajante3pass | Viajante |
+| admin1 / admin2 | admin1pass / admin2pass | Administración |
+| deposito1 / deposito2 | deposito1pass / deposito2pass | Depósito |
+| gerencia1 | gerencia1pass | Gerencia |
+
+`viajante4` está dado de baja, para mostrar que un usuario inactivo no puede ingresar.
+
+Los datos de prueba incluyen 10 categorías, 19 productos (algunos bajo el mínimo y otros próximos a vencer), 12 clientes de Salta, 14 pedidos en todos los estados y 30 movimientos de stock.
+
+## Estructura del proyecto
 
 ```
-Sabores-Andinos-Sistema/
-├── config/              # Settings y URLs principales de Django
-├── catalogo/            # App: productos y categorías
-├── pedidos/             # App: clientes, pedidos, stock
-├── suppliers/           # App: proveedores y órdenes de compra
-├── cuentas/             # App: autenticación, roles, usuarios
-├── dashboard/           # App: panel de control
-├── inicio/              # App: splash, home, health check
-├── templates/           # Templates HTML (base, splash, login, etc.)
-├── static/              # CSS modular, JS, imágenes
-│   ├── css/             # 30+ módulos CSS
-│   ├── js/              # splash.js, login.js
-│   └── img/             # Logo, fondos login, paisaje
-├── docs/                # Documentación
-├── scripts/             # Scripts de configuración
+Sabor-Andino/
+├── config/       # Configuración y URLs principales
+├── catalogo/     # Productos y categorías
+├── pedidos/      # Clientes, pedidos, historial de estados y stock
+├── cuentas/      # Ingreso, registro, usuarios, roles y permisos
+├── inicio/       # Pantalla de inicio y panel principal
+├── dashboard/    # Redirige /dashboard/ al panel principal
+├── templates/    # Pantallas HTML
+├── static/       # Estilos, imágenes y JavaScript
+├── scripts/      # Script para crear el .env
 ├── Dockerfile
 ├── compose.yaml
 ├── requirements.txt
 └── manage.py
 ```
 
-## Usuarios Demo
+El módulo `suppliers/` (proveedores y órdenes de compra) quedó fuera del alcance del proyecto: no figura en el menú y no forma parte de las historias de usuario.
 
-Después de ejecutar `seed_data`:
+## Variables de entorno
 
-| Usuario | Contraseña | Rol |
-|---------|-----------|-----|
-| *(superusuario creado por vos)* | *(la que elegiste)* | Administrador |
-| viajante1 | viajante1pass | Viajante |
-| admin1 | admin1pass | Administración |
-| deposito1 | deposito1pass | Depósito |
-| gerencia1 | gerencia1pass | Gerencia |
-
-## Variables de Entorno
-
-Ver `.env.example` para la lista completa. Las variables sensibles (`DJANGO_SECRET_KEY`, `POSTGRES_PASSWORD`) **nunca** se suben al repositorio.
+Ver `.env.example`. Las claves (`DJANGO_SECRET_KEY` y `POSTGRES_PASSWORD`) **nunca** se suben al repositorio.
 
 ## Licencia
 
-Proyecto académico — Proyecto Profesional II.
+Proyecto académico — Práctica Profesional II, ISDEM N.º 8207, 2026.

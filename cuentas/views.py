@@ -3,6 +3,7 @@ from django.contrib.auth.decorators import login_required
 from django.contrib.auth.views import LoginView
 from django.core.exceptions import PermissionDenied
 from django.db import IntegrityError, transaction
+from django.db.models import Q
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_POST
 from django.contrib.auth.mixins import LoginRequiredMixin
@@ -23,31 +24,80 @@ class UserListView(UserAdminRoleMixin, ListView):
     template_name = "accounts/user_list.html"
     paginate_by = 15
 
+    def get_queryset(self):
+        qs = Usuario.objects.exclude(estado=Usuario.Estado.PENDIENTE).order_by(
+            "-is_active", "role", "last_name", "username"
+        )
+        q = self.request.GET.get("q", "").strip()[:100]
+        if q:
+            qs = qs.filter(
+                Q(username__icontains=q) | Q(first_name__icontains=q)
+                | Q(last_name__icontains=q) | Q(email__icontains=q)
+            )
+        return qs
 
-class UserCreateView(UserAdminRoleMixin, CreateView):
+    def get_context_data(self, **kwargs):
+        ctx = super().get_context_data(**kwargs)
+        ctx["pendientes"] = Usuario.objects.filter(estado=Usuario.Estado.PENDIENTE).count()
+        return ctx
+
+
+class UserFormMixin(UserAdminRoleMixin):
     model = Usuario
-    form_class = UserCreateForm
     template_name = "accounts/user_form.html"
     success_url = reverse_lazy("cuentas:user_list")
+
+    def get_form_kwargs(self):
+        # Pasa quién está editando: solo el administrador puede asignar Gerencia.
+        kwargs = super().get_form_kwargs()
+        kwargs["request_user"] = self.request.user
+        return kwargs
+
+
+class UserCreateView(UserFormMixin, CreateView):
+    form_class = UserCreateForm
 
     def form_valid(self, form):
         form.instance.estado = Usuario.Estado.APROBADO
         form.instance.is_active = True
         response = super().form_valid(form)
-        messages.success(self.request, "Usuario creado.")
+        messages.success(self.request, f"Usuario «{self.object.username}» creado.")
         return response
 
 
-class UserUpdateView(UserAdminRoleMixin, UpdateView):
-    model = Usuario
+class UserUpdateView(UserFormMixin, UpdateView):
     form_class = UserUpdateForm
-    template_name = "accounts/user_form.html"
-    success_url = reverse_lazy("cuentas:user_list")
+
+    def get_queryset(self):
+        qs = super().get_queryset()
+        # Gerencia no puede modificar a un administrador del sistema.
+        if not self.request.user.is_superuser:
+            qs = qs.filter(is_superuser=False)
+        return qs
 
     def form_valid(self, form):
         response = super().form_valid(form)
-        messages.success(self.request, "Usuario actualizado.")
+        messages.success(self.request, f"Usuario «{self.object.username}» actualizado.")
         return response
+
+
+@login_required
+@require_POST
+def user_toggle(request, pk):
+    """Da de baja (o vuelve a habilitar) a un usuario sin borrarlo."""
+    if not (request.user.is_superuser or request.user.role == Usuario.Role.GERENCIA):
+        raise PermissionDenied
+    usuario = get_object_or_404(Usuario, pk=pk, estado=Usuario.Estado.APROBADO)
+    if usuario == request.user or (usuario.is_superuser and not request.user.is_superuser):
+        messages.error(request, "No podés dar de baja a ese usuario.")
+        return redirect("cuentas:user_list")
+    usuario.is_active = not usuario.is_active
+    usuario.save(update_fields=["is_active"])
+    messages.success(
+        request,
+        f"Usuario «{usuario.username}» {'habilitado' if usuario.is_active else 'dado de baja'}.",
+    )
+    return redirect("cuentas:user_list")
 
 
 class AccesoView(LoginView):
@@ -101,9 +151,10 @@ def resolver(request, pk):
     accion = request.POST.get("accion")
     if accion not in ("aprobar", "rechazar"):
         raise PermissionDenied
-    changed = resolver_solicitud(
-        usuario_id=pk, aprobar=accion == "aprobar", administrador=request.user
-    )
+    with transaction.atomic():
+        changed = resolver_solicitud(
+            usuario_id=pk, aprobar=accion == "aprobar", administrador=request.user
+        )
     messages.success(
         request,
         "Solicitud resuelta." if changed else "La solicitud ya había sido resuelta.",

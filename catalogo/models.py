@@ -3,8 +3,13 @@ from django.conf import settings
 from django.db import models
 from django.db.models.functions import Lower
 from django.urls import reverse
+from django.utils import timezone
 
 from .validators import validar_precio_positivo, validar_stock_minimo
+
+
+# Días antes del vencimiento en que se avisa "próximo a vencer".
+DIAS_AVISO_VENCIMIENTO = 30
 
 
 class Categoria(models.Model):
@@ -70,6 +75,25 @@ class Producto(models.Model):
         if self.stock <= self.stock_minimo:
             return "low"
         return "ok"
+
+    # HU-06: días que faltan para el vencimiento (None si no tiene fecha).
+    @property
+    def dias_para_vencer(self):
+        if not self.fecha_vencimiento:
+            return None
+        return (self.fecha_vencimiento - timezone.localdate()).days
+
+    # HU-06: "vencido", "proximo" (30 días o menos) o "" si está bien.
+    @property
+    def estado_vencimiento(self):
+        dias = self.dias_para_vencer
+        if dias is None:
+            return ""
+        if dias < 0:
+            return "vencido"
+        if dias <= DIAS_AVISO_VENCIMIENTO:
+            return "proximo"
+        return ""
 
     # Genera la URL del detalle del producto.
     def get_absolute_url(self):

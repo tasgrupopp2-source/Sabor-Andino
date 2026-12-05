@@ -18,7 +18,7 @@
             <h1>Productos</h1>
             <p>Administra el catálogo y el inventario.</p>
         </div>
-        <a class="btn-primary" href="{% url 'products:create' %}">+ Nuevo Producto</a>
+        {% if 'products:create'|puede:user %}<a class="btn-primary" href="{% url 'products:create' %}">+ Nuevo Producto</a>{% endif %}
     </div>
 
     <!-- Búsqueda y filtro por categoría -->

@@ -1,7 +1,12 @@
 
 import logging
 
+from django.core.exceptions import PermissionDenied
+from django.shortcuts import redirect
+from django.views.defaults import permission_denied
 from django.utils import timezone
+
+from .permisos import INICIO_POR_ROL, PERMISOS, puede
 
 
 logger = logging.getLogger(__name__)
@@ -44,3 +49,30 @@ class ActivityMiddleware:
             )
 
         return response
+
+
+class PermisosPorRolMiddleware:
+    """Controla que cada rol entre solo a las pantallas que le corresponden."""
+
+    PANEL = ("inicio:home", "inicio:dashboard")
+
+    def __init__(self, get_response):
+        self.get_response = get_response
+
+    def __call__(self, request):
+        return self.get_response(request)
+
+    def process_view(self, request, view_func, view_args, view_kwargs):
+        user = getattr(request, "user", None)
+        match = getattr(request, "resolver_match", None)
+        if not match or not user or not user.is_authenticated:
+            return None
+        nombre = match.view_name
+        if nombre not in PERMISOS or puede(user, nombre):
+            return None
+        # Quien no ve el panel principal va a su pantalla de inicio.
+        if nombre in self.PANEL:
+            destino = INICIO_POR_ROL.get(getattr(user, "role", None))
+            if destino:
+                return redirect(destino)
+        return permission_denied(request, PermissionDenied())

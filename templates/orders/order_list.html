@@ -18,7 +18,7 @@
             <h1>Pedidos</h1>
             <p>Gestiona los pedidos de clientes.</p>
         </div>
-        <a class="btn-primary" href="{% url 'orders:create' %}">+ Nuevo Pedido</a>
+        {% if 'orders:create'|puede:user %}<a class="btn-primary" href="{% url 'orders:create' %}">+ Nuevo Pedido</a>{% endif %}
     </div>
 
     <!-- Búsqueda y filtros -->

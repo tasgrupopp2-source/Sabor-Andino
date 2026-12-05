@@ -1,43 +1,33 @@
+{% extends 'andino/base.html' %}
 
-{% extends 'base.html' %}
+{% block title %}{{ title|default:'Confirmar' }} | Sabor Andino{% endblock %}
+{% block panel %}{{ panel|default:'productos' }}{% endblock %}
 
-{% block title %}Eliminar | Sabores Andinos{% endblock %}
+{% block shell %}
+{% include 'andino/shell_start.html' with panel=panel title=title|default:'Confirmar' eyebrow='CONFIRMACIÓN' subtitle='Revisá los datos antes de confirmar.' hide_hero_button=1 %}
 
-{% block breadcrumb %}
-    Eliminar
-{% endblock %}
-
-{% block content %}
-
-<!-- Encabezado de confirmación -->
-<div class="heading">
-    <div class="eyebrow">CONFIRMACIÓN</div>
-    <h1>{{ title|default:'Eliminar' }}</h1>
-</div>
-
-<!-- Panel con los datos del elemento seleccionado -->
-<div class="panel form-panel">
-
-    <!-- Solicita confirmar la eliminación -->
-    <p>
-        ¿Seguro que querés eliminar <b>{{ object }}</b>?
-        Esta acción no se puede deshacer.
-    </p>
-
-    <!-- Formulario para confirmar o cancelar -->
-    <form method="post" class="form-actions">
+<section class="panel form-page-panel entity-form-shell">
+    <form method="post" class="entity-form">
         {% csrf_token %}
 
-        <!-- Regresa a la página anterior -->
-        <a class="quiet" href="javascript:history.back()">
-            Cancelar
-        </a>
+        <!-- Motivo por el que no se pudo completar la acción -->
+        {% if form.non_field_errors %}
+        <div class="form-alert">{{ form.non_field_errors }}</div>
+        {% endif %}
 
-        <!-- Confirma la eliminación -->
-        <button class="danger">
-            Eliminar
-        </button>
+        <!-- Elemento seleccionado -->
+        <div class="subsection-head">
+            <h3>¿Querés {{ texto_accion|default:'eliminar'|lower }} «{{ object }}»?</h3>
+            <p>{{ aviso }}</p>
+        </div>
+
+        <!-- Acciones -->
+        <div class="form-actions-bar">
+            <a class="btn ghost" href="{{ volver_url|default:'javascript:history.back()' }}">Cancelar</a>
+            <button class="btn primary danger" type="submit">{{ texto_accion|default:'Eliminar' }}</button>
+        </div>
     </form>
-</div>
+</section>
 
+{% include 'andino/shell_end.html' %}
 {% endblock %}

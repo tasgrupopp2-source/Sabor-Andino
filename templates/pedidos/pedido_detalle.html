@@ -1,5 +1,5 @@
 {% extends 'andino/base.html' %}
-{% block title %}Pedido #{{ object.pk }} | Sabores Andinos{% endblock %}
+{% block title %}Pedido #{{ object.pk }} | Sabor Andino{% endblock %}
 {% block panel %}pedidos{% endblock %}
 {% block shell %}
 {% include 'andino/shell_start.html' with panel='pedidos' title='Detalle de pedido' eyebrow='VENTAS' subtitle='Seguimiento completo del pedido y sus productos.' hide_hero_button=1 %}
@@ -13,25 +13,47 @@
         <p>Cliente: <a href="{{ object.cliente.get_absolute_url }}">{{ object.cliente }}</a></p>
       </div>
       <div class="detail-head-actions">
+        {% if object.estado == 'pendiente' %}
+        {% if 'pedidos:editar'|puede:user %}<a class="btn ghost" href="{% url 'pedidos:editar' object.pk %}"><svg aria-hidden="true"><use href="#i-edit"/></svg>Editar</a>{% endif %}
+        {% if 'pedidos:cancelar'|puede:user %}<form method="post" action="{% url 'pedidos:cancelar' object.pk %}" onsubmit="return confirm('¿Cancelar el pedido #{{ object.pk }}?');">{% csrf_token %}
+          <button class="btn ghost danger" type="submit"><svg aria-hidden="true"><use href="#i-trash"/></svg>Cancelar pedido</button>
+        </form>{% endif %}
+        {% endif %}
         {% if object.estado != 'entregado' and object.estado != 'cancelado' %}
-        <form method="post" action="{% url 'pedidos:cambiar_estado' object.pk %}">{% csrf_token %}
+        {% if 'pedidos:cambiar_estado'|puede:user %}<form method="post" action="{% url 'pedidos:cambiar_estado' object.pk %}">{% csrf_token %}
           <input type="hidden" name="estado" value="{% if object.estado == 'pendiente' %}preparado{% elif object.estado == 'preparado' %}controlado{% elif object.estado == 'controlado' %}facturado{% elif object.estado == 'facturado' %}entregado{% endif %}">
           <button class="btn primary" type="submit"><svg aria-hidden="true"><use href="#i-check"/></svg>Avanzar estado</button>
-        </form>
+        </form>{% endif %}
         {% endif %}
       </div>
     </div>
     <div class="summary-cards four">
       <div class="summary-box"><span>Estado</span><strong>{{ object.get_estado_display }}</strong></div>
-      <div class="summary-box"><span>Creado por</span><strong>{{ object.creado_por }}</strong></div>
+      <div class="summary-box"><span>Creado por</span><strong>{{ object.creado_por.get_full_name|default:object.creado_por }}</strong></div>
       <div class="summary-box"><span>Fecha</span><strong>{{ object.creado|date:'d/m/Y H:i' }}</strong></div>
       <div class="summary-box"><span>Total</span><strong>${{ object.total }}</strong></div>
     </div>
     <div class="meta-grid two">
       <div class="meta-panel"><h3>Observaciones</h3><div class="rich-copy">{{ object.observaciones|default:'Sin observaciones registradas.'|linebreaksbr }}</div></div>
-      <div class="meta-panel"><h3>Detalle del pedido</h3><div class="mini-table-wrap"><table><thead><tr><th>Producto</th><th>Cantidad</th><th>Precio</th><th>Subtotal</th></tr></thead><tbody>{% for d in object.detalles.all %}<tr><td>{{ d.producto }}</td><td>{{ d.cantidad }}</td><td>${{ d.precio_unitario }}</td><td>${{ d.subtotal }}</td></tr>{% empty %}<tr><td colspan="4" class="no-results">Sin productos cargados.</td></tr>{% endfor %}</tbody></table></div></div>
+      <div class="meta-panel"><h3>Detalle del pedido</h3><div class="mini-table-wrap"><table><thead><tr><th>Producto</th><th>Cant.</th><th>Precio</th><th>Subtotal</th></tr></thead><tbody>{% for d in object.detalles.all %}<tr><td>{{ d.producto }}</td><td>{{ d.cantidad }}</td><td>${{ d.precio_unitario }}</td><td>${{ d.subtotal }}</td></tr>{% empty %}<tr><td colspan="4" class="no-results">Sin productos cargados.</td></tr>{% endfor %}</tbody><tfoot><tr><th colspan="3">Total</th><th>${{ object.total }}</th></tr></tfoot></table></div></div>
+    </div>
+    <div class="meta-panel historial-panel">
+      <h3>Historial de estados</h3>
+      <div class="mini-table-wrap"><table><thead><tr><th>Fecha</th><th>Estado anterior</th><th>Estado nuevo</th><th>Usuario</th></tr></thead><tbody>
+      {% for h in object.historial_estados.all %}<tr><td>{{ h.fecha|date:'d/m/Y H:i' }}</td><td>{{ h.estado_anterior|capfirst }}</td><td>{{ h.estado_nuevo|capfirst }}</td><td>{{ h.usuario.get_full_name|default:h.usuario|default:'—' }}</td></tr>
+      {% empty %}<tr><td colspan="4" class="no-results">Todavía no cambió de estado.</td></tr>{% endfor %}
+      </tbody></table></div>
     </div>
   </section>
 </section>
+<style>
+  .detail-card-shell .mini-table-wrap th:nth-child(1){width:46%}
+  .detail-card-shell .mini-table-wrap th:nth-child(2){width:16%}
+  .detail-card-shell .mini-table-wrap th:nth-child(3),.detail-card-shell .mini-table-wrap th:nth-child(4){width:19%}
+  .detail-card-shell .historial-panel .mini-table-wrap th{width:25%!important}
+  .historial-panel{margin-top:1rem}
+  .detail-card-shell tfoot th{background:#fbf8f2;color:#0b343c;font-size:1rem}
+  .detail-head-actions{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}
+</style>
 {% include 'andino/shell_end.html' %}
 {% endblock %}

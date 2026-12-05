@@ -3,6 +3,7 @@ from django.contrib import messages
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.db import IntegrityError, transaction
 from django.db.models import Count, F, Q, ProtectedError
+from django.shortcuts import redirect
 from django.urls import reverse_lazy
 from django.views.generic import ListView, DetailView, CreateView, UpdateView, DeleteView
 
@@ -98,11 +99,12 @@ class ProductoListView(LoginRequiredMixin, ListView):
         if categoria.isdigit():
             qs = qs.filter(categoria_id=categoria)
 
+        # HU-02: por defecto se muestran solo los productos activos.
         estado = self.request.GET.get("estado", "").strip()
-        if estado == "activo":
-            qs = qs.filter(activo=True)
-        elif estado == "inactivo":
+        if estado == "inactivo":
             qs = qs.filter(activo=False)
+        elif estado != "todos":
+            qs = qs.filter(activo=True)
 
         return qs
 
@@ -136,14 +138,31 @@ class ProductoUpdateView(LoginRequiredMixin, GuardadoSeguroMixin, UpdateView):
 
 
 class ProductoDeleteView(LoginRequiredMixin, DeleteView):
+    """HU-04: la baja es lógica. El producto queda inactivo y no se borra,
+    así se conservan los pedidos y movimientos que lo usan."""
+
     model = Producto
     template_name = "catalogo/confirmar_baja.html"
     success_url = reverse_lazy("catalogo:lista")
 
-    # Confirma la eliminación del producto.
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context.update(
+            title="Dar de baja producto",
+            panel="productos",
+            texto_accion="Dar de baja",
+            aviso="El producto deja de aparecer en el catálogo y en los pedidos nuevos, "
+            "pero se conserva su historial. Se puede reactivar editándolo.",
+            volver_url=self.object.get_absolute_url(),
+        )
+        return context
+
     def form_valid(self, form):
-        messages.success(self.request, "Producto eliminado.")
-        return super().form_valid(form)
+        self.object.activo = False
+        self.object.actualizado_por = self.request.user
+        self.object.save(update_fields=["activo", "actualizado_por", "actualizado"])
+        messages.success(self.request, f"Producto «{self.object}» dado de baja.")
+        return redirect(self.success_url)
 
 
 class CategoriaListView(LoginRequiredMixin, ListView):
@@ -170,6 +189,17 @@ class CategoriaDeleteView(LoginRequiredMixin, DeleteView):
     model = Categoria
     template_name = "catalogo/confirmar_baja.html"
     success_url = reverse_lazy("catalogo:categorias")
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context.update(
+            title="Eliminar categoría",
+            panel="categorias",
+            texto_accion="Eliminar",
+            aviso="Solo se pueden eliminar las categorías que no tienen productos.",
+            volver_url=reverse_lazy("catalogo:categorias"),
+        )
+        return context
 
     # Evita eliminar categorías que todavía tienen productos asociados.
     def form_valid(self, form):

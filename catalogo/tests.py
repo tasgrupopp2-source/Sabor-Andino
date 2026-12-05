@@ -26,6 +26,11 @@ class CatalogoTests(TestCase):
             "operador", "operador@example.test", "Temporal-segura-298!",
             estado="aprobado", is_active=True,
         )
+        # Depósito no puede dar de baja productos ni manejar categorías.
+        self.deposito = Usuario.objects.create_user(
+            "deposito", "deposito@example.test", "Temporal-segura-298!",
+            estado="aprobado", is_active=True, role="deposito",
+        )
         self.categoria = Categoria.objects.create(nombre="Librería")
         self.producto = Producto.objects.create(
             codigo="P-01", nombre="Cuaderno", categoria=self.categoria,
@@ -34,7 +39,7 @@ class CatalogoTests(TestCase):
         )
         self.data = {
             "codigo": "p-02", "nombre": "Otro", "categoria": self.categoria.pk,
-            "descripcion": "Texto", "precio": "20.50", "stock": 5,
+            "descripcion": "Texto", "precio": "20.50", "stock": 5, "activo": "on",
         }
 
     # Verifica que los usuarios anónimos no puedan consultar ni modificar productos.
@@ -63,20 +68,41 @@ class CatalogoTests(TestCase):
         self.client.post(reverse("catalogo:editar", args=[producto.pk]), self.data)
         producto.refresh_from_db()
         self.assertEqual(producto.nombre, "Actualizado")
+
+        # Depósito no puede dar de baja.
+        self.client.force_login(self.deposito)
         self.assertEqual(
             self.client.post(reverse("catalogo:eliminar", args=[producto.pk])).status_code,
             403,
         )
-        self.assertTrue(Producto.objects.filter(pk=producto.pk).exists())
+        producto.refresh_from_db()
+        self.assertTrue(producto.activo)
 
-        self.client.force_login(self.admin)
+        # Administración sí: la baja es lógica (HU-04), el producto no se borra.
+        self.client.force_login(self.operador)
         self.assertEqual(
             self.client.get(reverse("catalogo:eliminar", args=[producto.pk])).status_code,
             200,
         )
-        self.assertTrue(Producto.objects.filter(pk=producto.pk).exists())
         self.client.post(reverse("catalogo:eliminar", args=[producto.pk]))
-        self.assertFalse(Producto.objects.filter(pk=producto.pk).exists())
+        producto.refresh_from_db()
+        self.assertFalse(producto.activo)
+        self.assertTrue(Producto.objects.filter(pk=producto.pk).exists())
+
+    # HU-02: el catálogo muestra solo los activos, salvo que se filtren los inactivos.
+    def test_catalogo_muestra_solo_activos(self):
+        Producto.objects.create(
+            codigo="P-09", nombre="Discontinuado", categoria=self.categoria,
+            precio="10.00", stock=0, activo=False,
+            creado_por=self.admin, actualizado_por=self.admin,
+        )
+        self.client.force_login(self.operador)
+        response = self.client.get(reverse("catalogo:lista"))
+        self.assertContains(response, "Cuaderno")
+        self.assertNotContains(response, "Discontinuado")
+        response = self.client.get(reverse("catalogo:lista"), {"estado": "inactivo"})
+        self.assertContains(response, "Discontinuado")
+        self.assertNotContains(response, "Cuaderno")
 
     # Verifica las validaciones de precio, stock y categoría.
     def test_precio_stock_y_categoria_invalidos(self):
@@ -113,7 +139,7 @@ class CatalogoTests(TestCase):
 
     # Comprueba el CRUD de categorías y sus permisos.
     def test_crud_categorias_y_permisos(self):
-        self.client.force_login(self.operador)
+        self.client.force_login(self.deposito)
         self.assertEqual(
             self.client.post(
                 reverse("catalogo:categoria_crear"), {"nombre": "Nueva"}
@@ -121,7 +147,8 @@ class CatalogoTests(TestCase):
             403,
         )
 
-        self.client.force_login(self.admin)
+        # Administración maneja las categorías.
+        self.client.force_login(self.operador)
         self.client.post(reverse("catalogo:categoria_crear"), {"nombre": "Nueva"})
         c = Categoria.objects.get(nombre="Nueva")
         self.client.post(

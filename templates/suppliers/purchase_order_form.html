@@ -1,7 +1,7 @@
 
 {% extends 'andino/base.html' %}
 
-{% block title %}{{ title|default:'Orden de compra' }} | Sabores Andinos{% endblock %}
+{% block title %}{{ title|default:'Orden de compra' }} | Sabor Andino{% endblock %}
 {% block panel %}compras{% endblock %}
 
 {% block shell %}
@@ -63,7 +63,7 @@
 
         <!-- Acciones del formulario -->
         <div class="form-actions-bar">
-            <a class="btn ghost" href="{% url 'suppliers:purchase_list' %}">Cancelar</a>
+            {% if 'suppliers:purchase_list'|puede:user %}<a class="btn ghost" href="{% url 'suppliers:purchase_list' %}">Cancelar</a>{% endif %}
             <button class="btn primary" type="submit">Guardar</button>
         </div>
     </form>

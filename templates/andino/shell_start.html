@@ -4,49 +4,43 @@
 <!-- Menú lateral -->
 <aside class="sidebar" id="sidebar">
     <a class="brand" href="{% url 'inicio:home' %}">
-        <img src="{% static 'logo.png' %}" alt="Sabores Andinos">
+        <img src="{% static 'logo.png' %}" alt="Sabor Andino">
     </a>
 
     <div class="nav-caption">PRINCIPAL</div>
 
     <nav aria-label="Menú principal">
-        <a class="nav-link {% if panel == 'dashboard' %}active{% endif %}" href="{% url 'inicio:home' %}">
+        {% if 'inicio:home'|puede:user %}<a class="nav-link {% if panel == 'dashboard' %}active{% endif %}" href="{% url 'inicio:home' %}">
             <svg><use href="#i-dashboard"/></svg><span>Dashboard</span>
-        </a>
+        </a>{% endif %}
 
-        <a class="nav-link {% if panel == 'productos' %}active{% endif %}" href="{% url 'catalogo:lista' %}">
+        {% if 'catalogo:lista'|puede:user %}<a class="nav-link {% if panel == 'productos' %}active{% endif %}" href="{% url 'catalogo:lista' %}">
             <svg><use href="#i-box"/></svg><span>Productos</span>
-        </a>
+        </a>{% endif %}
 
-        <a class="nav-link {% if panel == 'categorias' %}active{% endif %}" href="{% url 'catalogo:categorias' %}">
+        {% if 'catalogo:categorias'|puede:user %}<a class="nav-link {% if panel == 'categorias' %}active{% endif %}" href="{% url 'catalogo:categorias' %}">
             <svg><use href="#i-box"/></svg><span>Categorías</span>
-        </a>
+        </a>{% endif %}
 
-        <a class="nav-link {% if panel == 'clientes' %}active{% endif %}" href="{% url 'pedidos:clientes' %}">
+        {% if 'pedidos:clientes'|puede:user %}<a class="nav-link {% if panel == 'clientes' %}active{% endif %}" href="{% url 'pedidos:clientes' %}">
             <svg><use href="#i-users"/></svg><span>Clientes</span>
-        </a>
+        </a>{% endif %}
 
-        <a class="nav-link {% if panel == 'pedidos' %}active{% endif %}" href="{% url 'pedidos:lista' %}">
+        {% if 'pedidos:lista'|puede:user %}<a class="nav-link {% if panel == 'pedidos' %}active{% endif %}" href="{% url 'pedidos:lista' %}">
             <svg><use href="#i-clipboard"/></svg><span>Pedidos</span>
-        </a>
+        </a>{% endif %}
 
-        <a class="nav-link {% if panel == 'stock' or panel == 'stock_alertas' %}active{% endif %}" href="{% url 'stock:inventory' %}">
+        {% if 'stock:inventory'|puede:user %}<a class="nav-link {% if panel == 'stock' or panel == 'stock_alertas' %}active{% endif %}" href="{% url 'stock:inventory' %}">
             <svg><use href="#i-stock"/></svg><span>Stock</span>
-        </a>
+        </a>{% endif %}
 
-        <a class="nav-link {% if panel == 'proveedores' %}active{% endif %}" href="{% url 'suppliers:list' %}">
-            <svg><use href="#i-truck"/></svg><span>Proveedores</span>
-        </a>
+        {% if 'pedidos:movimientos'|puede:user %}<a class="nav-link {% if panel == 'movimientos' %}active{% endif %}" href="{% url 'pedidos:movimientos' %}">
+            <svg><use href="#i-list"/></svg><span>Movimientos</span>
+        </a>{% endif %}
 
-        <a class="nav-link {% if panel == 'compras' %}active{% endif %}" href="{% url 'suppliers:purchase_list' %}">
-            <svg><use href="#i-file"/></svg><span>Órdenes de compra</span>
-        </a>
-
-        {% if user.is_superuser %}
-        <a class="nav-link" href="{% url 'cuentas:solicitudes' %}">
+        {% if 'cuentas:user_list'|puede:user %}<a class="nav-link {% if panel == 'usuarios' %}active{% endif %}" href="{% url 'cuentas:user_list' %}">
             <svg><use href="#i-user"/></svg><span>Usuarios</span>
-        </a>
-        {% endif %}
+        </a>{% endif %}
     </nav>
 
     <!-- Imagen y datos de usuario -->
@@ -84,7 +78,7 @@
         </button>
 
         <div class="breadcrumb">
-            <b>Sabores Andinos</b>
+            <b>Sabor Andino</b>
             <svg><use href="#i-chevron-right"/></svg>
             <span>{{ title }}</span>
         </div>
@@ -111,34 +105,40 @@
                 <p>{{ subtitle }}</p>
             </div>
 
+            {% if not hide_hero_button %}
             {% if panel == 'stock' %}
-                <a class="btn primary hero-button" href="{% url 'pedidos:movimiento_crear' %}">
+                {% if 'pedidos:movimiento_crear'|puede:user %}<a class="btn primary hero-button" href="{% url 'pedidos:movimiento_crear' %}">
                     <svg><use href="#i-plus"/></svg>Registrar ingreso
-                </a>
+                </a>{% endif %}
             {% elif panel == 'stock_alertas' %}
-                <a class="btn primary hero-button" href="{% url 'catalogo:crear' %}">
+                {% if 'catalogo:crear'|puede:user %}<a class="btn primary hero-button" href="{% url 'catalogo:crear' %}">
                     <svg><use href="#i-plus"/></svg>Agregar producto
-                </a>
+                </a>{% endif %}
             {% elif panel == 'proveedores' %}
-                <a class="btn primary hero-button" href="{% url 'suppliers:create' %}">
+                {% if 'suppliers:create'|puede:user %}<a class="btn primary hero-button" href="{% url 'suppliers:create' %}">
                     <svg><use href="#i-plus"/></svg>Nuevo proveedor
-                </a>
+                </a>{% endif %}
             {% elif panel == 'compras' %}
-                <a class="btn primary hero-button" href="{% url 'suppliers:purchase_create' %}">
+                {% if 'suppliers:purchase_create'|puede:user %}<a class="btn primary hero-button" href="{% url 'suppliers:purchase_create' %}">
                     <svg><use href="#i-plus"/></svg>Nueva orden
-                </a>
+                </a>{% endif %}
             {% elif panel == 'productos' %}
-                <a class="btn primary hero-button" href="{% url 'catalogo:crear' %}">
+                {% if 'catalogo:crear'|puede:user %}<a class="btn primary hero-button" href="{% url 'catalogo:crear' %}">
                     <svg><use href="#i-plus"/></svg>Nuevo producto
-                </a>
+                </a>{% endif %}
             {% elif panel == 'clientes' %}
-                <a class="btn primary hero-button" href="{% url 'pedidos:cliente_crear' %}">
+                {% if 'pedidos:cliente_crear'|puede:user %}<a class="btn primary hero-button" href="{% url 'pedidos:cliente_crear' %}">
                     <svg><use href="#i-plus"/></svg>Nuevo cliente
-                </a>
+                </a>{% endif %}
+            {% elif panel == 'usuarios' %}
+                {% if 'cuentas:user_create'|puede:user %}<a class="btn primary hero-button" href="{% url 'cuentas:user_create' %}">
+                    <svg><use href="#i-plus"/></svg>Nuevo usuario
+                </a>{% endif %}
             {% elif panel == 'pedidos' %}
-                <a class="btn primary hero-button" href="{% url 'pedidos:crear' %}">
+                {% if 'pedidos:crear'|puede:user %}<a class="btn primary hero-button" href="{% url 'pedidos:crear' %}">
                     <svg><use href="#i-plus"/></svg>Nuevo pedido
-                </a>
+                </a>{% endif %}
+            {% endif %}
             {% endif %}
         </section>
 

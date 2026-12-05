@@ -12,6 +12,8 @@ urlpatterns = [
     path("", views.PedidoListView.as_view(), name="lista"),
     path("nuevo/", views.PedidoCreateView.as_view(), name="crear"),
     path("<int:pk>/", views.PedidoDetailView.as_view(), name="pedido_detalle"),
+    path("<int:pk>/editar/", views.PedidoUpdateView.as_view(), name="editar"),
+    path("<int:pk>/cancelar/", views.PedidoCancelarView.as_view(), name="cancelar"),
     path("<int:pk>/estado/", views.PedidoCambiarEstadoView.as_view(), name="cambiar_estado"),
     # Stock
     path("stock/alertas/", views.StockAlertasView.as_view(), name="stock_alertas"),

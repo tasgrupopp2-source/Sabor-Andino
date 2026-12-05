@@ -1,120 +1,35 @@
+{% extends 'andino/base.html' %}
+{% block title %}Solicitudes de registro | Sabor Andino{% endblock %}
+{% block panel %}usuarios{% endblock %}
+{% block shell %}
+{% include 'andino/shell_start.html' with panel='usuarios' title='Solicitudes de registro' eyebrow='ADMINISTRACIÓN' subtitle='Aprobá o rechazá a las personas que se registraron en el sistema.' %}
 
-{% extends 'base.html' %}
+<section class="panel list-panel">
+  <div class="list-heading"><h2><svg aria-hidden="true"><use href="#i-list"/></svg>Solicitudes pendientes</h2><a class="btn ghost" href="{% url 'cuentas:user_list' %}">Volver a usuarios</a></div>
+  <div class="table-scroll"><table>
+    <thead><tr><th>NOMBRE</th><th>USUARIO</th><th>CORREO</th><th>FECHA</th><th class="actions-head">ACCIONES</th></tr></thead>
+    <tbody>
+    {% for u in solicitudes %}
+      <tr>
+        <td>{{ u.get_full_name|default:'—' }}</td>
+        <td class="record-id">{{ u.username }}</td>
+        <td>{{ u.email }}</td>
+        <td>{{ u.date_joined|date:'d/m/Y H:i' }}</td>
+        <td><form method="post" action="{% url 'cuentas:resolver' u.pk %}" class="row-actions">{% csrf_token %}
+          <button class="btn primary" name="accion" value="aprobar" type="submit">Aprobar</button>
+          <button class="btn ghost danger" name="accion" value="rechazar" type="submit">Rechazar</button>
+        </form></td>
+      </tr>
+    {% empty %}
+      <tr><td colspan="5" class="no-results">No hay solicitudes pendientes.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table></div>
+</section>
 
-{% block title %}
-    Usuarios | Sabores Andinos
-{% endblock %}
-
-{% block breadcrumb %}
-    Usuarios
-{% endblock %}
-
-{% block content %}
-
-<!-- Encabezado de administración de usuarios -->
-<div class="heading row">
-    <div>
-        <div class="eyebrow">ADMINISTRACIÓN</div>
-
-        <h1>Solicitudes de acceso</h1>
-
-        <p>Revisá y aprobá los usuarios pendientes.</p>
-    </div>
-</div>
-
-<!-- Tabla de solicitudes de acceso -->
-<div class="panel table-wrap">
-
-    <table>
-
-        <!-- Encabezados de las columnas -->
-        <thead>
-            <tr>
-                <th>USUARIO</th>
-                <th>EMAIL</th>
-                <th>FECHA</th>
-                <th>ESTADO</th>
-                <th>ACCIONES</th>
-            </tr>
-        </thead>
-
-        <!-- Registros de usuarios -->
-        <tbody>
-
-            {% for u in object_list %}
-                <tr>
-
-                    <!-- Nombre completo o nombre de usuario -->
-                    <td>
-                        <b>{{ u.get_full_name|default:u.username }}</b>
-                    </td>
-
-                    <!-- Correo electrónico -->
-                    <td>{{ u.email }}</td>
-
-                    <!-- Fecha de registro -->
-                    <td>{{ u.date_joined|date:'d/m/Y' }}</td>
-
-                    <!-- Estado actual de la cuenta -->
-                    <td>
-                        <span class="badge {% if u.estado == 'aprobado' %}ok{% elif u.estado == 'pendiente' %}pendiente{% else %}off{% endif %}">
-                            {{ u.get_estado_display }}
-                        </span>
-                    </td>
-
-                    <!-- Acciones para aprobar o rechazar -->
-                    <td class="actions">
-
-                        <form method="post" style="display:inline">
-
-                            {% csrf_token %}
-
-                            <!-- Identificador del usuario seleccionado -->
-                            <input
-                                type="hidden"
-                                name="usuario_id"
-                                value="{{ u.pk }}"
-                            >
-
-                            <!-- Aprobar solicitud -->
-                            <button
-                                name="accion"
-                                value="aprobar"
-                                class="primary"
-                                style="padding:6px 10px;font-size:12px"
-                            >
-                                Aprobar
-                            </button>
-
-                            <!-- Rechazar solicitud -->
-                            <button
-                                name="accion"
-                                value="rechazar"
-                                class="danger"
-                                style="padding:6px 10px;font-size:12px"
-                            >
-                                Rechazar
-                            </button>
-
-                        </form>
-
-                    </td>
-
-                </tr>
-
-            {% empty %}
-                <!-- Mensaje cuando no existen solicitudes -->
-                <tr>
-                    <td colspan="5" class="empty">
-                        No hay solicitudes pendientes.
-                    </td>
-                </tr>
-            {% endfor %}
-
-        </tbody>
-
-    </table>
-
-</div>
-
+<style>
+  .page-usuarios .list-panel th:nth-child(5){width:24%}
+  .page-usuarios .row-actions{gap:.6rem}
+</style>
+{% include 'andino/shell_end.html' %}
 {% endblock %}

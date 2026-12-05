@@ -1,7 +1,7 @@
 
 {% extends 'andino/base.html' %}
 
-{% block title %}Productos | Sabores Andinos{% endblock %}
+{% block title %}Productos | Sabor Andino{% endblock %}
 
 {% block panel %}productos{% endblock %}
 
@@ -54,9 +54,9 @@
             <label>
                 Estado
                 <select name="estado">
-                    <option value="">Todos</option>
-                    <option value="activo" {% if request.GET.estado == 'activo' %}selected{% endif %}>Activo</option>
-                    <option value="inactivo" {% if request.GET.estado == 'inactivo' %}selected{% endif %}>Inactivo</option>
+                    <option value="">Activos</option>
+                    <option value="inactivo" {% if request.GET.estado == 'inactivo' %}selected{% endif %}>Inactivos (dados de baja)</option>
+                    <option value="todos" {% if request.GET.estado == 'todos' %}selected{% endif %}>Todos</option>
                 </select>
             </label>
 
@@ -195,9 +195,9 @@
             Listado de productos
         </h2>
 
-        <a class="text-link" href="{% url 'catalogo:categorias' %}">
+        {% if 'catalogo:categorias'|puede:user %}<a class="text-link" href="{% url 'catalogo:categorias' %}">
             Gestionar categorías
-        </a>
+        </a>{% endif %}
     </div>
 
     <div class="table-scroll">
@@ -246,29 +246,29 @@
                         <td>
                             <div class="row-actions">
 
-                                <a
+                                {% if 'catalogo:detalle'|puede:user %}<a
                                     class="icon-btn"
                                     href="{% url 'catalogo:detalle' p.pk %}"
                                     title="Ver producto"
                                 >
                                     <svg aria-hidden="true"><use href="#i-eye"/></svg>
-                                </a>
+                                </a>{% endif %}
 
-                                <a
+                                {% if 'catalogo:editar'|puede:user %}<a
                                     class="icon-btn"
                                     href="{% url 'catalogo:editar' p.pk %}"
                                     title="Editar producto"
                                 >
                                     <svg aria-hidden="true"><use href="#i-edit"/></svg>
-                                </a>
+                                </a>{% endif %}
 
-                                <a
+                                {% if p.activo and 'catalogo:eliminar'|puede:user %}<a
                                     class="icon-btn"
                                     href="{% url 'catalogo:eliminar' p.pk %}"
-                                    title="Eliminar producto"
+                                    title="Dar de baja producto"
                                 >
                                     <svg aria-hidden="true"><use href="#i-trash"/></svg>
-                                </a>
+                                </a>{% endif %}
 
                             </div>
                         </td>
@@ -277,7 +277,7 @@
                 {% empty %}
                     <tr>
                         <td colspan="7" class="no-results">
-                            Sin registros para mostrar.
+                            {% if request.GET.q %}No encontramos coincidencias.{% else %}Sin registros para mostrar.{% endif %}
                         </td>
                     </tr>
                 {% endfor %}

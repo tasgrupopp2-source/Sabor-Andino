@@ -1,7 +1,7 @@
 
 {% extends 'andino/base.html' %}
 
-{% block title %}{{ object }} | Sabores Andinos{% endblock %}
+{% block title %}{{ object }} | Sabor Andino{% endblock %}
 {% block panel %}clientes{% endblock %}
 
 {% block shell %}
@@ -22,8 +22,8 @@
                 <p>{% if object.viajante %}Asignado a {{ object.viajante }}.{% else %}Sin viajante asignado.{% endif %}</p>
             </div>
             <div class="detail-head-actions">
-                <a class="btn primary" href="{% url 'pedidos:cliente_editar' object.pk %}"><svg aria-hidden="true"><use href="#i-edit"/></svg>Editar cliente</a>
-                <a class="btn ghost" href="{% url 'pedidos:crear' %}"><svg aria-hidden="true"><use href="#i-plus"/></svg>Nuevo pedido</a>
+                {% if 'pedidos:cliente_editar'|puede:user %}<a class="btn primary" href="{% url 'pedidos:cliente_editar' object.pk %}"><svg aria-hidden="true"><use href="#i-edit"/></svg>Editar cliente</a>{% endif %}
+                {% if 'pedidos:crear'|puede:user %}<a class="btn ghost" href="{% url 'pedidos:crear' %}"><svg aria-hidden="true"><use href="#i-plus"/></svg>Nuevo pedido</a>{% endif %}
             </div>
         </div>
 

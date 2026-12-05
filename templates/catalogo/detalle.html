@@ -1,7 +1,7 @@
 
 {% extends 'andino/base.html' %}
 
-{% block title %}{{ object.nombre }} | Sabores Andinos{% endblock %}
+{% block title %}{{ object.nombre }} | Sabor Andino{% endblock %}
 
 {% block panel %}productos{% endblock %}
 
@@ -42,22 +42,20 @@
             <!-- Acciones disponibles sobre el producto -->
             <div class="detail-head-actions">
 
-                <a class="btn primary" href="{% url 'catalogo:editar' object.pk %}">
+                {% if 'catalogo:editar'|puede:user %}<a class="btn primary" href="{% url 'catalogo:editar' object.pk %}">
                     <svg aria-hidden="true">
                         <use href="#i-edit"/>
                     </svg>
                     Editar producto
-                </a>
+                </a>{% endif %}
 
-                <!-- La eliminación está restringida a administradores -->
-                {% if user.is_superuser %}
-                    <a class="btn ghost danger" href="{% url 'catalogo:eliminar' object.pk %}">
+                <!-- Baja lógica del producto (HU-04) -->
+                {% if object.activo and 'catalogo:eliminar'|puede:user %}<a class="btn ghost danger" href="{% url 'catalogo:eliminar' object.pk %}">
                         <svg aria-hidden="true">
                             <use href="#i-trash"/>
                         </svg>
-                        Eliminar
-                    </a>
-                {% endif %}
+                        Dar de baja
+                    </a>{% endif %}
             </div>
         </div>
 

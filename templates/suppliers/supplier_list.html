@@ -2,7 +2,7 @@
 {% extends 'andino/base.html' %}
 {% load static %}
 
-{% block title %}Proveedores | Sabores Andinos{% endblock %}
+{% block title %}Proveedores | Sabor Andino{% endblock %}
 {% block panel %}proveedores{% endblock %}
 
 {% block shell %}
@@ -96,8 +96,8 @@
                     </td>
                     <td>
                         <div class="row-actions">
-                            <a class="icon-btn" href="{% url 'suppliers:detail' p.pk %}" aria-label="Ver proveedor" title="Ver proveedor"><svg aria-hidden="true"><use href="#i-eye"/></svg></a>
-                            <a class="icon-btn" href="{% url 'suppliers:update' p.pk %}" aria-label="Editar proveedor" title="Editar proveedor"><svg aria-hidden="true"><use href="#i-edit"/></svg></a>
+                            {% if 'suppliers:detail'|puede:user %}<a class="icon-btn" href="{% url 'suppliers:detail' p.pk %}" aria-label="Ver proveedor" title="Ver proveedor"><svg aria-hidden="true"><use href="#i-eye"/></svg></a>{% endif %}
+                            {% if 'suppliers:update'|puede:user %}<a class="icon-btn" href="{% url 'suppliers:update' p.pk %}" aria-label="Editar proveedor" title="Editar proveedor"><svg aria-hidden="true"><use href="#i-edit"/></svg></a>{% endif %}
                         </div>
                     </td>
                 </tr>

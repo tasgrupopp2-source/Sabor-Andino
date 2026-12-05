@@ -1,10 +1,14 @@
 {% extends 'andino/base.html' %}
-{% block title %}Nuevo pedido | Sabores Andinos{% endblock %}
+{% block title %}{% if editando %}Editar pedido #{{ object.pk }}{% else %}Nuevo pedido{% endif %} | Sabor Andino{% endblock %}
 {% block panel %}pedidos{% endblock %}
 {% block shell %}
-{% include 'andino/shell_start.html' with panel='pedidos' title='Nuevo pedido' eyebrow='VENTAS' subtitle='Creá un pedido seleccionando cliente y productos.' hide_hero_button=1 %}
+{% if editando %}
+{% include 'andino/shell_start.html' with panel='pedidos' title='Editar pedido' eyebrow='VENTAS' subtitle='El pedido se puede modificar mientras está Pendiente.' hide_hero_button=1 %}
+{% else %}
+{% include 'andino/shell_start.html' with panel='pedidos' title='Nuevo pedido' eyebrow='VENTAS' subtitle='Elegí el cliente y los productos. El stock y el total se ven antes de confirmar.' hide_hero_button=1 %}
+{% endif %}
 <section class="panel form-page-panel order-form-shell">
-  <form method="post" class="entity-form order-master-form">
+  <form method="post" class="entity-form order-master-form" id="pedido-form">
     {% csrf_token %}
     {% if form.non_field_errors %}<div class="form-alert">{{ form.non_field_errors }}</div>{% endif %}
     <div class="entity-grid two-col top-fields">
@@ -19,33 +23,130 @@
     </div>
 
     <section class="subsection-block">
-      <div class="subsection-head"><h3>Productos del pedido</h3><p>Agregá al menos un producto y la cantidad solicitada.</p></div>
+      <div class="subsection-head"><h3>Productos del pedido</h3><p>Al elegir un producto se muestra el stock disponible. No se puede pedir más de lo que hay.</p></div>
       {{ formset.management_form }}
       {% if formset.non_form_errors %}<div class="form-alert">{{ formset.non_form_errors }}</div>{% endif %}
-      <div class="line-items-grid order-items-grid">
-        {% for f in formset %}
-        <div class="line-item-card">
-          <div class="line-item-title">Producto {{ forloop.counter }}</div>
-          {% for hidden in f.hidden_fields %}{{ hidden }}{% endfor %}
-          <div class="entity-grid two-col compact-grid">
-            {% for field in f.visible_fields %}
-            <div class="field-wrap {% if field.name == 'DELETE' %}checkbox-wrap{% endif %}">
-              <label for="{{ field.id_for_label }}">{% if field.name == 'DELETE' %}Eliminar línea{% else %}{{ field.label }}{% endif %}</label>
-              {{ field }}
-              {% if field.errors %}<div class="field-errors">{{ field.errors }}</div>{% endif %}
-            </div>
+
+      <div class="table-scroll">
+        <table class="order-lines">
+          <thead><tr><th>PRODUCTO</th><th>STOCK</th><th>CANTIDAD</th><th>PRECIO</th><th>SUBTOTAL</th><th></th></tr></thead>
+          <tbody id="lineas">
+            {% for f in formset %}
+            <tr class="linea">
+              <td>{% for hidden in f.hidden_fields %}{{ hidden }}{% endfor %}{{ f.producto }}{% if f.producto.errors %}<div class="field-errors">{{ f.producto.errors }}</div>{% endif %}</td>
+              <td class="col-stock">—</td>
+              <td>{{ f.cantidad }}{% if f.cantidad.errors %}<div class="field-errors">{{ f.cantidad.errors }}</div>{% endif %}</td>
+              <td class="col-precio">—</td>
+              <td class="col-subtotal">$0,00</td>
+              <td>{% if f.instance.pk %}<label class="quitar">{{ f.DELETE }} Quitar</label>{% else %}<button type="button" class="btn ghost btn-quitar" title="Quitar producto">✕</button>{% endif %}</td>
+            </tr>
             {% endfor %}
-          </div>
-        </div>
-        {% endfor %}
+          </tbody>
+          <tfoot><tr><th colspan="4">TOTAL DEL PEDIDO</th><th id="total-pedido">$0,00</th><th></th></tr></tfoot>
+        </table>
       </div>
+
+      <template id="linea-vacia">
+        <tr class="linea">
+          <td>{% for hidden in formset.empty_form.hidden_fields %}{{ hidden }}{% endfor %}{{ formset.empty_form.producto }}</td>
+          <td class="col-stock">—</td>
+          <td>{{ formset.empty_form.cantidad }}</td>
+          <td class="col-precio">—</td>
+          <td class="col-subtotal">$0,00</td>
+          <td><button type="button" class="btn ghost btn-quitar" title="Quitar producto">✕</button></td>
+        </tr>
+      </template>
+
+      <button type="button" class="btn secondary" id="agregar-producto"><svg aria-hidden="true"><use href="#i-plus"/></svg>Agregar otro producto</button>
     </section>
 
     <div class="form-actions-bar">
-      <a class="btn ghost" href="{% url 'pedidos:lista' %}">Cancelar</a>
-      <button class="btn primary" type="submit">Crear pedido</button>
+      <a class="btn ghost" href="{% if editando %}{{ object.get_absolute_url }}{% else %}{% url 'pedidos:lista' %}{% endif %}">Volver</a>
+      <button class="btn primary" type="submit">{% if editando %}Guardar cambios{% else %}Confirmar pedido{% endif %}</button>
     </div>
   </form>
 </section>
+
+<script>
+/* HU-08 y HU-09: stock, subtotal y total en pantalla antes de confirmar. */
+(function () {
+  const prefijo = "{{ formset.prefix }}";
+  const cuerpo = document.getElementById("lineas");
+  const totalForms = document.getElementById("id_" + prefijo + "-TOTAL_FORMS");
+  const plantilla = document.getElementById("linea-vacia");
+  const pesos = (n) => "$" + n.toLocaleString("es-AR", {minimumFractionDigits: 2, maximumFractionDigits: 2});
+
+  function actualizar() {
+    let total = 0;
+    cuerpo.querySelectorAll("tr.linea").forEach((fila) => {
+      const select = fila.querySelector("select");
+      const cantidad = fila.querySelector("input[type=number]");
+      const borrar = fila.querySelector("input[type=checkbox]");
+      const opcion = select && select.selectedOptions[0];
+      const precio = opcion && opcion.dataset.precio ? parseFloat(opcion.dataset.precio) : 0;
+      const stock = opcion && opcion.dataset.stock ? parseInt(opcion.dataset.stock, 10) : null;
+      const cant = cantidad && cantidad.value ? parseInt(cantidad.value, 10) : 0;
+      const subtotal = precio * cant;
+      const excedeStock = stock !== null && cant > stock;
+      fila.querySelector(".col-stock").innerHTML = stock === null ? "—" : stock + (excedeStock ? '<br><small class="aviso-stock">Supera el stock</small>' : "");
+      fila.querySelector(".col-precio").textContent = precio ? pesos(precio) : "—";
+      fila.querySelector(".col-subtotal").textContent = pesos(subtotal);
+      const excede = stock !== null && cant > stock;
+      fila.classList.toggle("linea-excede", excede);
+      if (cantidad) {
+        cantidad.setCustomValidity(excede ? "Hay solo " + stock + " en stock." : "");
+        if (stock !== null) cantidad.max = stock;
+      }
+      if (!(borrar && borrar.checked)) total += subtotal;
+    });
+    document.getElementById("total-pedido").textContent = pesos(total);
+  }
+
+  document.getElementById("agregar-producto").addEventListener("click", () => {
+    const indice = parseInt(totalForms.value, 10);
+    const html = plantilla.innerHTML.replace(/__prefix__/g, indice);
+    cuerpo.insertAdjacentHTML("beforeend", html);
+    totalForms.value = indice + 1;
+    actualizar();
+  });
+
+  cuerpo.addEventListener("click", (e) => {
+    if (!e.target.classList.contains("btn-quitar")) return;
+    const visibles = [...cuerpo.querySelectorAll("tr.linea")].filter((f) => f.style.display !== "none");
+    const fila = e.target.closest("tr");
+    if (visibles.length > 1) {
+      // Se marca la línea como borrada para que Django no la valide ni la guarde.
+      const campo = fila.querySelector("select[name$='-producto']");
+      if (campo) {
+        const borrar = document.createElement("input");
+        borrar.type = "hidden";
+        borrar.name = campo.name.replace(/-producto$/, "-DELETE");
+        borrar.value = "on";
+        fila.appendChild(borrar);
+      }
+      fila.querySelectorAll("select, input").forEach((c) => { if (c.type !== "hidden") c.value = ""; });
+      fila.querySelectorAll("select, input").forEach((c) => c.removeAttribute("required"));
+      fila.style.display = "none";
+    }
+    actualizar();
+  });
+
+  cuerpo.addEventListener("input", actualizar);
+  cuerpo.addEventListener("change", actualizar);
+  actualizar();
+})();
+</script>
+<style>
+  .order-lines { table-layout: fixed; width: 100%; }
+  .order-lines th:nth-child(1) { width: 38%; } .order-lines th:nth-child(2) { width: 9%; } .order-lines th:nth-child(3) { width: 14%; } .order-lines th:nth-child(4), .order-lines th:nth-child(5) { width: 14%; } .order-lines th:nth-child(6) { width: 11%; }
+  .order-lines select, .order-lines input[type=number] { width: 100% !important; max-width: none !important; padding: 9px 10px; border: 1px solid #ddd2c4; border-radius: 10px; font: inherit; background: #fff; }
+  .order-lines td { vertical-align: middle; }
+  .order-lines tfoot th { text-align: right; font-size: 1.05rem; }
+  .order-lines tfoot th#total-pedido { text-align: left; }
+  .linea-excede td { background: #fdecea; }
+  .aviso-stock { color: #b42318; font-weight: 600; }
+  #agregar-producto { margin-top: 12px; }
+  .quitar { display: flex; gap: 6px; align-items: center; white-space: nowrap; }
+</style>
 {% include 'andino/shell_end.html' %}
 {% endblock %}

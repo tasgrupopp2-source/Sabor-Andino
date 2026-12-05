@@ -1,10 +1,10 @@
 {% extends 'andino/base.html' %}
-{% block title %}Pedidos | Sabores Andinos{% endblock %}
+{% block title %}Pedidos | Sabor Andino{% endblock %}
 {% block panel %}pedidos{% endblock %}
 {% block shell %}
 {% include 'andino/shell_start.html' with panel='pedidos' title='Pedidos' eyebrow='VENTAS' subtitle='Consulta y administra los pedidos realizados por tus clientes.' %}
 <form method="get" class="toolbar stacked-mobile">
-  <label class="search-box"><svg aria-hidden="true"><use href="#i-search"/></svg><input name="q" value="{{ request.GET.q }}" placeholder="Buscar por cliente..." aria-label="Buscar pedidos"></label>
+  <label class="search-box"><svg aria-hidden="true"><use href="#i-search"/></svg><input name="q" value="{{ request.GET.q }}" placeholder="Buscar por número (#12) o cliente..." aria-label="Buscar pedidos"></label>
   <details class="filter-control"><summary class="btn filter-btn"><svg aria-hidden="true"><use href="#i-filter"/></svg>Filtrar <svg aria-hidden="true"><use href="#i-chevron-down"/></svg></summary><div class="filter-pop"><label>Estado<select name="estado"><option value="">Todos</option>{% for value, label in estado_choices %}<option value="{{ value }}" {% if request.GET.estado == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></label><button class="btn primary" type="submit">Aplicar</button></div></details>
 </form>
 <section class="stats stats-4 compact-stats">
@@ -17,9 +17,17 @@
   <article class="panel chart-card wide"><div class="chart-head"><h2>Distribución por estado</h2><p>Seguimiento del flujo de pedidos</p></div>{% if estado_chart %}<div class="chart-list">{% for item in estado_chart %}<div class="chart-row state-{{ item.key }}"><div class="chart-label">{{ item.label }}</div><div class="bar-track"><span class="bar-fill" style="width: {{ item.pct }}%"></span></div><strong>{{ item.total }}</strong></div>{% endfor %}</div>{% else %}<p class="no-results">Sin datos para mostrar.</p>{% endif %}</article>
 </section>
 <section class="panel list-panel">
-  <div class="list-heading"><h2><svg aria-hidden="true"><use href="#i-list"/></svg>Listado de pedidos</h2></div>
-  <div class="table-scroll"><table><thead><tr><th>NÚMERO</th><th>CLIENTE</th><th>FECHA</th><th>ESTADO</th><th class="actions-head">ACCIONES</th></tr></thead><tbody>{% for p in object_list %}<tr><td class="record-id">#{{ p.pk|stringformat:'03d' }}</td><td>{{ p.cliente }}</td><td>{{ p.creado|date:'d/m/Y H:i' }}</td><td><span class="status {% if p.estado == 'pendiente' %}orange{% elif p.estado == 'preparado' %}green{% elif p.estado == 'controlado' %}blue{% elif p.estado == 'facturado' %}purple{% elif p.estado == 'cancelado' %}gray{% endif %}">{{ p.get_estado_display }}</span></td><td><div class="row-actions"><a class="icon-btn" href="{% url 'pedidos:pedido_detalle' p.pk %}" title="Ver pedido"><svg aria-hidden="true"><use href="#i-eye"/></svg></a></div></td></tr>{% empty %}<tr><td colspan="5" class="no-results">Sin registros para mostrar.</td></tr>{% endfor %}</tbody></table></div>
+  <div class="list-heading"><h2><svg aria-hidden="true"><use href="#i-list"/></svg>Listado de pedidos</h2>{% if request.GET.estado == 'pendiente' %}<p class="list-note">Pedidos a preparar: ordenados del más viejo al más nuevo.</p>{% endif %}</div>
+  <div class="table-scroll"><table><thead><tr><th>NÚMERO</th><th>CLIENTE</th><th>FECHA</th><th>PRODUCTOS</th><th>TOTAL</th><th>ESTADO</th><th class="actions-head">ACCIONES</th></tr></thead><tbody>{% for p in object_list %}<tr><td class="record-id">#{{ p.pk|stringformat:'03d' }}</td><td>{{ p.cliente }}</td><td>{{ p.creado|date:'d/m/Y H:i' }}</td><td class="order-items">{% for d in p.detalles.all %}{{ d.cantidad }} × {{ d.producto.nombre }}{% if not forloop.last %}<br>{% endif %}{% empty %}—{% endfor %}</td><td>${{ p.total }}</td><td><span class="status {% if p.estado == 'pendiente' %}orange{% elif p.estado == 'preparado' %}green{% elif p.estado == 'controlado' %}blue{% elif p.estado == 'facturado' %}purple{% elif p.estado == 'cancelado' %}gray{% endif %}">{{ p.get_estado_display }}</span></td><td><div class="row-actions">{% if 'pedidos:pedido_detalle'|puede:user %}<a class="icon-btn" href="{% url 'pedidos:pedido_detalle' p.pk %}" title="Ver pedido"><svg aria-hidden="true"><use href="#i-eye"/></svg></a>{% endif %}</div></td></tr>{% empty %}<tr><td colspan="7" class="no-results">{% if request.GET.q %}No encontramos pedidos con «{{ request.GET.q }}».{% else %}Sin registros para mostrar.{% endif %}</td></tr>{% endfor %}</tbody></table></div>
   {% include 'andino/pagination.html' %}
 </section>
+<style>
+  .page-pedidos .list-panel th:nth-child(1){width:9%} .page-pedidos .list-panel th:nth-child(2){width:18%}
+  .page-pedidos .list-panel th:nth-child(3){width:14%} .page-pedidos .list-panel th:nth-child(4){width:27%}
+  .page-pedidos .list-panel th:nth-child(5){width:11%} .page-pedidos .list-panel th:nth-child(6){width:12%}
+  .page-pedidos .list-panel th:nth-child(7){width:9%}
+  .order-items{font-size:.95rem;line-height:1.35}
+  .list-note{margin:0;font-size:.95rem;color:#40545b}
+</style>
 {% include 'andino/shell_end.html' %}
 {% endblock %}

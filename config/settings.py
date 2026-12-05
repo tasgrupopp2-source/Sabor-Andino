@@ -39,7 +39,7 @@ CSRF_TRUSTED_ORIGINS = [
     for x in os.environ.get("DJANGO_CSRF_TRUSTED_ORIGINS", "").split(",")
     if x.strip()
 ]
-SITE_NAME = os.environ.get("SITE_NAME", "Mi organización")
+SITE_NAME = os.environ.get("SITE_NAME", "Sabor Andino S.R.L.")
 INSTALLED_APPS = [
     "django.contrib.admin",
     "django.contrib.auth",
@@ -64,6 +64,7 @@ MIDDLEWARE = [
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "cuentas.middleware.RoleMiddleware",
     "cuentas.middleware.ActivityMiddleware",
+    "cuentas.middleware.PermisosPorRolMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
     "axes.middleware.AxesMiddleware",
@@ -80,7 +81,10 @@ TEMPLATES = [
                 "django.contrib.auth.context_processors.auth",
                 "django.contrib.messages.context_processors.messages",
                 "inicio.context_processors.organizacion",
-            ]
+            ],
+            "builtins": [
+                "cuentas.templatetags.permisos",
+            ],
         },
     }
 ]

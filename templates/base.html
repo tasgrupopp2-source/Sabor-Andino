@@ -5,7 +5,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>{% block title %}Sabores Andinos{% endblock %}</title>
+    <title>{% block title %}Sabor Andino{% endblock %}</title>
     <link rel="icon" type="image/png" href="{% static 'logo.png' %}">
     <link rel="stylesheet" href="{% static 'css/app.css' %}">
 </head>
@@ -20,17 +20,17 @@
 
         <div class="side-label">PRINCIPAL</div>
         <nav>
-            <a class="{% if request.resolver_match.app_name == 'inicio' or request.resolver_match.app_name == 'dashboard' %}active{% endif %}" href="{% url 'inicio:home' %}">▦　Dashboard</a>
-            <a class="{% if request.resolver_match.app_name == 'catalogo' and 'categoria' not in request.path %}active{% endif %}" href="{% url 'catalogo:lista' %}">◇　Productos</a>
+            {% if 'inicio:home'|puede:user %}<a class="{% if request.resolver_match.app_name == 'inicio' or request.resolver_match.app_name == 'dashboard' %}active{% endif %}" href="{% url 'inicio:home' %}">▦　Dashboard</a>{% endif %}
+            {% if 'catalogo:lista'|puede:user %}<a class="{% if request.resolver_match.app_name == 'catalogo' and 'categoria' not in request.path %}active{% endif %}" href="{% url 'catalogo:lista' %}">◇　Productos</a>{% endif %}
             <!-- Acceso a la administración de categorías -->
-            <a class="{% if 'categorias' in request.path %}active{% endif %}" href="{% url 'catalogo:categorias' %}">▧　Categorías</a>
-            <a class="{% if 'clientes' in request.path %}active{% endif %}" href="{% url 'pedidos:clientes' %}">♧　Clientes</a>
-            <a class="{% if request.resolver_match.app_name == 'pedidos' and 'clientes' not in request.path and 'stock' not in request.path and 'movimiento' not in request.path %}active{% endif %}" href="{% url 'pedidos:lista' %}">▤　Pedidos</a>
-            <a class="{% if 'stock' in request.path or 'movimiento' in request.path %}active{% endif %}" href="{% url 'stock:inventory' %}">▥　Stock</a>
-            <a class="{% if request.resolver_match.app_name == 'suppliers' and 'orders' not in request.path %}active{% endif %}" href="{% url 'suppliers:list' %}">♧　Proveedores</a>
-            <a class="{% if request.resolver_match.app_name == 'suppliers' and 'orders' in request.path %}active{% endif %}" href="{% url 'suppliers:purchase_list' %}">▧　Órdenes de compra</a>
+            {% if 'catalogo:categorias'|puede:user %}<a class="{% if 'categorias' in request.path %}active{% endif %}" href="{% url 'catalogo:categorias' %}">▧　Categorías</a>{% endif %}
+            {% if 'pedidos:clientes'|puede:user %}<a class="{% if 'clientes' in request.path %}active{% endif %}" href="{% url 'pedidos:clientes' %}">♧　Clientes</a>{% endif %}
+            {% if 'pedidos:lista'|puede:user %}<a class="{% if request.resolver_match.app_name == 'pedidos' and 'clientes' not in request.path and 'stock' not in request.path and 'movimiento' not in request.path %}active{% endif %}" href="{% url 'pedidos:lista' %}">▤　Pedidos</a>{% endif %}
+            {% if 'stock:inventory'|puede:user %}<a class="{% if 'stock' in request.path or 'movimiento' in request.path %}active{% endif %}" href="{% url 'stock:inventory' %}">▥　Stock</a>{% endif %}
+            {% if 'suppliers:list'|puede:user %}<a class="{% if request.resolver_match.app_name == 'suppliers' and 'orders' not in request.path %}active{% endif %}" href="{% url 'suppliers:list' %}">♧　Proveedores</a>{% endif %}
+            {% if 'suppliers:purchase_list'|puede:user %}<a class="{% if request.resolver_match.app_name == 'suppliers' and 'orders' in request.path %}active{% endif %}" href="{% url 'suppliers:purchase_list' %}">▧　Órdenes de compra</a>{% endif %}
             {% if user.is_superuser %}
-            <a class="{% if request.resolver_match.app_name == 'cuentas' %}active{% endif %}" href="{% url 'cuentas:solicitudes' %}">⚿　Usuarios</a>
+            {% if 'cuentas:solicitudes'|puede:user %}<a class="{% if request.resolver_match.app_name == 'cuentas' %}active{% endif %}" href="{% url 'cuentas:solicitudes' %}">⚿　Usuarios</a>{% endif %}
             {% endif %}
         </nav>
 
@@ -51,7 +51,7 @@
     <!-- Contenido principal -->
     <main class="main">
         <header class="topbar">
-            <b>Sabores Andinos</b>
+            <b>Sabor Andino</b>
             <span>·　Panel</span>
         </header>
 
@@ -66,7 +66,7 @@
             {% block content %}{% endblock %}
         </section>
 
-        <footer>Sabores Andinos　·　Gestión de especias</footer>
+        <footer>Sabor Andino　·　Gestión de especias</footer>
     </main>
 </div>
 

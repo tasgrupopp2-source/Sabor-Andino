@@ -1,8 +1,8 @@
 ﻿
 {% extends 'andino/base.html' %}
 
-{% block title %}Movimientos de Stock | Sabores Andinos{% endblock %}
-{% block panel %}stock{% endblock %}
+{% block title %}Movimientos de Stock | Sabor Andino{% endblock %}
+{% block panel %}movimientos{% endblock %}
 
 {% block shell %}
 
@@ -83,7 +83,7 @@
     #stock-history td:nth-child(6) { width: 18%; }
 </style>
 
-{% include 'andino/shell_start.html' with panel='stock' title='Movimientos de Stock' eyebrow='INVENTARIO' subtitle='Control y seguimiento de entradas y salidas de productos.' %}
+{% include 'andino/shell_start.html' with panel='movimientos' title='Movimientos de Stock' eyebrow='INVENTARIO' subtitle='Control y seguimiento de entradas y salidas de productos.' %}
 
 <!-- Buscador de movimientos -->
 <form method="get" class="toolbar">
@@ -97,8 +97,22 @@
             aria-label="Buscar movimientos"
         >
     </label>
+    <!-- HU-15: filtros por tipo y rango de fechas -->
+    <label class="date-filter">Tipo
+        <select name="tipo">
+            <option value="">Todos</option>
+            {% for value, label in tipo_choices %}<option value="{{ value }}" {% if request.GET.tipo == value %}selected{% endif %}>{{ label }}</option>{% endfor %}
+        </select>
+    </label>
+    <label class="date-filter">Desde <input type="date" name="desde" value="{{ request.GET.desde }}"></label>
+    <label class="date-filter">Hasta <input type="date" name="hasta" value="{{ request.GET.hasta }}"></label>
     <button class="btn primary" type="submit">Buscar</button>
+    {% if request.GET.q or request.GET.desde or request.GET.hasta or request.GET.tipo %}<a class="btn ghost" href="{% url 'pedidos:movimientos' %}">Limpiar</a>{% endif %}
 </form>
+<style>
+    .date-filter { display: flex; align-items: center; gap: 6px; font-size: .9rem; white-space: nowrap; }
+    .date-filter input, .date-filter select { padding: 8px 10px; border: 1px solid #ddd2c4; border-radius: 10px; font: inherit; }
+</style>
 
 <!-- Indicadores de stock -->
 <section class="stats">

@@ -1,28 +1,35 @@
-{% extends 'base.html' %}{% load static %}
-{% block title %}{% if object %}Editar{% else %}Nuevo{% endif %} usuario{% endblock %}
+{% extends 'andino/base.html' %}
+{% block title %}{% if object %}Editar{% else %}Nuevo{% endif %} usuario | Sabor Andino{% endblock %}
+{% block panel %}usuarios{% endblock %}
+{% block shell %}
+{% if object %}
+{% include 'andino/shell_start.html' with panel='usuarios' title='Editar usuario' eyebrow='ADMINISTRACIÓN' subtitle='Modificá los datos y el rol del usuario.' hide_hero_button=1 %}
+{% else %}
+{% include 'andino/shell_start.html' with panel='usuarios' title='Nuevo usuario' eyebrow='ADMINISTRACIÓN' subtitle='El usuario queda habilitado para ingresar apenas se guarda.' hide_hero_button=1 %}
+{% endif %}
 
-{% block content %}
-<div class="content">
-<div class="heading">
-<div class="eyebrow">GESTIÓN</div>
-<h1>{% if object %}Editar{% else %}Nuevo{% endif %} usuario</h1>
-<p>Completá los datos y guardá los cambios.</p>
-</div>
-<form method="post" class="ref-panel ref-form-panel">{% csrf_token %}
-{{ form.non_field_errors }}
-<div class="ref-form-grid">
-{% for field in form %}
-<div class="field">
-<label>{{ field.label }}</label>
-{{ field }}
-{{ field.errors }}
-</div>
-{% endfor %}
-</div>
-<div class="ref-form-actions">
-<a class="btn-ref quiet" href="{% url 'cuentas:user_list' %}">Cancelar</a>
-<button class="btn-ref primary" type="submit">Guardar</button>
-</div>
-</form>
-</div>
+<section class="panel form-page-panel entity-form-shell">
+  <form method="post" class="entity-form">
+    {% csrf_token %}
+    {% if form.non_field_errors %}<div class="form-alert">{{ form.non_field_errors }}</div>{% endif %}
+    {% for hidden in form.hidden_fields %}{{ hidden }}{% endfor %}
+    <div class="entity-grid two-col">
+      {% for field in form.visible_fields %}
+      <div class="field-wrap">
+        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+        {{ field }}
+        {% if field.help_text and field.name != 'username' %}<small class="field-help">{{ field.help_text|safe }}</small>{% endif %}
+        {% if field.errors %}<div class="field-errors">{{ field.errors }}</div>{% endif %}
+      </div>
+      {% endfor %}
+    </div>
+    {% if not user.is_superuser %}<p class="field-help">Solo el administrador del sistema puede asignar el rol Gerencia.</p>{% endif %}
+    <div class="form-actions-bar">
+      <a class="btn ghost" href="{% url 'cuentas:user_list' %}">Cancelar</a>
+      <button class="btn primary" type="submit">Guardar</button>
+    </div>
+  </form>
+</section>
+
+{% include 'andino/shell_end.html' %}
 {% endblock %}

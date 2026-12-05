@@ -56,3 +56,6 @@ node_modules/
 # -- Claude --
 .claude/
 
+
+# Script local para iniciar el sistema en Windows
+iniciar_sistema.bat
